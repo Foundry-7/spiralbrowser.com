@@ -1,260 +1,281 @@
 ---
 name: Spiral Browser
-description: "Marketing-site design system for the independent browser engine: near-black ground, mist grotesque type, one calm blue accent, mono reserved for receipts."
+description: "Patent Drawing: the independent browser engine shown as an open invention, drawn in black ink on a white drawing sheet, figure by figure."
 colors:
-  night: "#0B0C19"
-  coal: "#12141D"
-  panel: "#1B1E29"
-  mist: "#EDF3F5"
-  muted: "#A7B0BE"
-  accent: "#2F6BFF"
-  accentbright: "#8FB0FF"
-  paper: "#F4F5F7"
-  ink: "#15171C"
-  white: "#FFFFFF"
-  hair: "rgba(237, 243, 245, 0.16)"
-  hairlight: "rgba(11, 12, 25, 0.16)"
+  sheet: "#FBFBF8"
+  ink: "#111111"
+  graphite: "#55554F"
+  rule: "#C9C9C2"
+  vermilion: "#D2341E"
+  plate-white: "#FFFFFF"
+  wash: "#EFEFE9"
+  ink-press: "#2B2B2B"
 typography:
   display:
-    fontFamily: '"Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
-    fontSize: "clamp(2.9rem, 7.5vw, 4.875rem)"
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 4.4vw, 4.4rem)"
+    fontWeight: 760
+    lineHeight: 0.98
+    letterSpacing: "-0.032em"
+    fontVariation: "'wdth' 88"
   headline:
-    fontFamily: '"Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
-    fontSize: "2.25rem"
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.03em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.4rem, 4.6vw, 3.9rem)"
+    fontWeight: 760
+    lineHeight: 0.98
+    letterSpacing: "-0.032em"
+    fontVariation: "'wdth' 88"
   title:
-    fontFamily: '"Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
-    fontSize: "1.5rem"
-    fontWeight: 700
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 2.4vw, 2.1rem)"
+    fontWeight: 740
     letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 90"
+  subtitle:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 720
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 92"
   body:
-    fontFamily: '"Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
-    fontSize: "1.125rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "18px"
     fontWeight: 400
-    lineHeight: 1.625
-  label:
-    fontFamily: '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace'
-    fontSize: "0.8125rem"
+    lineHeight: 1.55
+  letter:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 640
+    lineHeight: 1
+    letterSpacing: "0.08em"
+    fontFeature: "'tnum', 'lnum'"
+    fontVariation: "'wdth' 125"
+  fig-letter:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 800
+    letterSpacing: "0.08em"
+    fontVariation: "'wdth' 125"
+  mono:
+    fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
+    fontSize: "13.5px"
+    lineHeight: 1.65
+    fontFeature: "'tnum'"
+  reading:
+    fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
+    fontSize: "15px"
     fontWeight: 600
-    letterSpacing: "0.16em"
+    fontFeature: "'tnum'"
 rounded:
-  frame: "12px"
-  lg: "8px"
-  md: "6px"
-  sm: "4px"
-  pill: "9999px"
+  none: "0px"
+  numeral: "50%"
 spacing:
-  card-pad: "24px"
-  panel-pad: "20px"
-  gutter-mobile: "20px"
-  gutter-tablet: "32px"
-  gutter-desktop: "64px"
-  section-y: "80px"
-  section-y-lg: "112px"
+  sheet-inset: "clamp(8px, 1.4vw, 20px)"
+  gutter: "clamp(20px, 4vw, 56px)"
+  section-y: "clamp(56px, 8vw, 112px)"
+  row: "22px"
+  cell: "14px"
 components:
-  button-primary:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.night}"
-    rounded: "{rounded.pill}"
-    padding: "0px 24px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.mist}"
-  button-ghost:
+  button-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet}"
+    rounded: "{rounded.none}"
+    padding: "0 24px"
+    height: "60px"
+  button-ink-hover:
+    backgroundColor: "{colors.ink-press}"
+    textColor: "{colors.sheet}"
+  button-line:
     backgroundColor: "transparent"
-    textColor: "{colors.mist}"
-    rounded: "{rounded.pill}"
-    padding: "0px 24px"
-    height: "48px"
-  button-nav-follow:
-    backgroundColor: "{colors.mist}"
-    textColor: "{colors.night}"
-    rounded: "{rounded.pill}"
-    padding: "0px 16px"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
     height: "44px"
-  button-accent:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.lg}"
-    padding: "0px 16px"
-    height: "44px"
-  button-accent-hover:
-    backgroundColor: "#255fd6"
-  button-copy:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.mist}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "0px 12px"
-    height: "44px"
-  card-panel:
-    backgroundColor: "{colors.coal}"
-    rounded: "{rounded.frame}"
-    padding: "24px"
-  chip-agent:
-    backgroundColor: "rgba(47, 107, 255, 0.2)"
-    textColor: "{colors.accentbright}"
-    rounded: "{rounded.pill}"
-    padding: "4px 10px"
+  button-line-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet}"
+  fig-tag:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    typography: "{typography.letter}"
+    padding: "8px 14px 9px"
   nav-link:
-    textColor: "rgba(237, 243, 245, 0.8)"
-    height: "44px"
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    padding: "0 22px"
+    width: "116px"
+  nav-link-hover:
+    backgroundColor: "{colors.wash}"
+  nav-link-current:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet}"
+  dialog-plate:
+    backgroundColor: "{colors.plate-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "16px"
+  state-stamp:
+    textColor: "{colors.ink}"
+    typography: "{typography.letter}"
+    padding: "4px 8px 3px"
+  state-stamp-missed:
+    textColor: "{colors.vermilion}"
+  code-plate:
+    backgroundColor: "{colors.plate-white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.mono}"
+    padding: "16px 20px"
+  tab-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet}"
+    padding: "0 22px"
+    height: "48px"
 ---
 
 # Design System: Spiral Browser
 
 ## Overview
 
-**Creative North Star: "The Played-Straight Fourth Engine"**
+**Creative North Star: "The Patent Drawing"**
 
-Spiral's site is a category-standard dark hero played completely straight — near-black ground, centred white grotesque headline, browser mock beneath — because the copy carries the differentiation, not the chrome. The own-world is precise and quiet: a violet-black ground, mist-white sentence-case display type set tight, hairline white-alpha rules, charcoal panels with 12px frames, and a single calm blue accent that appears only where a decision is taken. Mono is never decorative; it speaks only for measured data, code, and labels.
+The site is one drawing sheet. A 2px black ink border runs down both sides of the viewport and closes under a drafting title block; every section is a figure sheet separated by a 2px rule, tagged top-left like a plate in a patent filing. Black ink line is the only structure. There are no cards, no tinted panels, no gradients: a thing is a thing because a line goes around it, and a thing is important because the line is heavier or the block is filled solid.
 
-The voice is plain-spoken and measured (PRODUCT.md): developer visitors arrive sceptical and read receipts, so every number ships with its harness, denominator, and date linked, and published misses sit at the same prominence as passes. Density is generous below the fold — 80–112px section rhythm on a 1440px container — while the first viewport stays ruthlessly spare: nav, thesis, one primary action, the working permission dialog overlapping the browser mock. Provenance: built from the approved comp `.impeccable/mocks/decision/canon-standard.webp`; headline is Spiral Sans at measured size (catalog-nearest Karla was not installed per phase instruction) and the hero/responsive gates were force-advanced on the owner's quoted downgrade "the comp is stale".
+The world reads like an engineering disclosure rather than a pitch. Drawings carry the argument: the browser window with its permission dialog exploded forward on numbered leader lines, the four engine figures standing on one ground line, the readings drawn as scales with hatched bars. Text is short and keyed to the drawings by reference numerals. Tone comes from hatching, not from fill colors. One color outside the ink family exists, vermilion, and it is spent only on a measured miss.
+
+Density is calm and wide. Sections breathe (56 to 112px vertical), copy runs to 42 to 56 characters, and the only motion on the page is lines drawing themselves once. The world rejects the centred dark SaaS hero, walls of text, and hacker/terminal costume (code sits on a white ink-bordered plate, never a dark console).
 
 **Key Characteristics:**
-
-- Near-black violet ground everywhere; light surfaces exist only inside the product mock.
-- One blue accent, scarce and functional: primary decision, focus, links, and the headline's full stop.
-- Spiral Sans (self-hosted Inter Tight variable) does all prose; JetBrains Mono does all receipts.
-- Hairline rules and tonal charcoal steps carry structure; shadows appear only on the hero mock.
-- Everything is keyboard-operable, visible with JavaScript off, and calm under reduced motion.
+- White drawing sheet, black ink line, 2px structural rules and 1px hairlines.
+- Figure furniture: sheet tags, FIG. captions in expanded caps, reference numerals on leader lines, title-block footer.
+- One family (Archivo variable) in three widths: condensed heavy display, expanded caps lettering, normal-width reading.
+- Square corners everywhere; the only circles are drafting conventions (circled stage numerals, window dots).
+- Line weight and line style carry state: dashed is provisional, 2px holds, vermilion missed.
+- One motion: stroke draw-in on first view.
 
 ## Colors
 
-A violet-black monochrome field with mist text, one blue accent in two registers, and hairline alpha rules. The built code's values are normative: ground `#0B0C19`, panels in the coal/panel steps, mist `#EDF3F5`, accent `#2F6BFF` brightened to `#8FB0FF` for text on dark.
+An ink-on-paper palette: warm white, near-black, two greys, and one red reserved for failure.
 
 ### Primary
+- **Drafting Ink** (ink): every structural line, all body and display text, the solid primary block, the selected nav and tab fill, the selection highlight, and the focus ring.
 
-- **Decision Blue** (`accent` `#2F6BFF`): solid fills only — the permission dialog's Allow button, text selection, and tints (20% in the agent-mode chip, 10% in the dialog notice). Never body text on the dark ground.
-- **Decision Blue, Bright** (`accentbright` `#8FB0FF`): the accent in its text/icon register on dark — links, icons, the Spiral mark, focus outlines, caret, scrollspy state, and the headline's full stop.
+### Tertiary
+- **Missed-Reading Vermilion** (vermilion): the MISSED state stamp, the missed reading's result text, and the shortfall marks in its gate scale (measured line and dashed gap). Nowhere else.
 
 ### Neutral
-
-- **Night Ground** (`night` `#0B0C19`): the page ground, body background, sticky header at 90% opacity with blur, and copy-button fill.
-- **Coal Panel** (`coal` `#12141D`): the standard raised surface — engine/phase/changelog cards, the build panel, the adviser callout.
-- **Lifted Panel** (`panel` `#1B1E29`): one step up from coal — the Spiral engine card, code-block stage headers.
-- **Mist** (`mist` `#EDF3F5`): primary text on dark and the nav Follow pill's fill. Secondary text is mist itself at opacity steps (80/75/70/65/60/55%), not a separate grey ramp.
-- **Declared Muted Slate** (`muted` `#A7B0BE`): defined in the Tailwind theme for secondary text; current markup mostly expresses secondary text as mist at reduced opacity.
-- **Code Ink** (`ink` `#15171C`): code block fills and text ink inside the light mock and permission dialog.
-- **Mock Paper** (`paper` `#F4F5F7`): the light page surface inside the hero browser mock (set as a literal `#F4F5F7` fill there).
-- **Hairline** (`hair` `rgba(237, 243, 245, 0.16)`): every border and rule on dark — section tops, card grids, table rows, button outlines. **Hairline Light** (`hairlight` `rgba(11, 12, 25, 0.16)`) is its counterpart on white surfaces in the dialog.
+- **Drawing Sheet** (sheet): the page ground and the ground behind sheet tags, numerals and the sticky bar, so lines can cross them cleanly. Also `theme-color`.
+- **Plate White** (plate-white): the raised surfaces drawn on the sheet: the browser window, the permission dialog, code plates. Pure white against the warm sheet reads as a separate plate.
+- **Graphite** (graphite): secondary copy, captions, dates, sheet-tag labels in the title block, tick labels, the scrollbar thumb.
+- **Hairline Rule** (rule): 1px dividers between list rows, readings, stages and dialog grants. Never a structural edge.
+- **Hover Wash** (wash): the single hover tint for nav cells, tabs, dialog secondary buttons, and the highlighted part row.
+- **Ink Press** (ink-press): hover state of solid ink blocks.
 
 ### Named Rules
+**The Vermilion Is a Verdict Rule.** Vermilion appears only where a measured reading missed its bar. It is never decoration, never a link color, never a brand accent. If nothing on a screen missed, the screen has no red.
 
-**The One Accent Rule.** Decision Blue is reserved for the moment of choice: primary actions, focus, links that lead to receipts, and the full stop in the hero headline. If blue appears twice in one viewport without a decision at stake, remove one.
-
-**The Mist Opacity Rule.** Secondary text on dark is Mist at reduced opacity (75% for leads, 60–65% for captions, 55% for footnotes and mono metadata). Do not introduce new grey text colours.
+**The Line Is the Structure Rule.** Surfaces are separated by ink lines, not by fill. A 2px ink line marks structure (sheet border, section rule, plate edge, button outline); a 1px `rule` hairline separates rows inside a structure.
 
 ## Typography
 
-**Display Font:** Spiral Sans (self-hosted Inter Tight variable, weight 100–900, `font-display: swap`, Latin and Latin-ext subsets) with system-ui fallback.
-**Body Font:** Spiral Sans (same face; the site has one grotesque voice).
-**Label/Mono Font:** JetBrains Mono Variable, with tabular numerals enabled for all mono data.
+**Display Font:** Archivo variable (with system-ui, sans-serif), self-hosted, wght 100 to 900, wdth 62 to 125%
+**Body Font:** Archivo variable at normal width
+**Label/Mono Font:** JetBrains Mono Variable (with ui-monospace), for code and measured readings only
 
-**Character:** A tight, neutral grotesque at conversational settings — bold, sentence-case display with negative tracking, relaxed body copy at large sizes — punctuated by mono only where a number or a command can be checked. The pairing reads as an engineering document, not a brochure.
+**Character:** One grotesque stretched three ways, like a drafting template: heavy semi-condensed for statements, wide uppercase lettering for the furniture of the drawing, plain width for reading. Mono is an instrument voice, not a style.
 
 ### Hierarchy
-
-- **Display** (700, `clamp(2.9rem, 7.5vw, 4.875rem)` on small screens scaling to `4.06vw` inside the lg hero frame, line-height 1.04, tracking −0.03em): the hero thesis only, centred, sentence case, terminated by a Decision Blue full stop.
-- **Headline** (700, 2.25rem stepping to 3rem at `sm`, line-height 1.08, tracking −0.03em): section openings ("Three engines run the web. That is the problem.").
-- **Title** (700, 1.5rem, tracking −0.02em; 1.25rem semibold at −0.01em for row titles): card names, panel headings, the footer wordmark at 2.25rem/−0.04em.
-- **Body** (400, 1.125rem leads at line-height 1.625 (`leading-relaxed`); running prose 15–17px at the same rhythm, mist at 75–80%): explanations and receipts. Long-form measure is capped (prose columns within the 12-column grid, `max-w-2xl` for callouts).
-- **Label** (mono 600, 0.8125rem, uppercase, tracking 0.16em; micro-labels 11px mono at 0.14–0.16em tracking): spec terms, card eyebrows, stage headers, dates. Mono body data (commands, tables) is 12–13px without uppercase.
+- **Display** (760, wdth 88%, clamp(2.6rem, 4.4vw, 4.4rem), line-height 0.98, -0.032em): the page headline and 404 headline.
+- **Headline** (760, wdth 88%, clamp(2.4rem, 4.6vw, 3.9rem)): section headings; the closing statement runs larger, to 4.6rem.
+- **Title** (740, wdth 90%, clamp(1.6rem, 2.4vw, 2.1rem), -0.02em): figure item names (engine names).
+- **Subtitle** (720, wdth 92%, 22px, -0.015em): sub-section heads and the drawn page title inside FIG. 1; reading names are 700 at 19px.
+- **Body** (400, 18px / 1.55; 17px under 640px): reading copy at 42 to 56ch, set in graphite beside headings; `text-wrap: pretty` on paragraphs and `balance` on headings.
+- **Letter** (640, wdth 125%, uppercase, 0.08em, tabular lining figures; 10 to 15px): sheet tags, nav "Fig. n" lines, state stamps, tick labels, title-block keys, part numerals.
+- **Fig-letter** (800, wdth 125%, 22px): "Fig. n" in captions and the reference numerals on leaders.
+- **Mono** (13.5px / 1.65; readings 15px at 600): code plates, URL field, reading results and percentages.
 
 ### Named Rules
+**The One Family, Three Widths Rule.** Hierarchy is made with Archivo's width and weight axes, not with a second display face. Condensed means a statement, expanded caps means drawing furniture, normal width means reading.
 
-**The Mono Is For Receipts Rule.** JetBrains Mono carries only checkable things — measurements, commands, file-bound metadata, and uppercase labels. Prose never sets in mono.
-
-**The No-Kicker Rule.** No eyebrow or kicker label sits above a heading. Headings open their sections directly; the mono label, when used, lives inside cards and tables as data.
+**The Mono Is an Instrument Rule.** JetBrains Mono appears only on code and measured numbers. Labels, nav and stamps use expanded Archivo caps instead.
 
 ## Layout
 
-A single centred column system on a 1440px container (`max-w-site`) with 20px gutters on phones, 32px at `sm`, and 64px at `lg`; sections breathe at 80px vertical padding stepping to 112px at `lg`. Below the hero, content works in 12-column grids (`md:grid-cols-12`): heading/body splits (5/7, 5/7), label/body rows (4/8), and proof rows (4/5/3 with the receipt right-aligned). Card groups use hairline grids — a 1px gap over a hairline-filled ground at `rounded-xl` — for engines, phases, and changelog.
+The page is a single bordered sheet inset from the viewport by `sheet-inset` (8 to 20px). The sticky top bar is the sheet's top edge: a bordered row whose nav cells are divided by 2px verticals, with the Follow outline button flush into the right edge. Content is capped at 1440px and padded by `gutter` (20 to 56px). Each figure section opens with a 2px ink rule and a sheet tag pinned top-left, then `section-y` vertical padding.
 
-The hero is a measured frame, not a flow: at `lg` it becomes a 1920/1200 aspect-ratio stage with headline, subhead, calls to action, mock, and proof strip absolutely placed by percentage; below `lg` the frame dissolves into normal centred flow (headline `max-w-4xl`, subhead `max-w-xl`, mock `max-w-2xl`). The sticky 72px header overlays the hero's top band (hero pulls up −72px under it, `scroll-padding-top: 88px` clears anchors). Breakpoints in use are the Tailwind defaults: `sm` 640px, `md` 768px, `lg` 1024px. There is no horizontal overflow at 390px.
+Section headers sit on a 12-column grid: heading over 7 columns, graphite lede over 5, top-aligned. The hero splits 5:7 at 1080px (intro, part list and primary action left; FIG. 1 right) and stacks headline, figure, parts, action on phones. Engines run 2-up, 4-up from 900px, all on one shared ground line. Readings are rows of four columns from 1000px (name, scale, result, meta) and stack below. The build sheet splits 4:8. Every figure ends with a caption: "Fig. n" in fig-letter, then a graphite sentence.
+
+The footer is a drafting title block: a 4-column grid (title spanning two rows, then Revision, Drawn by, Tracking, References, Sheet), separated by 1px ink cell lines; 2 columns under 900px.
+
+**The Sheet Furniture Rule.** Every figure section carries its tag and its caption. A section without "Sheet n of 4" and "Fig. n" is outside the drawing set.
 
 ## Elevation & Depth
 
-Flat by default, tonal by design. Depth on the dark ground comes from surface steps (night → coal → panel) and hairline rules, never from drop shadows on page content. The only shadows in the system belong to the product mock, which must read as a physical window floating over the page: the browser frame carries a deep soft offset shadow (`0 24px 60px rgba(0, 0, 0, 0.45)`) and the permission dialog a slightly tighter one (`0 20px 50px rgba(0, 0, 0, 0.4)`). The sticky header separates by translucency instead — `night` at 90% with backdrop blur.
-
-### Shadow Vocabulary
-
-- **Window Shadow** (`box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45)`): the hero browser mock only.
-- **Dialog Shadow** (`box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4)`): the light permission dialog overlapping the mock.
+Flat. There are no box-shadows anywhere. Depth is drawn the way a draftsman draws it: a raised plate gets a second outline offset behind it (the dialog's drawn thickness, 2px ink right and bottom edges offset 6px in and 8px out), a part that has been pulled forward is shown exploded with dashed projection lines back to its dashed seat, and tone comes from 45-degree hatching.
 
 ### Named Rules
+**The Drawn Thickness Rule.** A plate that must read as raised gets an offset outline, never a blur shadow. The offset is a line of the same weight as the plate's edge; it is a drawing convention, not lighting.
 
-**The Flat-By-Default Rule.** Page surfaces cast no shadow at rest. Shadows are reserved for the one thing that depicts a window; if a new element needs elevation, lift its surface step (coal → panel) before reaching for a shadow.
+**The Hatching Is Tone Rule.** Where a surface needs value (a measured bar, an image plate inside a drawing), use ink hatching at 135 degrees, 1px line on a 7px pitch (6px in SVG patterns), not a grey fill.
 
 ## Shapes
 
-Soft, consistent, and quiet: 12px frames (`rounded-xl` and the theme's `frame` token) for panels, cards, the browser mock, and the dialog; 8px (`rounded-lg`) for inner blocks, dialog buttons, code frames, and OS tabs; 6px (`rounded-md`) for copy buttons and small chips; 4px (`rounded`) for micro-chips and mock skeleton bars. Primary calls to action are full pills (`rounded-full`) at 48px (52px inside the lg hero frame), joined by the 44px nav Follow pill. Borders are uniformly 1px hairlines; the hairline card grids achieve their rules with a 1px gap over the hairline colour. The brand mark is three concentric spiral arcs, 3.2px stroke with round caps, always in Bright Decision Blue.
+Square corners throughout (`rounded.none`): buttons, plates, tabs, stamps, sheet tags, the sheet itself. The only curves are drafting conventions: circled stage numerals (34px, 2px ink, `rounded.numeral`), the window's three outlined dots, and the spiral mark's open arcs. Line weights are a vocabulary: 2px structure, 1.5px drawn detail inside figures, 1px hairline, 3px emphasis (part highlight outline, measured-value lines). Dashed lines mean provisional or projected: projection lines, the dialog's empty seat, BASELINE stamps, manual-step notes.
 
 ## Components
 
 ### Buttons
-
-- **Shape:** Full pill for page-level actions (`rounded-full`, height 48px, 52px in the lg hero frame); 8px radius (`rounded-lg`) inside the light permission dialog; 6px for mono copy buttons. Every target is at least 44px tall.
-- **Primary:** White fill (`#FFFFFF`, hover Mist) with Night text, semibold 15px, 24px horizontal padding, optional 20px leading icon. The header variant is Mist fill (hover white) at 44px with 16px padding.
-- **Ghost:** Transparent with a 40%-mist border and Mist text; hover moves both border and text to Bright Decision Blue. Carries the "Read the receipts" action and the copy-all button pattern.
-- **Accent (in-dialog):** Decision Blue fill, white semibold text, hover `#255fd6` (a component-local deepening, the only place it appears); its Deny sibling is white with a hairlight border, hover ink at 5%. Disabled states drop to 50–60% opacity.
-- **Hover / Focus:** Colour-only transitions at 150ms — no lifts, no scale. One focus treatment everywhere: 2px Bright Decision Blue outline, 2px offset (`:focus-visible`). Text links underline at 4px offset on hover and resolve to Mist.
+Solid ink for the one action, outlined ink for everything secondary. Square, heavy, no icons beyond a drawn arrow and the GitHub mark as inline SVG.
+- **Shape:** square corners (0px).
+- **Primary (ink block):** ink fill, sheet text, 650 weight at 19px, 60px tall, 24px side padding, contents spread with the arrow at the far end; 300px minimum width from sm up. Used only for Follow on GitHub (and Back to the homepage on 404).
+- **Hover / Focus:** fill shifts to ink-press over 160ms and the arrow slides 4px right; reduced motion removes the slide. Focus is a 2px ink outline offset 3px, site-wide.
+- **Secondary (line):** 2px ink outline, 620 at 15px, 44px tall; hover inverts to an ink fill with sheet text. In the top bar it loses its outline except a 2px left edge and fills the bar height.
+- **Text actions** (Copy, Ask again, ink links): underlined ink at 1px, offset 0.22em, thickening to 3px on hover.
 
 ### Navigation
+- **Top bar:** sheet ground, 2px ink border, 64px tall. Each nav cell is a 116px minimum column with a 2px left border, a "Fig. n" lettering line in graphite over a 600-weight 15px label. Hover is the wash; the current section inverts to ink with sheet text. Under 768px a 4-cell strip with 1px dividers replaces it, same inversion for current.
 
-Sticky 72px header, Night at 90% with backdrop blur, hairline bottom rule via content borders. Left: Spiral mark (28px, Bright Blue) + "Spiral" bold 17px at −0.02em + "Browser" 13px mist at 55% (desktop only). Centre links (Why, Agent-safe, Proof, Build) at 14px medium, mist at 80% → Bright Blue on hover, 44px tall; the scrollspy current section adds Bright Blue colour, weight 600, and a 4px-offset underline. Right: the Mist Follow pill. Below `md`, links reappear as a second hairline row at 13px so they never vanish on phones.
+### Sheet Tag and Caption
+- **Sheet tag:** expanded caps at 13px, set in a box made by the section's top rule plus a 2px right and bottom border, sheet ground, pinned to the section's top-left corner.
+- **Caption:** "Fig. n" in fig-letter followed by a graphite 14px sentence, baseline-aligned, under every figure.
 
-### Cards / Containers
+### Exploded Figure (signature)
+The browser window is a white plate with a 2px border, a 40px bar (outlined dots, outlined mono URL field, "Agent: on" in lettering) and a page drawn in 1.5px lines and a hatched plate. When the figure is 620px or wider (container query), the dialog lifts out of a dashed seat and sits forward with dashed projection lines (70% opacity) back to it; hairline leader lines run to reference numerals 10, 12, 14, 16 set in 22px fig-letter on the sheet ground. Hovering or focusing a part in the numbered list beside the headline outlines that part with a 3px ink ring offset 4px, inverts its numeral, and thickens its leader. Narrower, the dialog simply overlaps the window's lower edge.
 
-- **Corner Style:** 12px frames (`rounded-xl`), overflow-clipped where hairline grids meet the edge.
-- **Background:** Coal for standard cards; Panel for the one highlighted card (Spiral among the engines) and for code stage headers; Ink for code bodies.
-- **Shadow Strategy:** None — see Elevation.
-- **Border:** 1px Hairline throughout; grids use the 1px-gap-over-hairline construction.
-- **Internal Padding:** 24px (`p-6`) for cards, 20px (`p-5`) for callouts and proof cells, 16px (`p-4`) for the terminal block.
+### Permission Dialog
+White plate, 2px ink border, drawn-thickness offset outline, 16px padding. Question in 720 / wdth 92% at 1.32em, requester in graphite, grants as a ruled definition list, two equal 44px buttons (Deny outlined, Allow once in ink). Answering replaces the buttons with a status line under a 1.5px rule, led by a stamp: a 2px-bordered expanded-caps label rotated -3 degrees ("Logged" plus a fingerprint, or "Held").
 
-### Chips
+### Reading Rows
+Rows under a 2px top rule, divided by hairlines, 22px vertical padding. Each row: name and detail; a drawn scale (hatched bar on a ticked baseline, or a single 3px measured line); the result in 15px mono; then a state stamp, date and receipt link stacked right on wide screens.
+- **BASELINE:** 1px dashed ink stamp. A starting measurement, not a claim.
+- **HOLDS:** 2px solid ink stamp.
+- **MISSED:** 2px vermilion stamp with vermilion text; the result text turns vermilion and the scale draws the shortfall as a dashed vermilion gap between the measured line and the ink requirement line.
 
-- **Style:** The agent-mode chip is a Decision Blue 20% pill, 11px medium Bright Blue text with a 6px Bright Blue dot. Scope chips in the dialog are 4px-radius ink-at-5% fills with 11px mono ink at 70%.
-- **State:** Informational only — no selectable chip pattern exists on the page.
+### Build Plate and Code
+A 2px ink-bordered plate on the sheet. OS tabs are 48px cells with 2px right borders; hover is the wash, selected inverts to ink. Stages are ruled rows with a circled numeral, a 680-weight title, a Copy text action, and a command on a white code plate (2px ink border, mono 13.5px, `$` prompts in graphite). Link rows under the build copy are 52px ruled rows that nudge 8px right on hover.
 
-### Code & Specimens (signature)
+### Title Block
+The footer as a drafting title block: keys in 10.5px graphite lettering over values, cells divided by 1px ink lines, title cell carrying the spiral mark and the name in 760 / wdth 88% at 26px.
 
-Terminal and build specimens are Ink blocks with 1px hairline borders and 8px frames, a Panel header row (mono 13px uppercase label at 60% mist + a Night copy button with hairline border that turns Bright Blue on hover), 12px mono mist-at-85% commands with dimmed `$` prompts, and an expectation line on Panel. Copy buttons answer in place ("Copied" / "Copy failed") with a visually-hidden live region announcing the outcome.
-
-### Permission Dialog (signature)
-
-The hero's working mechanism and the system's signature component: a white 12px card on a hairlight border with the deep dialog shadow, overlapping the mock (absolute at `sm` and up, stacked with −48px pull-up on phones). Inside, 13px ink text (scaling to `0.68vw` in the lg frame): a semibold question, hairline-divided scope rows (label left, mono scope chip right), a Decision Blue 10% notice bar, then Deny/Allow-once at 44px. Deciding replaces the status line and stamps a rotated (−3°) outlined mono tag — "Allowed" or "Held" — in Decision Blue, with a mono reset link. The mock around it is labelled a design preview in 13px mist at 60%: any depiction of the unbuilt window carries that label.
-
-### Tables & Receipt Rows
-
-Proof and spec rows are definition lists divided by full-width hairlines: mono uppercase term (60–55% mist), relaxed body copy (mist at 75–80%), and a mono receipt link right-aligned on desktop that underlines in Bright Blue on hover. Misses are set in the same voice and weight as passes — no de-emphasis styling.
-
-### Reveal & Motion
-
-Colour transitions run 150ms. Scroll reveals are the one spatial motion: elements start 10px low at opacity 0 (only once JavaScript is confirmed by an inline `html.js` gate, so JS-off and JS-failed loads are fully visible) and settle over 220ms on `cubic-bezier(0.22, 1, 0.36, 1)` when they enter the viewport, with a timed fail-safe that forces visibility. Anchor scrolling is smooth. Under `prefers-reduced-motion`, smooth scrolling and reveals are disabled entirely and content shows at rest.
+### Motion
+One motion: on first view, figure lines marked for drawing (FIG. 1 leaders, FIG. 2 engine outlines) draw in by stroke-dashoffset over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 90ms per line. Lines are visible without JavaScript; reduced motion shows them drawn with no transition. Everything else is limited to 120 to 200ms color, thickness and small position shifts on hover.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** set the page on Night `#0B0C19` with Mist text; lift surfaces through Coal then Panel steps.
-- **Do** reserve Decision Blue `#2F6BFF` fills for decisions, and Bright Blue `#8FB0FF` for accent text, icons, focus, and the headline full stop.
-- **Do** set secondary text as Mist at 55–80% opacity; keep rules at the 16% hairline.
-- **Do** keep display type Spiral Sans bold, sentence case, tracking −0.03em, and mono for receipts, commands, and uppercase labels only.
-- **Do** keep every interactive target at least 44px tall, transitions colour-only at 150ms, and the single 2px Bright Blue focus outline.
-- **Do** keep reveals visible by default (JS-gated start, fail-safe force-visible) and honour `prefers-reduced-motion`.
-- **Do** label every depiction of the unbuilt window as a design preview, in place, at caption size.
+- **Do** separate every structure with a 2px ink line and every row inside it with a 1px `rule` hairline.
+- **Do** tag each figure section with "Sheet n of 4" top-left and close it with a "Fig. n" caption.
+- **Do** express state through line weight and style: dashed for baseline or provisional, 2px for holds, vermilion only for missed.
+- **Do** use hatching (135 degrees, 1px on a 7px pitch) for tone inside drawings.
+- **Do** raise a plate with a drawn offset outline (6px in, 8px out, 2px ink), never a shadow.
+- **Do** set statements in condensed heavy Archivo, drawing furniture in expanded caps, and reading copy at normal width.
+- **Do** label any drawing of a product that does not exist yet as a design preview in its caption.
+- **Do** keep the ink block for the single primary action per view.
 
 ### Don't:
-
-- **Don't** add a kicker or eyebrow above any heading, or set prose in mono.
-- **Don't** use Decision Blue as body text on dark, or introduce new grey text colours beyond the Mist opacity ladder.
-- **Don't** shadow page cards or lift elements on hover; depth is tonal steps and hairlines.
-- **Don't** place shadows anywhere except the browser mock and its dialog, or round page actions with anything but the pill / 8px / 6px steps.
-- **Don't** invent decoration from reference imagery — no stock stars, logos, testimonials, or competitor marks; engines are named in text only.
-- **Don't** hide content behind JavaScript: copy, proof rows, and build panels must all read static with JS off.
+- **Don't** use vermilion for anything except a measured miss.
+- **Don't** use box-shadows, blur, gradients or tinted card panels.
+- **Don't** round corners; the only circles are stage numerals and drafting dots.
+- **Don't** put code on a dark terminal plate; code sits on white with an ink border.
+- **Don't** set labels, nav or stamps in mono; mono is for code and measured numbers.
+- **Don't** add motion beyond the single line draw-in and short hover transitions.
+- **Don't** return to a centred dark hero over a product mock.

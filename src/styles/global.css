@@ -1,20 +1,23 @@
-/* Self-hosted Inter Tight (Fontsource variable files), aliased as the
-   site's own display face. */
+/* Archivo variable (wght 100–900, wdth 62–125%), self-hosted from Fontsource.
+   One family, three voices: semi-condensed heavy display, expanded caps for
+   figure lettering, normal width for reading. */
 @font-face {
-  font-family: "Spiral Sans";
+  font-family: "Archivo";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-stretch: 62% 125%;
+  src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Spiral Sans";
+  font-family: "Archivo";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-stretch: 62% 125%;
+  src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @import "@fontsource-variable/jetbrains-mono";
 
@@ -22,116 +25,181 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Radius: 12px frames, 10px panels, full pills for primary actions.
-  Button heights: 44px (h-11) primary/secondary throughout.
-  Palette sampled from the approved comp: ground #0b0c19, panels
-  #242c32 family, blue accent #1b58c4 family brightened for text.
-*/
 :root {
-  --night: #0b0c19;
-  --mist: #edf3f5;
-  --accent: #2f6bff;
-  --accentbright: #8fb0ff;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sheet: #fbfbf8;
+  --ink: #111111;
+  --graphite: #55554f;
+  --rule: #c9c9c2;
+  --vermilion: #d2341e;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(20px, 4vw, 56px);
 }
 
 html {
   scroll-behavior: smooth;
-  /* Anchors clear the sticky 72px header. */
-  scroll-padding-top: 88px;
+  scroll-padding-top: 84px;
+  background: var(--sheet);
 }
 
 body {
-  background: var(--night);
-  color: var(--mist);
-  font-family: "Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  caret-color: var(--accentbright);
+  caret-color: var(--ink);
+  font-kerning: normal;
 }
 
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 
-/* One disciplined focus treatment everywhere. */
+::selection { background: var(--ink); color: var(--sheet); }
+
 :focus-visible {
-  outline: 2px solid var(--accentbright);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* Scrollspy current-section cue: colour + weight + underline. */
-[aria-current="location"] {
-  color: var(--accentbright);
-  font-weight: 600;
+section[tabindex="-1"]:focus { outline: none; }
+
+/* ---- Type voices ------------------------------------------------------- */
+
+/* Display: heavy, semi-condensed, set tight. */
+.t-display {
+  font-weight: 760;
+  font-stretch: 88%;
+  letter-spacing: -0.032em;
+  line-height: 0.98;
+}
+
+/* Figure lettering: expanded caps, the drafting-template voice used for
+   FIG. labels, numerals and sheet furniture. */
+.t-letter {
+  font-weight: 640;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.font-mono { font-variant-numeric: tabular-nums; }
+
+/* Links that lead to receipts: ink, underlined, thickened on hover. */
+.ink-link {
+  color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness 120ms var(--ease-out);
+}
+.ink-link:hover { text-decoration-thickness: 3px; }
+
+/* ---- Sheet structure --------------------------------------------------- */
+
+/* The whole page is one drawing sheet: a 2px ink border inset from the
+   viewport, with a hairline inner border (the classic double rule). */
+.sheet {
+  margin: 0 clamp(8px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px);
+  border: 2px solid var(--ink);
+  border-top: 0;
+  position: relative;
 }
 
-/*
-  Reveal: visible by default. Only when JS is confirmed (html.js, set by an
-  inline script before first paint) do below-fold elements start hidden —
-  JS-off or JS-failed loads show content.
-*/
-.js [data-reveal] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition:
-    opacity 220ms var(--ease),
-    transform 220ms var(--ease),
-    visibility 0s linear 220ms;
+/* Each figure section: a 2px rule above, FIG. label top-left, sheet
+   number bottom-right. */
+.fig-section {
+  position: relative;
+  border-top: 2px solid var(--ink);
+  padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(64px, 8vw, 104px);
 }
-.js [data-reveal].is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 220ms var(--ease),
-    transform 220ms var(--ease),
-    visibility 0s;
+.fig-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 14px 9px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  line-height: 1;
+  background: var(--sheet);
 }
 
-/* Tabular numerals for mono data (specs, measurements). */
-.font-mono {
-  font-variant-numeric: tabular-nums;
+/* Primary action: the solid ink block. */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 60px;
+  padding: 0 24px;
+  background: var(--ink);
+  color: var(--sheet);
+  font-weight: 650;
+  font-size: 19px;
+  letter-spacing: -0.005em;
+  transition: background-color 160ms var(--ease-out);
+}
+.btn-ink:hover { background: #2b2b2b; }
+.btn-ink svg { transition: transform 200ms var(--ease-out); }
+.btn-ink:hover svg { transform: translateX(4px); }
+
+/* Secondary: outlined ink. */
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  font-weight: 620;
+  font-size: 15px;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.btn-line:hover { background: var(--ink); color: var(--sheet); }
+
+/* Section hatching, used as a tone in drawings. */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 7px);
 }
 
-/* Thin themed scrollbars (browser surface). */
-pre, html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(237, 243, 245, 0.35) transparent;
-}
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(237, 243, 245, 0.22);
-  border-radius: 8px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Code: ink-bordered plate, never a dark terminal costume. */
+pre, .code {
+  font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
-@media (max-width: 640px) {
-  pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
+/* Scrollbars and other browser surfaces belong to the sheet. */
+html, pre { scrollbar-width: thin; scrollbar-color: var(--graphite) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--graphite); border: 3px solid var(--sheet); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Line draw-in (the page's one motion) ------------------------------ */
+/* Visible by default; html.js arms the draw, and .is-drawn plays it. */
+.js [data-draw] path.draw,
+.js [data-draw] line.draw,
+.js [data-draw] polyline.draw,
+.js [data-draw] polygon.draw {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+}
+.js [data-draw].is-drawn .draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .js [data-draw] .draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+  .btn-ink svg, .btn-ink:hover svg { transition: none; transform: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }

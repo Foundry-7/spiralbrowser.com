@@ -1,87 +1,75 @@
 ---
+// The sheet's title block: the drafting convention for who drew it, what
+// it is, which revision, and where to find the rest.
 import SpiralMark from "./SpiralMark.astro";
-
 const repo = "https://github.com/Foundry-7/spiral-browser";
-const columns = [
-  {
-    title: "Build",
-    links: [
-      { label: "Build from source", href: "#build", external: false },
-      { label: "Full build guide", href: `${repo}/blob/main/README.md`, external: true },
-      { label: "Releases (none yet)", href: `${repo}/releases`, external: true },
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
-      { label: "Why a fourth engine", href: "#why", external: false },
-      { label: "Agent-safe browsing", href: "#agent", external: false },
-      { label: "Proof", href: "#proof", external: false },
-      { label: "Spec sheet", href: "#architecture", external: false },
-      { label: "Latest changes", href: "#changelog", external: false },
-    ],
-  },
-  {
-    title: "Project",
-    links: [
-      { label: "GitHub", href: repo, external: true },
-      { label: "Open issues", href: `${repo}/issues`, external: true },
-      { label: "License (MPL-2.0)", href: `${repo}/blob/main/LICENSE`, external: true },
-    ],
-  },
+const links = [
+  { label: "GitHub", href: repo },
+  { label: "Project state", href: `${repo}/blob/main/STATE.md` },
+  { label: "Plan", href: `${repo}/blob/main/PLAN.md` },
+  { label: "Licence (MPL-2.0)", href: `${repo}/blob/main/LICENSE` },
 ];
 ---
 
-<footer class="border-t border-hair">
-  <div class="mx-auto max-w-site px-5 pb-10 pt-14 sm:px-8 lg:px-16">
-    <div class="grid gap-10 md:grid-cols-12" data-reveal>
-      <div class="min-w-0 md:col-span-5">
-        <p class="flex items-center gap-3">
-          <span class="text-accentbright"><SpiralMark class="h-9 w-9" /></span>
-          <span class="text-4xl font-bold tracking-[-0.04em] text-mist">Spiral</span>
-        </p>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-mist/65">
-          An independent browser engine in safe Rust. Alpha today — follow along while it earns its window.
-        </p>
-        <p class="mt-4 text-sm text-mist/55">Alpha software from FoundrySeven. This site sets no cookies and loads no analytics.</p>
-      </div>
-
-      {
-        columns.map((col) => (
-          <nav class="min-w-0 md:col-span-2" aria-label={col.title}>
-            <h3 class="font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-mist/50">{col.title}</h3>
-            <ul class="mt-3 space-y-1">
-              {col.links.map((link) => (
-                <li>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      class="inline-flex h-11 items-center text-sm font-medium text-mist/75 transition-colors duration-150 hover:text-accentbright"
-                    >
-                      {link.label}<span class="sr-only"> (opens in new tab)</span>
-                    </a>
-                  ) : (
-                    <a
-                      href={link.href}
-                      class="inline-flex h-11 items-center text-sm font-medium text-mist/75 transition-colors duration-150 hover:text-accentbright"
-                    >
-                      {link.label}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
-      <div class="hidden md:col-span-1" />
-    </div>
-
-    <div class="mt-12 flex flex-col gap-3 border-t border-hair pt-6 font-mono text-xs text-mist/50 sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2026 FoundrySeven · MPL-2.0</p>
-      <a href="#top" class="inline-flex h-11 items-center transition-colors duration-150 hover:text-accentbright">Back to top</a>
-    </div>
+<footer class="titleblock" aria-label="Title block">
+  <div class="tb-cell tb-title">
+    <span class="tb-k t-letter">Title</span>
+    <span class="flex items-center gap-3 text-[26px] font-[760] [font-stretch:88%] tracking-[-0.02em]">
+      <SpiralMark class="h-8 w-8" /> Spiral Browser
+    </span>
+    <span class="mt-1 text-[15px] text-graphite">An independent browser engine in safe Rust.</span>
+  </div>
+  <div class="tb-cell">
+    <span class="tb-k t-letter">Revision</span>
+    <span>Pre-alpha · December 2026</span>
+  </div>
+  <div class="tb-cell">
+    <span class="tb-k t-letter">Drawn by</span>
+    <span>FoundrySeven</span>
+  </div>
+  <div class="tb-cell">
+    <span class="tb-k t-letter">Tracking</span>
+    <span>None. No cookies, no analytics.</span>
+  </div>
+  <nav class="tb-cell tb-links" aria-label="Project links">
+    <span class="tb-k t-letter">References</span>
+    <ul class="flex flex-wrap gap-x-5">
+      {links.map((l) => (
+        <li><a href={l.href} target="_blank" rel="noreferrer" class="ink-link inline-flex min-h-[44px] items-center">{l.label}<span class="sr-only"> (opens in new tab)</span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="tb-cell">
+    <span class="tb-k t-letter">Sheet</span>
+    <a href="#top" class="ink-link inline-flex min-h-[44px] items-center">4 of 4 · Back to top</a>
   </div>
 </footer>
+
+<style>
+  .titleblock {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    border-top: 2px solid var(--ink);
+    font-size: 15px;
+  }
+  .tb-cell {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 14px var(--gutter) 14px 18px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .tb-cell:first-child { padding-left: var(--gutter); }
+  .tb-title { grid-row: span 2; justify-content: center; }
+  .tb-links { grid-column: span 2; }
+  .tb-k { font-size: 10.5px; color: var(--graphite); }
+  .titleblock > :nth-child(4), .titleblock > :last-child { border-right: 0; }
+  .titleblock > :nth-last-child(-n + 2), .tb-title { border-bottom: 0; }
+  @media (max-width: 900px) {
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .tb-title { grid-column: span 2; grid-row: auto; border-bottom: 1px solid var(--ink); border-right: 0; padding-left: var(--gutter); }
+    .tb-links { grid-column: span 2; }
+    .tb-cell { border-right: 0; padding-left: var(--gutter); }
+    .titleblock > :nth-last-child(-n + 2) { border-bottom: 1px solid var(--ink); }
+    .titleblock > :last-child { border-bottom: 0; }
+  }
+</style>

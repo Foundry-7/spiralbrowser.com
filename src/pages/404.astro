@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SpiralMark from "../components/SpiralMark.astro";
 ---
 
 <!doctype html>
@@ -7,22 +8,19 @@ import "../styles/global.css";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Not found — Spiral Browser</title>
-    <meta name="theme-color" content="#0B0C19" />
+    <title>Not found: Spiral Browser</title>
+    <meta name="theme-color" content="#FBFBF8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="bg-night text-mist">
-    <main class="mx-auto flex min-h-screen max-w-site flex-col items-center justify-center px-5 text-center">
-      <p class="text-2xl font-bold tracking-[-0.02em]">Spiral</p>
-      <h1 class="mt-8 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">This page took a wrong turn.</h1>
-      <p class="mt-4 max-w-md leading-relaxed text-mist/70">
-        The address doesn't exist on this site. The homepage does, and it explains why a fourth browser engine exists.
-      </p>
-      <a
-        href="/"
-        class="mt-8 inline-flex h-12 items-center rounded-full bg-mist px-6 text-[15px] font-semibold text-night transition-colors duration-150 hover:bg-white"
-      >
-        Back to the homepage
-      </a>
+  <body>
+    <main class="m-[clamp(8px,1.4vw,20px)] flex min-h-[calc(100vh-2*clamp(8px,1.4vw,20px))] flex-col border-2 border-ink">
+      <p class="t-letter border-b-2 border-ink px-[var(--gutter)] py-3 text-[13px]">Fig. 404</p>
+      <div class="flex flex-1 flex-col items-start justify-center px-[var(--gutter)] py-16">
+        <SpiralMark class="h-12 w-12" />
+        <h1 class="t-display mt-8 max-w-[14ch] text-[clamp(2.6rem,6vw,4.6rem)]">This sheet isn't in the set.</h1>
+        <p class="mt-5 max-w-[46ch] text-graphite">The address doesn't exist. The homepage does, and it explains why a fourth browser engine exists.</p>
+        <a href="/" class="btn-ink mt-10 min-w-[280px]">Back to the homepage <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+      </div>
     </main>
   </body>
 </html>

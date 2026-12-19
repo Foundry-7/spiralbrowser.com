@@ -1,31 +1,45 @@
-// Page chrome: scroll reveals, OS-aware build instructions, copy buttons,
-// platform-aware ⌘/Ctrl labelling.
+// Page behaviour: line draw-in, FIG. 1 part highlighting, scrollspy,
+// OS-aware build stages and copy buttons.
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// --- Scroll reveal (visible by default; html.js gates the hidden start) -----
-const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
+// --- Line draw-in: the page's one motion. Lines are visible by default;
+// html.js arms them, and each [data-draw] plays once when it enters view.
+const drawEls = document.querySelectorAll<HTMLElement>("[data-draw]");
 if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
+  drawEls.forEach((el) => el.classList.add("is-drawn"));
 } else {
-  const observer = new IntersectionObserver(
+  const drawObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          entry.target.classList.add("is-drawn");
+          drawObserver.unobserve(entry.target);
         }
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    { threshold: 0.2 },
   );
-  revealEls.forEach((el) => observer.observe(el));
-  // Fail-safe (F42): never leave reveals trapped invisible if the
-  // observer never fires.
-  window.setTimeout(() => {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }, 1200);
+  drawEls.forEach((el) => drawObserver.observe(el));
+  // Fail-safe: never leave lines undrawn.
+  window.setTimeout(() => drawEls.forEach((el) => el.classList.add("is-drawn")), 2500);
 }
+
+// --- FIG. 1 part list: hovering a numbered part highlights it in the drawing.
+const canvas = document.querySelector<HTMLElement>(".fig1 .canvas");
+document.querySelectorAll<HTMLElement>("[data-part-key]").forEach((item) => {
+  const key = item.dataset.partKey;
+  const on = () => {
+    canvas?.classList.add(`hl-${key}`);
+    item.classList.add("is-hl");
+  };
+  const off = () => {
+    canvas?.classList.remove(`hl-${key}`);
+    item.classList.remove("is-hl");
+  };
+  item.addEventListener("mouseenter", on);
+  item.addEventListener("mouseleave", off);
+});
 
 // --- Nav scrollspy: mark the section currently in view (F7) ------------------
 const spyLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
@@ -44,16 +58,25 @@ if (spyLinks.length > 0 && "IntersectionObserver" in window) {
     },
     { rootMargin: "-30% 0px -55% 0px" },
   );
-  ["why", "agent", "proof", "build", "architecture", "appendix"].forEach((id) => {
+  ["agent", "why", "proof", "build"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
 }
 
+// --- Nav activation moves focus to the section (keyboard/SR wayfinding) -----
+spyLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    const el = document.getElementById(link.dataset.navLink ?? "");
+    el?.focus({ preventScroll: true });
+  });
+});
+
 // --- Platform detection (shared by OS tabs and ⌘/Ctrl labels) ----------------
 const ua = navigator.userAgent.toLowerCase();
 type OsId = "macos" | "linux" | "windows";
-const detected: OsId = ua.includes("win")
+const isMobileUA = /android|iphone|ipad|mobile/i.test(ua);
+const detected: OsId = /win(dows|32|64)/.test(ua)
   ? "windows"
   : ua.includes("linux") || ua.includes("android")
     ? "linux"
@@ -64,8 +87,6 @@ const OS_NAMES: Record<OsId, string> = {
   windows: "Windows",
 };
 
-// (The old replica demo's ⌘K labelling is gone with the replica.)
-
 // --- OS tabs (build block): complete tab pattern incl. Home/End (F19) ------- 
 const osButtons = Array.from(
   document.querySelectorAll<HTMLButtonElement>("[data-os-btn]"),
@@ -75,14 +96,11 @@ function activateOs(id: OsId, focus = false): void {
   const lbl = document.getElementById("os-detected");
   if (lbl)
     lbl.textContent =
-      !isMobileUA && id === detected ? `Detected: ${OS_NAMES[id]}` : `Viewing: ${OS_NAMES[id]}`;
+      !isMobileUA && id === detected ? `Detected: ${OS_NAMES[id]}` : `Showing: ${OS_NAMES[id]}`;
   for (const btn of osButtons) {
     const active = btn.dataset.osBtn === id;
     btn.setAttribute("aria-selected", String(active));
     btn.tabIndex = active ? 0 : -1;
-    btn.classList.toggle("bg-mist", active);
-    btn.classList.toggle("text-night", active);
-    btn.classList.toggle("text-mist/60", !active);
     if (active && focus) btn.focus();
   }
   document
@@ -115,37 +133,73 @@ osButtons.forEach((btn, index) => {
 });
 
 const detectedEl = document.getElementById("os-detected");
-const isMobileUA = /android|iphone|ipad|mobile/i.test(ua);
 if (isMobileUA) {
-  // Phones/tablets cannot build Spiral yet — never guess macOS for them (F47).
-  // Still select the first tab so the tablist is keyboard-reachable (F41).
+  // Phones/tablets cannot build Spiral yet: never guess macOS for them.
+  // Still select the first tab so the tablist is keyboard-reachable, and
+  // show the in-panel phone notice so the default panel is not mistaken
+  // for phone instructions.
   activateOs("macos");
-  if (detectedEl) detectedEl.textContent = "Desktop builds — choose yours:";
+  if (detectedEl) detectedEl.textContent = "Desktop builds only";
+  document
+    .querySelectorAll<HTMLElement>("[data-os-phone-note]")
+    .forEach((note) => note.removeAttribute("hidden"));
 } else {
   activateOs(detected);
   if (detectedEl) detectedEl.textContent = `Detected: ${OS_NAMES[detected]}`;
 }
 
-// --- Appendix details: summary label tracks state; #architecture opens (F29) -
-const specDetails = document.querySelector<HTMLDetailsElement>("#architecture details");
-const specLabel = document.getElementById("spec-summary-label");
-function syncSpecLabel(): void {
-  if (specLabel)
-    specLabel.textContent = specDetails?.open
-      ? "Close the spec sheet"
-      : "Open the full spec sheet";
-}
-specDetails?.addEventListener("toggle", syncSpecLabel);
-function openSpecIfHash(): void {
-  if (window.location.hash === "#architecture" && specDetails)
-    specDetails.open = true;
-}
-window.addEventListener("hashchange", openSpecIfHash);
-openSpecIfHash();
-syncSpecLabel();
-
-// --- Copy buttons: honest success/failure with live announcement (F20) -----
+// --- Copy buttons: honest success/failure with live announcement -------------
 const copyStatus = document.getElementById("copy-status");
+
+// One copy path for every button: Clipboard API, then a textarea
+// execCommand fallback (deprecated, but the only fallback in
+// non-secure contexts). Per-stage buttons additionally select the
+// command text on failure so it stays ready to copy by hand.
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fall through to the textarea fallback.
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
+// Feedback label that survives rapid re-clicks: the original label is
+// captured once, and each click reschedules the restore.
+const feedbackTimers = new WeakMap<HTMLButtonElement, number>();
+function setFeedback(
+  btn: HTMLButtonElement,
+  okText: string,
+  failText: string,
+  ok: boolean,
+): void {
+  if (!btn.dataset.original) btn.dataset.original = btn.textContent ?? "";
+  btn.textContent = ok ? okText : failText;
+  const prev = feedbackTimers.get(btn);
+  if (prev) window.clearTimeout(prev);
+  feedbackTimers.set(
+    btn,
+    window.setTimeout(() => {
+      btn.textContent = btn.dataset.original ?? "";
+      feedbackTimers.delete(btn);
+    }, 2500),
+  );
+}
 
 document
   .querySelectorAll<HTMLButtonElement>("[data-copy]")
@@ -155,33 +209,21 @@ document
       const text = pre?.textContent?.trim();
       if (!text) return;
 
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      } catch {
+      let copied = await copyText(text);
+      if (!copied && pre) {
+        // Last resort: select the command so it is ready to copy by hand.
         const range = document.createRange();
-        if (pre) {
-          range.selectNodeContents(pre);
-          const selection = window.getSelection();
-          selection?.removeAllRanges();
-          selection?.addRange(range);
-          // Deprecated copy fallback for non-secure contexts.
-          copied = document.execCommand("copy");
-          if (copied) selection?.removeAllRanges();
-          // On failure the selection stays, so the text is ready to copy by hand.
-        }
+        range.selectNodeContents(pre);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
       }
 
-      const original = btn.textContent;
-      btn.textContent = copied ? "Copied" : "Copy failed";
+      setFeedback(btn, "Copied", "Copy failed", copied);
       if (copyStatus)
         copyStatus.textContent = copied
           ? "Copied to clipboard."
-          : "Copy failed — select the command text below to copy it manually.";
-      window.setTimeout(() => {
-        btn.textContent = original;
-      }, 2500);
+          : "Copy failed. Select the command text to copy it manually.";
     });
   });
 
@@ -197,22 +239,12 @@ document
         .map((pre) => pre.textContent?.trim() ?? "")
         .join("\n\n");
 
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      } catch {
-        copied = false;
-      }
+      const copied = await copyText(text);
 
-      const original = btn.textContent;
-      btn.textContent = copied ? "Copied all stages" : "Copy failed — copy each stage below";
+      setFeedback(btn, "Copied all stages", "Copy failed. Copy each stage below", copied);
       if (copyStatus)
         copyStatus.textContent = copied
           ? "All stages copied to clipboard, in order."
-          : "Copy failed — copy each stage block by hand.";
-      window.setTimeout(() => {
-        btn.textContent = original;
-      }, 2500);
+          : "Copy failed. Copy each stage block by hand.";
     });
   });

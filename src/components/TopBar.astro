@@ -2,65 +2,106 @@
 import SpiralMark from "./SpiralMark.astro";
 
 const nav = [
-  { label: "Why", href: "#why" },
-  { label: "Agent-safe", href: "#agent" },
-  { label: "Proof", href: "#proof" },
-  { label: "Build", href: "#build" },
+  { label: "Agent", href: "#agent", fig: "1" },
+  { label: "Engines", href: "#why", fig: "2" },
+  { label: "Readings", href: "#proof", fig: "3" },
+  { label: "Build", href: "#build", fig: "4" },
 ];
-
-const githubIcon =
-  "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.57-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.38-2.06 3.74-4.02 3.95.31.27.59.8.59 1.62 0 1.17-.01 2.11-.01 2.4 0 .21.15.46.55.38C17.71 14.53 20 11.54 20 8c0-4.42-3.58-8-8-8Z";
 ---
 
-<header class="sticky top-0 z-50 bg-night/90 backdrop-blur">
-  <div class="mx-auto flex h-[72px] max-w-site items-center justify-between gap-3 px-5 sm:px-8 lg:px-16">
-    <a href="#top" class="flex shrink-0 items-center gap-2.5 text-mist" aria-label="Spiral — back to top">
-      <span class="text-accentbright"><SpiralMark class="h-7 w-7" /></span>
-      <span class="text-[17px] font-bold tracking-[-0.02em]">Spiral</span>
-      <span class="hidden text-[13px] text-mist/55 lg:inline">Browser</span>
+<header class="topbar sticky top-0 z-50">
+  <div class="topbar-row">
+    <a href="#top" class="flex min-h-[44px] shrink-0 items-center gap-2.5" aria-label="Spiral: back to top">
+      <SpiralMark class="h-7 w-7" />
+      <span class="t-letter text-[17px] font-[800] tracking-[0.12em]">Spiral</span>
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+    <nav class="hidden items-stretch md:flex" aria-label="Primary">
       {
         nav.map((item) => (
-          <a
-            href={item.href}
-            data-nav-link={item.href.slice(1)}
-            class="inline-flex h-11 items-center text-sm font-medium text-mist/80 transition-colors duration-150 hover:text-accentbright"
-          >
-            {item.label}
+          <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link">
+            <span class="t-letter text-[11px] text-graphite">Fig.&nbsp;{item.fig}</span>
+            <span class="text-[15px] font-[600]">{item.label}</span>
           </a>
         ))
       }
     </nav>
 
-    <a
-      href="https://github.com/Foundry-7/spiral-browser"
-      target="_blank"
-      rel="noreferrer"
-      class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-mist px-4 text-sm font-semibold text-night transition-colors duration-150 hover:bg-white"
-    >
-      <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path d={githubIcon} />
-      </svg>
+    <a href="https://github.com/Foundry-7/spiral-browser" target="_blank" rel="noreferrer" class="btn-line shrink-0">
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       Follow<span class="sr-only"> Spiral on GitHub (opens in new tab)</span>
     </a>
   </div>
 
-  {/* Mobile nav row — links must not vanish below md. */}
-  <nav class="border-t border-hair md:hidden" aria-label="Primary sections">
-    <div class="mx-auto flex max-w-site flex-wrap items-center gap-x-1 px-4 py-1 sm:px-7">
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            data-nav-link={item.href.slice(1)}
-            class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded px-1.5 text-[13px] font-medium text-mist/80 transition-colors duration-150 hover:text-accentbright"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
+  <nav class="topbar-mobile md:hidden" aria-label="Sections">
+    {
+      nav.map((item) => (
+        <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link-m">
+          {item.label}
+        </a>
+      ))
+    }
   </nav>
 </header>
+
+<style>
+  .topbar {
+    margin: 0 clamp(8px, 1.4vw, 20px);
+    margin-top: clamp(8px, 1.4vw, 20px);
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+  }
+  .topbar::before {
+    /* Cover the gap above the sticky bar so content never shows through. */
+    content: "";
+    position: absolute;
+    inset: auto -2px calc(100% + 2px) -2px;
+    height: 22px;
+    background: var(--sheet);
+  }
+  .topbar-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 0 0 0 var(--gutter);
+  }
+  .topbar-row > a:first-child { align-self: center; }
+  .topbar-row > .btn-line {
+    align-self: stretch;
+    border-width: 0 0 0 2px;
+    padding: 0 22px;
+    min-height: 0;
+  }
+  .nav-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: 0 22px;
+    border-left: 2px solid var(--ink);
+    min-width: 116px;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .nav-link:hover { background: #efefe9; }
+  .nav-link[aria-current="location"] { background: var(--ink); color: var(--sheet); }
+  .nav-link[aria-current="location"] span { color: inherit; }
+
+  .topbar-mobile { display: none; }
+  @media (max-width: 767px) { .topbar-mobile {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 2px solid var(--ink);
+  } }
+  .nav-link-m {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-link-m + .nav-link-m { border-left: 1px solid var(--ink); }
+  .nav-link-m[aria-current="location"] { background: var(--ink); color: var(--sheet); }
+</style>
