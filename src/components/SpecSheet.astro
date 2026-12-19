@@ -1,0 +1,140 @@
+---
+// Grouped by evidence level: what runs today, what is decided,
+// what is only targeted. Source notes are links to the file in the repo.
+const repo = "https://github.com/Foundry-7/spiral-browser/blob/main";
+
+const groups = [
+  {
+    title: "Runs today",
+    rows: [
+      {
+        term: "Engines",
+        value: "Forge (subset shipped) reads pages; Vortex (in flight) runs JavaScript; Gyre (subset shipped) arranges them. Filter runs network blocking on the slice path today; Context is types only; agent enforcement ships in measured slices.",
+        note: "Architecture doc",
+        href: `${repo}/docs/architecture.md`,
+      },
+      {
+        term: "Process model",
+        value: "Headless slice binary by default: fetch a page you serve locally, filter, parse, lay out, paint, write a PNG. The hello frame is an explicit --hello mode. No window yet.",
+        note: "Binary entry point",
+        href: `${repo}/crates/spiral-browser/src/main.rs`,
+      },
+      {
+        term: "Networking",
+        value: "Fetching for real: HTTPS (rustls), DNS (Hickory), redirects, per-origin pooling, partitioned cookies, streaming, and WebSockets. HTTP/2 and 3 are later work.",
+        note: "Networking crates",
+        href: `${repo}/crates/spiral-network`,
+      },
+      {
+        term: "Rendering",
+        value: "Software PNG renderer with a 5x7 bitmap font today. The windowed shell is where GPU presentation belongs; it does not exist yet.",
+        note: "Project state",
+        href: `${repo}/STATE.md`,
+      },
+    ],
+  },
+  {
+    title: "Designed, not yet running",
+    rows: [
+      {
+        term: "Process model — target",
+        value: "Hybrid: shared-everything contexts for trusted, local, and agent workspaces; isolated processes by default for arbitrary web content. The 1.5x slope gate was measured and missed, so isolation remains the default.",
+        note: "The three pillars",
+        href: `${repo}/PLAN.md#the-three-pillars-the-differentiators`,
+      },
+      {
+        term: "Ad policy",
+        value: "Worst offenders only. Layout-breaking banners, popups, autoplay, and interstitials go; reasonable ads stay. No third-party tracking.",
+        note: "Pillar three",
+        href: `${repo}/PLAN.md#the-three-pillars-the-differentiators`,
+      },
+      {
+        term: "Telemetry",
+        value: "None shipped. Optional diagnostics are later work, off unless you enable them.",
+        note: "The plan",
+        href: `${repo}/PLAN.md`,
+      },
+    ],
+  },
+  {
+    title: "Measured gates",
+    rows: [
+      {
+        term: "Memory gates — measured",
+        value: "Pre-registered and measured on the GC prototype: marginal-tab slope 1.0003x missed the 1.5x gate (per-site isolation stays the default); accounting residual 28.8% missed the hard-budget bar (soft budgets only); checkpoint restore passed on a narrow tier, product commitment NO-GO.",
+        note: "Measurement programme",
+        href: `${repo}/docs/decisions/0011-bet1-bet4-measurement-programme.md`,
+      },
+    ],
+  },
+  {
+    title: "Project facts",
+    rows: [
+      {
+        term: "Language & license",
+        value: "Rust (pinned by rust-toolchain.toml), zero unsafe in engine crates. MPL-2.0, © 2026 FoundrySeven.",
+        note: "Readme",
+        href: `${repo}/README.md`,
+      },
+      {
+        term: "Platforms — build",
+        value: "macOS, Linux, and Windows build targets; CI builds and tests on all three operating systems.",
+        note: "Try it",
+        href: `${repo}/README.md#try-it`,
+      },
+      {
+        term: "Version",
+        value: "Alpha research engine, unreleased. Measured baselines: WPT parser 43.2% (654/1513), Test262 smoke 45.4% (148/326).",
+        note: "Project state",
+        href: `${repo}/STATE.md`,
+      },
+    ],
+  }
+];
+---
+
+<section id="architecture" aria-labelledby="architecture-heading" class="border-t border-hair" data-reveal>
+  <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="architecture-heading" class="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Spec sheet: the receipts</h2>
+      <p class="max-w-sm text-sm leading-relaxed text-mist/65">
+        The full spec sheet, for evaluators. Every row links to its source file in the
+        <a class="text-accentbright underline underline-offset-4 hover:text-mist" href="https://github.com/Foundry-7/spiral-browser" target="_blank" rel="noreferrer">GitHub repo<span class="sr-only"> (opens in new tab)</span></a>.
+        Most visitors can skip straight to Build.
+      </p>
+    </div>
+
+    <details class="mt-8">
+      <summary class="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-accentbright underline underline-offset-4 hover:text-mist">
+        <span id="spec-summary-label">Open the full spec sheet</span>
+      </summary>
+      {
+        groups.map((group) => (
+          <div class="mt-10">
+            <h3 class="font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-mist/50">{group.title}</h3>
+            <dl class="mt-2 border-t border-hair">
+              {group.rows.map((row) => (
+                <div class="grid gap-1 border-b border-hair py-4 sm:grid-cols-12 sm:gap-6">
+                  <dt class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/55 sm:col-span-3 sm:pt-0.5">{row.term}</dt>
+                  <dd class="text-[15px] leading-relaxed text-mist/80 sm:col-span-6">{row.value}</dd>
+                  <dd class="font-mono text-xs sm:col-span-3 sm:pt-0.5 sm:text-right">
+                    <a href={row.href} target="_blank" rel="noreferrer" class="text-mist/55 underline-offset-4 transition-colors duration-150 hover:text-accentbright hover:underline">
+                      {row.note}<span class="sr-only"> (opens in new tab)</span>
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+    </details>
+
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-hair pt-6 font-mono text-xs text-mist/55">
+      <span class="uppercase tracking-[0.14em]">For evaluators:</span>
+      <a class="text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/blob/main/STATE.md" target="_blank" rel="noreferrer">Project state<span class="sr-only"> (opens in new tab)</span></a>
+      <a class="text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Architecture doc<span class="sr-only"> (opens in new tab)</span></a>
+      <a class="text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/blob/main/docs/decisions/0018-marketing-site.md" target="_blank" rel="noreferrer">This site's decision record<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+  </div>
+</section>
