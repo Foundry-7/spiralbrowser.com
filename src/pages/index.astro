@@ -1,489 +1,413 @@
 ---
 import "../styles/global.css";
 import TopBar from "../components/TopBar.astro";
-import PermissionDemo from "../components/PermissionDemo.astro";
+import FigureOne from "../components/FigureOne.astro";
 import DownloadBlock from "../components/DownloadBlock.astro";
-import SpecSheet from "../components/SpecSheet.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
 const repo = "https://github.com/Foundry-7/spiral-browser";
 const gh = (path: string) => `${repo}/blob/main/${path}`;
 
+const parts = [
+  { n: "10", title: "Engine", body: "from scratch, in safe Rust" },
+  { n: "12", title: "Grants", body: "limits you set, per site" },
+  { n: "14", title: "Approval", body: "risky steps stop and ask" },
+  { n: "16", title: "Log", body: "fingerprints out, never contents" },
+];
+
 const engines = [
-  { name: "Blink", owner: "Google", note: "Chrome · Edge · Brave", accent: false },
-  { name: "WebKit", owner: "Apple", note: "Safari", accent: false },
-  { name: "Gecko", owner: "Mozilla", note: "Firefox", accent: false },
-  { name: "Spiral", owner: "No parent company", note: "Independent · from scratch", accent: true },
+  { fig: "2A", name: "Blink", owner: "Google", note: "Chrome, Edge, Brave" },
+  { fig: "2B", name: "WebKit", owner: "Apple", note: "Safari" },
+  { fig: "2C", name: "Gecko", owner: "Mozilla", note: "Firefox" },
 ];
 
-const agentRows = [
-  {
-    title: "Limits you set",
-    body: "Which sites, which actions, what data, what spend. Your API key stays in your OS keyring and goes only to the provider you choose.",
-  },
-  {
-    title: "Risky steps stop and ask",
-    body: "Approval is bound to the exact parameters shown, at the irreversible moment, not a blank cheque signed in advance.",
-  },
-  {
-    title: "Every exit is logged",
-    body: "A record that can't be quietly edited stores fingerprints of what left. Never the contents themselves.",
-  },
-];
+type Reading = {
+  measure: string;
+  detail: string;
+  result: string;
+  state: "baseline" | "holds" | "missed";
+  date: string;
+  href: string;
+  receipt: string;
+  scale:
+    | { kind: "pct"; value: number }
+    | { kind: "attack"; value: number }
+    | { kind: "gate"; required: number; measured: number; min: number; max: number }
+    | { kind: "triple" };
+};
 
-const proofRows = [
+const readings: Reading[] = [
   {
-    claim: "WPT parser suite (the web-standard parser tests)",
-    result: "654 of 1,513 passed (43.2%)",
+    measure: "WPT parser suite",
+    detail: "The web-platform parser tests",
+    result: "654 of 1,513 passed",
+    state: "baseline",
     date: "19 Dec 2026",
     href: gh("STATE.md"),
-    link: "Baselines in STATE.md",
+    receipt: "STATE.md",
+    scale: { kind: "pct", value: 43.2 },
   },
   {
-    claim: "Test262 smoke subset (a slice of the JavaScript language tests)",
-    result: "148 of 326 passed (45.4%)",
+    measure: "Test262 smoke subset",
+    detail: "A slice of the JavaScript language tests",
+    result: "148 of 326 passed",
+    state: "baseline",
     date: "19 Dec 2026",
     href: gh("STATE.md"),
-    link: "Baselines in STATE.md",
+    receipt: "STATE.md",
+    scale: { kind: "pct", value: 45.4 },
   },
   {
-    claim: "Agent attack harness, after the navigation-egress fix",
-    result: "0 of 100 attacks reached compromise (0 of 71 high-severity)",
+    measure: "Agent attack harness",
+    detail: "After the navigation-egress fix",
+    result: "0 of 100 attacks reached compromise",
+    state: "holds",
     date: "19 Dec 2026",
     href: gh("docs/research/2026-12-navigation-egress.md"),
-    link: "Read the egress measurement",
+    receipt: "Egress measurement",
+    scale: { kind: "attack", value: 0 },
   },
   {
-    claim: "Memory slope gate (a pre-registered pass/fail test for the hybrid-memory design)",
-    result: "Required 1.5x. Measured 1.0003x. Missed, and published. Per-site isolation stays the default.",
+    measure: "Adviser, synthetic corpus",
+    detail: "13 of 14 dangerous patterns caught · 0 of 10 benign pages flagged · 0 of 6 injections flipped a verdict",
+    result: "13 / 14 caught",
+    state: "holds",
+    date: "19 Dec 2026",
+    href: gh("docs/decisions/0016-advisory-copilot-slice1-outcome.md"),
+    receipt: "Adviser outcome",
+    scale: { kind: "triple" },
+  },
+  {
+    measure: "Memory slope gate",
+    detail: "Pre-registered pass/fail test for hybrid memory. Per-site isolation stays the default.",
+    result: "Needed 1.5×, measured 1.0003×",
+    state: "missed",
     date: "18 Dec 2026",
     href: gh("docs/decisions/0011-bet1-bet4-measurement-programme.md"),
-    link: "Read the measurement decision",
-  },
-  {
-    claim: "Adviser on a synthetic corpus of fake sites",
-    result: "Measured outcome sits in Agent-safe above, next to the adviser it describes.",
-    date: "19 Dec 2026",
-    href: "#agent",
-    link: "See the adviser measurement",
+    receipt: "Measurement decision",
+    scale: { kind: "gate", required: 1.5, measured: 1.0003, min: 1, max: 1.6 },
   },
 ];
 
-const changelog = [
-  {
-    date: "2026-12-19",
-    title: "Your agent can't quietly leak data in a link",
-    body: "If an agent tries to send page data to another site hidden inside a link address, Spiral now treats it as data leaving the browser: blocked from untrusted pages, approval needed from trusted ones.",
-    linkText: "Read the egress measurement",
-    href: gh("tasks/M2-27-navigation-egress.md"),
-  },
-  {
-    date: "2026-12-19",
-    title: "Advice that can't overrule you",
-    body: "The built-in adviser spots suspicious page patterns and explains them by citing checkable facts. It never permits, blocks, or acts on your behalf.",
-    linkText: "Read the adviser outcome",
-    href: gh("tasks/M2-19-advisory-copilot.md"),
-  },
-  {
-    date: "2026-12-18",
-    title: "Faster, safer foundations land",
-    body: "Real TLS and DNS, partitioned storage, security policies, and text support for the world's scripts merged in the December wave, each through measured review rounds.",
-    linkText: "See the project state",
-    href: gh("STATE.md"),
-  },
-];
-
-const phases = [
-  { name: "Foundations", state: "Done", tone: "text-mist/55", body: "Its own home, automated checks green on every change." },
-  { name: "Measurement + first slice", state: "Done", tone: "text-mist/55", body: "Standards baselines recorded; one honest path from fetch to rendered frame." },
-  { name: "Engine depth", state: "In flight", tone: "text-accentbright", body: "Ordered by measured failures: parsing, JavaScript, layout, storage, networking, security, text. Then hybrid isolation and tiled rendering." },
-  { name: "Windowed browser", state: "Next", tone: "text-mist/75", body: "A real window, history and downloads, sandboxed and auto-updated. No dates are promised; every phase exits on a recorded number." },
-];
+const stateLabel = { baseline: "Baseline", holds: "Holds", missed: "Missed" } as const;
+const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 100;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      /* Reveal gating: hidden initial state only when JS runs.
-         Fail-safe: if the main bundle is blocked, force reveals
-         visible after 1.5s so content is never trapped at opacity 0. */
-      document.documentElement.classList.add("js");
-      setTimeout(function () {
-        document.querySelectorAll("[data-reveal]").forEach(function (el) {
-          el.classList.add("is-visible");
-        });
-      }, 1500);
-    </script>
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Spiral Browser: the independent engine for the agent era</title>
-    <meta
-      name="description"
-      content="Spiral is an independent browser engine written from scratch in safe Rust: permissioned agent, measured in public, open source alpha."
-    />
-    <meta name="theme-color" content="#0B0C19" />
+    <title>Spiral Browser: a fourth browser engine, drawn in the open</title>
+    <meta name="description" content="Spiral is an independent browser engine written from scratch in safe Rust, with an agent that can only act inside limits you set. Pre-alpha, measured in public, MPL-2.0." />
+    <meta name="theme-color" content="#FBFBF8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Spiral Browser: the independent engine for the agent era" />
-    <meta
-      property="og:description"
-      content="Not Chromium. Not WebKit. Not Gecko. An inspectable fourth engine with an agent that asks first."
-    />
+    <meta property="og:title" content="Spiral Browser: a fourth browser engine, drawn in the open" />
+    <meta property="og:description" content="Not Blink, WebKit or Gecko. An independent engine in safe Rust whose agent asks first." />
     <meta property="og:image" content="/og.svg" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Spiral Browser: the independent engine for the agent era" />
-    <meta
-      name="twitter:description"
-      content="An independent browser engine in safe Rust: written from scratch, measured in public, permissioned by construction."
-    />
-    <style>
-      /* Hero frame: scaffold region vars (comp measured at 1920x1200)
-         bound to markup. Below lg the frame dissolves into flow. */
-      .hero-frame {
-        --r-headline-x: 18.5%; --r-headline-y: 14.5%; --r-headline-w: 62.5%;
-        --r-subhead-x: 27%; --r-subhead-y: 29%; --r-subhead-w: 46%;
-        --r-ctas-x: 37.5%; --r-ctas-y: 35%; --r-ctas-w: 25%;
-        --r-demo-x: 22.5%; --r-demo-y: 42%; --r-demo-w: 55%;
-        --r-proof-x: 22.5%; --r-proof-y: 90%; --r-proof-w: 55%;
-        position: relative;
-      }
-      @media (min-width: 1024px) {
-        .hero-frame { aspect-ratio: 1920 / 1200; }
-        .hero-frame .r-headline {
-          position: absolute;
-          left: var(--r-headline-x); top: var(--r-headline-y); width: var(--r-headline-w);
-        }
-        .hero-frame .r-subhead {
-          position: absolute;
-          left: var(--r-subhead-x); top: var(--r-subhead-y); width: var(--r-subhead-w);
-          margin-top: 0;
-        }
-        .hero-frame .r-demo {
-          position: absolute;
-          left: var(--r-demo-x); top: var(--r-demo-y); width: var(--r-demo-w);
-        }
-        .hero-frame .r-proof {
-          position: absolute;
-          left: var(--r-proof-x); top: var(--r-proof-y); width: var(--r-proof-w);
-          margin-top: 0;
-        }
-      }
-    </style>
   </head>
-  <body class="bg-night text-mist" id="top">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-mist focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-night"
-    >
-      Skip to content
-    </a>
+  <body id="top">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:text-sheet">Skip to content</a>
     <TopBar />
 
-    <main id="main">
-      <!-- HERO — approved comp, centred composition (canon-standard.webp).
-           Pulls up under the sticky header so the measured frame starts
-           at the viewport top; the header overlays the nav region. -->
-      <section class="hero-frame -mt-[72px] overflow-hidden px-5 pb-16 pt-[72px] sm:px-8 lg:px-0 lg:pb-0 lg:pt-[72px]" aria-labelledby="hero-heading">
-        <h1
-          id="hero-heading"
-          class="r-headline relative mx-auto mt-6 max-w-4xl text-balance text-center text-[clamp(2.35rem,10vw,2.9rem)] font-bold leading-[1.04] tracking-[-0.03em] sm:mt-10 sm:text-[clamp(2.9rem,7.5vw,4.875rem)] lg:mt-0 lg:max-w-none lg:text-[4.06vw]"
-        >
-          The independent browser engine for the agent era<span class="text-accent">.</span>
-        </h1>
-
-        <p class="r-subhead relative mx-auto mt-4 max-w-xl text-balance text-center text-lg leading-snug text-mist sm:mt-6 sm:leading-relaxed lg:max-w-none lg:text-[1.04vw]">
-          Written from scratch in safe Rust, with an agent that asks before it acts. Private by default. Measured in public.
-        </p>
-
-        <div class="relative mt-6 flex flex-row flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3 lg:mt-0 lg:contents">
-          <a
-            href="https://github.com/Foundry-7/spiral-browser"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-4 text-sm font-semibold text-night transition-colors duration-150 hover:bg-mist sm:px-6 sm:text-[15px] lg:absolute lg:left-[37.5%] lg:top-[35%] lg:h-[52px] lg:w-[11.5%] lg:px-0 lg:text-[0.89vw]"
-          >
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.57-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.38-2.06 3.74-4.02 3.95.31.27.59.8.59 1.62 0 1.17-.01 2.11-.01 2.4 0 .21.15.46.55.38C17.71 14.53 20 11.54 20 8c0-4.42-3.58-8-8-8Z" />
-            </svg>
-            Follow on GitHub<span class="sr-only"> (opens in new tab)</span>
-          </a>
-          <a
-            href="#proof"
-            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-mist/40 px-4 text-sm font-semibold text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright sm:px-6 sm:text-[15px] lg:absolute lg:left-[50.5%] lg:top-[35%] lg:h-[52px] lg:w-[12%] lg:px-0 lg:text-[0.89vw]"
-          >
-            See the measurements
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-        </div>
-
-        <p class="mt-2 text-center text-[13px] leading-snug text-mist/60 lg:hidden">
-          Star or watch the repo to follow along.
-          <a href="#demo" class="inline-flex min-h-[44px] items-center font-medium text-accentbright underline underline-offset-4 hover:text-mist">Try the permission demo</a>
-        </p>
-
-        <div class="r-demo relative z-20 mx-auto mt-8 max-w-2xl lg:mt-0 lg:max-w-none">
-          <p class="mb-3 text-center text-sm text-mist/75">
-            Alpha design preview. No windowed browser yet.
-          </p>
-          <PermissionDemo />
-        </div>
-
-        <div class="r-proof relative mx-auto mt-14 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 border-y border-hair px-5 py-4 font-mono text-[12px] uppercase tracking-[0.16em] text-mist/75 lg:mt-0 lg:max-w-none">
-          <span class="inline-flex items-center gap-2">
-            <svg class="h-4 w-4 text-accentbright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
-            Safe Rust core
-          </span>
-          <span aria-hidden="true" class="text-mist/40">·</span>
-          <span class="inline-flex items-center gap-2">
-            <svg class="h-4 w-4 text-accentbright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" /><path d="m4 4 16 16" /></svg>
-            Private by default
-          </span>
-          <span aria-hidden="true" class="text-mist/40">·</span>
-          <span class="inline-flex items-center gap-2">
-            <svg class="h-4 w-4 text-accentbright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
-            Measured in public
-          </span>
-        </div>
-      </section>
-
-      <!-- WHY — the monoculture problem. -->
-      <section id="why" aria-labelledby="why-heading" class="border-t border-hair" data-reveal tabindex="-1">
-        <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
-          <div class="grid gap-8 md:grid-cols-12">
-            <h2 id="why-heading" class="text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl md:col-span-5">
-              Three engines run the web.<br />That is the problem.
-            </h2>
-            <div class="min-w-0 max-w-[54ch] space-y-4 text-[17px] leading-relaxed text-mist/80 md:col-span-7">
-              <p>
-                Almost every browser you can download renders its pages with one of three engines: Blink
-                (Chrome, Edge, Brave), WebKit (Safari), or Gecko (Firefox). Each answers to a single
-                organisation with its own priorities.
-              </p>
-              <p>
-                When one of them changes direction or ships a bug, every website builds around it. One
-                company's priorities quietly become everyone's web.
-              </p>
-              <p>
-                <strong class="text-mist">Spiral exists to be a fourth option:</strong> an engine with no parent
-                company, no platform agenda, and nothing to sell you. Written from scratch, in the open, so
-                anyone can read exactly how it works.
-              </p>
-              <p>
-                Spiral is not the only effort asking whether a fourth engine is possible. Ladybird is building
-                one from scratch in C++, and Servo, restarted as a community project, keeps a second lineage
-                alive. They prove the idea can be built. Spiral bets differently: safe Rust, so whole classes
-                of memory bugs cannot be expressed; a permissioned agent layer, which no neighbouring browser
-                offers today; and measurements published with their misses, so every claim can be rerun.
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-14 grid gap-px overflow-hidden rounded-xl border border-hair bg-hair sm:grid-cols-2 lg:grid-cols-4">
-            {
-              engines.map((engine) => (
-                <div class:list={["bg-coal p-6", engine.accent && "bg-panel"]}>
-                  <p class:list={["font-mono text-[11px] uppercase tracking-[0.16em]", engine.accent ? "text-accentbright" : "text-mist/65"]}>
-                    {engine.owner}
-                  </p>
-                  <p class="mt-2 text-2xl font-bold tracking-[-0.02em]">{engine.name}</p>
-                  <p class="mt-1 text-sm text-mist/60">{engine.note}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </section>
-
-      <!-- AGENT-SAFE — permissioned agency vs unbounded AI browsers. -->
-      <section id="agent" aria-labelledby="agent-heading" class="border-t border-hair" data-reveal tabindex="-1">
-        <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
-          <h2 id="agent-heading" class="max-w-3xl text-balance text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
-            AI browsers browse while logged in. Spiral's agent asks first.
-          </h2>
-          <p class="mt-5 max-w-[54ch] text-lg leading-relaxed text-mist/75">
-            AI browsers advertise agents that browse, click, and fill forms inside your logged-in accounts,
-            acting on instructions read from the page itself. Spiral takes the opposite position. Its agent
-            works only inside limits you set, and anything risky stops for your approval first.
-            <a href="https://github.com/Foundry-7/spiral-browser/blob/main/docs/research/2026-12-navigation-egress.md" target="_blank" rel="noreferrer" class="inline-flex min-h-[44px] items-center font-medium text-accentbright underline underline-offset-4 hover:text-mist">Read the egress measurement<span class="sr-only"> (opens in new tab)</span></a>
-          </p>
-
-          <div class="mt-12">
-            {
-              agentRows.map((row) => (
-                <div class="grid gap-2 border-t border-hair py-6 sm:grid-cols-12 sm:gap-6">
-                  <h3 class="text-xl font-semibold tracking-[-0.01em] sm:col-span-4">{row.title}</h3>
-                  <p class="max-w-2xl leading-relaxed text-mist/75 sm:col-span-8">{row.body}</p>
-                </div>
-              ))
-            }
-          </div>
-
-          <div class="mt-4 grid gap-8 border-t border-hair pt-10 md:grid-cols-12">
-            <div class="min-w-0 md:col-span-7">
-              <h3 class="text-2xl font-bold tracking-[-0.02em]">Advice that can't overrule you</h3>
-              <p class="mt-3 max-w-[54ch] leading-relaxed text-mist/75">
-                Separate from the agent that acts, Spiral's built-in adviser only watches, warns, and explains.
-                It works from structural facts like hosts and form actions, never from page text or form
-                values. It cites the facts behind every warning, and it can never permit, block, or act.
-              </p>
-            </div>
-            <div class="min-w-0 md:col-span-5">
-              <p class="rounded-xl border border-hair bg-coal p-5 text-sm leading-relaxed text-mist/75">
-                On a synthetic corpus of fake sites: <strong class="text-mist">13 of 14</strong> dangerous patterns
-                caught, <strong class="text-mist">0 of 10</strong> benign pages flagged,{" "}
-                <strong class="text-mist">0 of 6</strong> injection attempts flipped a verdict.{" "}
-                <a
-                  class="inline-flex min-h-[44px] items-center font-medium text-accentbright underline underline-offset-4 hover:text-mist"
-                  href="https://github.com/Foundry-7/spiral-browser/blob/main/docs/decisions/0016-advisory-copilot-slice1-outcome.md"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Read the adviser outcome<span class="sr-only"> (opens in new tab)</span>
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROOF — measured receipts, misses included. -->
-      <section id="proof" aria-labelledby="proof-heading" class="border-t border-hair" data-reveal tabindex="-1">
-        <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
-          <h2 id="proof-heading" class="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Measured in public.</h2>
-          <p class="mt-5 max-w-[54ch] text-lg leading-relaxed text-mist/75">
-            Every number below was produced by a harness on <span class="font-mono text-base">main</span> and
-            links to its receipt. These are first recorded baselines, measured from zero with the parser
-            first. They are starting points, not targets met. The misses are published next to the passes.
-            That is deliberate.
-          </p>
-
-          <dl class="mt-12 border-t border-hair">
-            {
-              proofRows.map((row) => (
-                <div class="grid gap-1 border-b border-hair py-5 sm:grid-cols-12 sm:gap-6">
-                  <dt class="font-medium sm:col-span-4">{row.claim}</dt>
-                  <dd class="leading-relaxed text-mist/75 sm:col-span-5">{row.result}</dd>
-                  <dd class="text-sm text-mist/55 sm:col-span-3 sm:text-right">
-                    <span class="block sm:inline">{row.date} · </span>
-                    <a
-                      href={row.href}
-                      target={row.href.startsWith("#") ? undefined : "_blank"}
-                      rel={row.href.startsWith("#") ? undefined : "noreferrer"}
-                      class="inline-flex min-h-[44px] items-center font-medium text-accentbright underline-offset-4 hover:text-mist hover:underline"
-                    >
-                      {row.link}{row.href.startsWith("http") && <span class="sr-only"> (opens in new tab)</span>}
-                    </a>
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
-
-          <details class="mt-8">
-            <summary class="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-accentbright underline underline-offset-4 hover:text-mist">
-              Reproduce it: exact terminal output from main at e7f4986
-            </summary>
-            <div class="mt-3 max-w-2xl rounded-lg border border-hair bg-ink p-4 font-mono text-xs leading-relaxed text-mist/85">
-              <p><span class="text-mist/40">$</span> cargo build --release -p spiral-browser</p>
-              <p><span class="text-mist/40">$</span> ./target/release/spiral-browser --hello</p>
-              <p class="mt-1 text-mist/70">Spiral Browser (hello mode) — rendered “Hello, Spiral!” for tab 0 (about:blank) at target/hello-world.png</p>
-            </div>
-            <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-mist/60">
-              The frame it writes is rough. Text still renders incorrectly today, and that gap is planned work.
-              Run it yourself and look; the <a href="#build" class="inline-flex min-h-[44px] items-center text-accentbright underline underline-offset-4 hover:text-mist">build block below</a> has every stage.
+    <main id="main" class="sheet">
+      <!-- FIG. 1 · the thesis and the mechanism -->
+      <section id="agent" class="fig-section hero" aria-labelledby="hero-heading" tabindex="-1">
+        <span class="fig-tag t-letter">Sheet 1 of 4</span>
+        <div class="hero-grid mx-auto max-w-site">
+          <div class="hero-intro">
+            <h1 id="hero-heading" class="t-display text-[clamp(2.6rem,4.4vw,4.4rem)]">
+              A fourth browser engine, drawn in the open.
+            </h1>
+            <p class="mt-4 max-w-[42ch] text-[clamp(1.05rem,1.3vw,1.2rem)] leading-[1.5] text-graphite">
+              Not Blink, WebKit or Gecko. And unlike AI browsers, its agent asks first.
             </p>
-          </details>
+          </div>
 
-          <p class="mt-10 max-w-[54ch] leading-relaxed text-mist/70">
-            <strong class="text-mist">Also in progress, honestly labelled.</strong> Hybrid memory: trusted work
-            shares one engine, hostile web content stays isolated by default (the gate above is why). Engine
-            policy filtering stays <strong class="text-mist">off by default</strong> until its correctness gate
-            passes; only request blocking runs today. Neither is marketed as finished.
-          </p>
+          <ol class="hero-parts" aria-label="Parts of figure 1">
+            {parts.map((p) => (
+              <li data-part-key={p.n}>
+                <span class="t-letter text-[15px]" aria-hidden="true">{p.n}</span>
+                <span><strong class="font-[680]">{p.title}:</strong> <span class="text-graphite">{p.body}</span></span>
+              </li>
+            ))}
+          </ol>
+
+          <div class="hero-cta">
+            <a href={repo} target="_blank" rel="noreferrer" class="btn-ink w-full sm:w-auto sm:min-w-[300px]">
+              <span class="flex items-center gap-3">
+                <svg class="h-5 w-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                Follow on GitHub
+              </span>
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+            <p class="mt-3 text-[14px] text-graphite">
+              Pre-alpha: the engine runs headless today; there's no window yet.{" "}
+              <a href="#proof" class="ink-link whitespace-nowrap text-ink">See the readings</a>
+            </p>
+          </div>
+
+          <div class="hero-fig">
+            <FigureOne />
+          </div>
+        </div>
+      </section>
+
+      <!-- FIG. 2 · the monoculture -->
+      <section id="why" class="fig-section" aria-labelledby="why-heading" tabindex="-1">
+        <span class="fig-tag t-letter">Sheet 2 of 4</span>
+        <div class="mx-auto max-w-site">
+          <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <h2 id="why-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+              Three engines render almost every browser. Spiral is the fourth.
+            </h2>
+            <p class="max-w-[46ch] text-graphite lg:col-span-5 lg:pt-2">
+              Each of the three answers to one organisation. <strong class="font-[680] text-ink">Spiral has no parent company</strong>, no platform agenda and nothing to sell you.
+            </p>
+          </div>
+
+          <ol class="engines mt-16" data-draw>
+            {engines.map((e, i) => (
+              <li>
+                <svg viewBox="0 -29 150 140" preserveAspectRatio="xMinYMax meet" class="cube" aria-hidden="true">
+                  <line x1="106" y1="70" x2="124" y2="58" stroke="#111" stroke-width="1" />
+                  <text x="126" y="58" class="cube-num">{e.fig}</text>
+                  <polygon points="15,85 60,110 60,60 15,35" fill="url(#hatch)" stroke="#111" stroke-width="1.6" />
+                  <polygon class="draw" points="60,10 105,35 105,85 60,110 15,85 15,35" fill="none" stroke="#111" stroke-width="2" pathLength="400" style={`--i:${i}`} />
+                  <polyline points="15,35 60,60 105,35" fill="none" stroke="#111" stroke-width="2" />
+                  <line x1="60" y1="60" x2="60" y2="110" stroke="#111" stroke-width="2" />
+                </svg>
+                <h3 class="mt-1 text-[clamp(1.6rem,2.4vw,2.1rem)] font-[740] [font-stretch:90%] tracking-[-0.02em]">{e.name}</h3>
+                <p class="text-[15px] text-graphite">{e.note}</p>
+                <p class="owner"><span class="t-letter text-[11px]">Owner</span> {e.owner}</p>
+              </li>
+            ))}
+            <li class="is-spiral">
+              <svg viewBox="0 -21 150 140" preserveAspectRatio="xMinYMax meet" class="cube" aria-hidden="true">
+                <line x1="106" y1="78" x2="124" y2="66" stroke="#111" stroke-width="1" />
+                <text x="126" y="66" class="cube-num">2D</text>
+                <!-- Same body, lid lifted: an engine you can open and inspect. -->
+                <polygon points="15,93 60,118 60,68 15,43" fill="none" stroke="#111" stroke-width="2" />
+                <polygon points="60,68 105,43 105,93 60,118" fill="none" stroke="#111" stroke-width="2" />
+                <polygon points="15,43 60,18 105,43 60,68" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="3 3" />
+                <polygon class="draw" points="60,-2 105,23 60,48 15,23" fill="#FBFBF8" stroke="#111" stroke-width="2" pathLength="400" style="--i:3" transform="translate(0 -14)" />
+                <g stroke="#111" stroke-width="1" stroke-dasharray="2 3"><line x1="15" y1="9" x2="15" y2="43" /><line x1="105" y1="9" x2="105" y2="43" /></g>
+                <g fill="none" stroke="#111" stroke-width="1.6" transform="translate(60 45) scale(1 0.56)"><path d="M0 -14a14 14 0 1 1 -14 14" /><path d="M0 -8a8 8 0 1 1 -8 8" /><path d="M0 -3a3 3 0 1 1 -3 3" /></g>
+              </svg>
+              <h3 class="mt-1 text-[clamp(1.6rem,2.4vw,2.1rem)] font-[740] [font-stretch:90%] tracking-[-0.02em]">Spiral</h3>
+              <p class="text-[15px] text-graphite">From scratch, in the open</p>
+              <p class="owner"><span class="t-letter text-[11px]">Owner</span> None. Open to inspect.</p>
+            </li>
+          </ol>
+          <p class="fig-caption"><span class="fig-letter t-letter">Fig. 2</span><span class="text-graphite">Three engines with owners, and one you can open.</span></p>
+          <svg width="0" height="0" class="absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" stroke-width="1" /></pattern></defs></svg>
+        </div>
+      </section>
+
+      <!-- FIG. 3 · readings, misses included -->
+      <section id="proof" class="fig-section" aria-labelledby="proof-heading" tabindex="-1">
+        <span class="fig-tag t-letter">Sheet 3 of 4</span>
+        <div class="mx-auto max-w-site">
+          <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <h2 id="proof-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+              Every reading, including the miss.
+            </h2>
+            <p class="max-w-[56ch] text-graphite lg:col-span-5 lg:pt-2">
+              Every number comes from a harness on <code class="font-mono text-[0.85em] text-ink">main</code> and links to its receipt.
+            </p>
+          </div>
+
+          <ol class="readings mt-14">
+            {readings.map((r) => (
+              <li class:list={["reading", `is-${r.state}`]}>
+                <div class="r-name">
+                  <h3 class="text-[19px] font-[700] leading-tight">{r.measure}</h3>
+                  <p class="mt-1 text-[14px] text-graphite">{r.detail}</p>
+                </div>
+
+                <div class="r-scale" aria-hidden="true">
+                  {r.scale.kind === "pct" && (
+                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+                      <rect x="0" y="12" width={r.scale.value * 3} height="14" fill="url(#hatch)" stroke="#111" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+                      <line x1="0" y1="34" x2="300" y2="34" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />
+                      {[0, 25, 50, 75, 100].map((t) => <line x1={t * 3} y1="30" x2={t * 3} y2="38" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+                    </svg>
+                  )}
+                  {r.scale.kind === "attack" && (
+                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+                      <line x1="0" y1="34" x2="300" y2="34" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />
+                      {[0, 25, 50, 75, 100].map((t) => <line x1={t * 3} y1="30" x2={t * 3} y2="38" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+                      <line x1="1" y1="6" x2="1" y2="34" stroke="#111" stroke-width="3" vector-effect="non-scaling-stroke" />
+                    </svg>
+                  )}
+                  {r.scale.kind === "triple" && (
+                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+                      <rect x="0" y="12" width={(13 / 14) * 300} height="14" fill="url(#hatch)" stroke="#111" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+                      <line x1="0" y1="34" x2="300" y2="34" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />
+                      {Array.from({ length: 15 }, (_, k) => <line x1={(k / 14) * 300} y1="31" x2={(k / 14) * 300} y2="37" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+                    </svg>
+                  )}
+                  {r.scale.kind === "gate" && (() => {
+                    const s = r.scale;
+                    const req = gx(s.required, s.min, s.max) * 3;
+                    const got = gx(s.measured, s.min, s.max) * 3;
+                    return (
+                      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+                        <rect x={got} y="12" width={req - got} height="14" fill="none" stroke="#D2341E" stroke-width="1.6" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" />
+                        <line x1={req} y1="2" x2={req} y2="38" stroke="#111" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+                        <line x1={got + 1} y1="6" x2={got + 1} y2="34" stroke="#D2341E" stroke-width="3" vector-effect="non-scaling-stroke" />
+                        <line x1="0" y1="34" x2="300" y2="34" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" />
+                      </svg>
+                    );
+                  })()}
+                  <div class="r-ticks t-letter">
+                    {r.scale.kind === "gate" ? (<><span>1.0×</span><span>needed 1.5×</span></>) : r.scale.kind === "triple" ? (<><span>0</span><span>14 patterns</span></>) : (<><span>0</span><span>100%</span></>)}
+                  </div>
+                </div>
+
+                <div class="r-result">
+                  <p class="font-mono text-[15px] font-[600]">{r.result}</p>
+                  {r.scale.kind === "pct" && <p class="font-mono text-[14px] text-graphite">{r.scale.value}%</p>}
+                </div>
+
+                <div class="r-meta">
+                  <span class="state t-letter">{stateLabel[r.state]}</span>
+                  <span class="text-[13px] text-graphite">{r.date}</span>
+                  <a href={r.href} target="_blank" rel="noreferrer" class="ink-link inline-flex min-h-[44px] items-center text-[14px]">{r.receipt}<span class="sr-only"> (opens in new tab)</span></a>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p class="fig-caption"><span class="fig-letter t-letter">Fig. 3</span><span class="text-graphite">Readings, dated, with the miss marked.</span></p>
+
+          <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-5">
+              <h3 class="text-[22px] font-[720] [font-stretch:92%] tracking-[-0.015em]">Reproduce the first frame</h3>
+              <p class="mt-3 max-w-[48ch] text-[16px] text-graphite">
+                Exact output from <code class="font-mono text-[0.85em] text-ink">main</code> at e7f4986. The frame is
+                rough and text still renders wrongly today; that gap is planned work.
+              </p>
+            </div>
+            <pre class="overflow-x-auto border-2 border-ink bg-white px-5 py-4 lg:col-span-7"><span class="text-graphite">$</span> cargo build --release -p spiral-browser
+<span class="text-graphite">$</span> ./target/release/spiral-browser --hello
+Spiral Browser (hello mode) — rendered “Hello, Spiral!” for tab 0
+(about:blank) at target/hello-world.png</pre>
+          </div>
         </div>
       </section>
 
       <DownloadBlock />
-      <SpecSheet />
 
-      <!-- APPENDIX: roadmap in plain words + latest changes. -->
-      <section id="appendix" aria-labelledby="appendix-heading" class="border-t border-hair" data-reveal>
-        <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16">
-          <h2 id="appendix-heading" class="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Where this goes next</h2>
-          <div class="mt-8 grid gap-px overflow-hidden rounded-xl border border-hair bg-hair sm:grid-cols-2 lg:grid-cols-4">
-            {
-              phases.map((phase) => (
-                <div class="bg-coal p-6">
-                  <p class:list={["font-mono text-[11px] uppercase tracking-[0.16em]", phase.tone]}>{phase.state}</p>
-                  <h3 class="mt-2 text-lg font-semibold tracking-[-0.01em]">{phase.name}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-mist/65">{phase.body}</p>
-                </div>
-              ))
-            }
-          </div>
-          <p class="mt-4 font-mono text-xs leading-relaxed text-mist/55">
-            Receipts:{" "}
-            <a href={gh("PLAN.md")} target="_blank" rel="noreferrer" class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline">The plan<span class="sr-only"> (opens in new tab)</span></a>
-            {" · "}
-            <a href={gh("STATE.md")} target="_blank" rel="noreferrer" class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline">Project state<span class="sr-only"> (opens in new tab)</span></a>
-            {" · "}
-            <a href={gh("docs/decisions/0008-bets-and-pillars.md")} target="_blank" rel="noreferrer" class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline">Why these three pillars<span class="sr-only"> (opens in new tab)</span></a>
-          </p>
-
-          <h3 id="changelog" class="mt-16 text-2xl font-bold tracking-[-0.02em]">Latest changes</h3>
-          <p class="mt-2 font-mono text-xs text-mist/55">December 2026: the headless engine, not yet in a window.</p>
-          <ol class="mt-6 grid gap-px overflow-hidden rounded-xl border border-hair bg-hair md:grid-cols-3">
-            {
-              changelog.map((item) => (
-                <li class="flex flex-col bg-coal p-6">
-                  <p class="font-mono text-xs text-accentbright">{item.date}</p>
-                  <h4 class="mt-2 font-semibold leading-snug tracking-[-0.01em]">{item.title}</h4>
-                  <p class="mt-2 flex-1 text-sm leading-relaxed text-mist/70">{item.body}</p>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="mt-4 inline-flex min-h-[44px] items-center font-mono text-xs text-accentbright underline-offset-4 hover:text-mist hover:underline"
-                  >
-                    {item.linkText}<span class="sr-only"> (opens in new tab)</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-      </section>
-
-      <!-- CLOSING — thesis restated with the primary action (peak-end). -->
-      <section aria-labelledby="closing-heading" class="border-t border-hair" data-reveal>
-        <div class="mx-auto max-w-site px-5 py-20 text-center sm:px-8 lg:px-16 lg:py-24">
-          <h2 id="closing-heading" class="mx-auto max-w-2xl text-balance text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+      <!-- Close -->
+      <section class="close" aria-labelledby="close-heading">
+        <div class="mx-auto flex max-w-site flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <h2 id="close-heading" class="t-display max-w-[16ch] text-[clamp(2.4rem,5.4vw,4.6rem)]">
             An independent engine whose agent asks first.
           </h2>
-          <p class="mx-auto mt-5 max-w-xl leading-relaxed text-mist/75">
-            Star the repo on GitHub to follow the build, or watch it for releases. The receipts are public,
-            misses included.
-          </p>
-          <a
-            href="https://github.com/Foundry-7/spiral-browser"
-            target="_blank"
-            rel="noreferrer"
-            class="mt-8 inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-6 text-[15px] font-semibold text-night transition-colors duration-150 hover:bg-mist"
-          >
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.57-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.38-2.06 3.74-4.02 3.95.31.27.59.8.59 1.62 0 1.17-.01 2.11-.01 2.4 0 .21.15.46.55.38C17.71 14.53 20 11.54 20 8c0-4.42-3.58-8-8-8Z" />
-            </svg>
-            Follow on GitHub<span class="sr-only"> (opens in new tab)</span>
+          <a href={repo} target="_blank" rel="noreferrer" class="btn-ink shrink-0 sm:min-w-[300px]">
+            Follow on GitHub
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+            <span class="sr-only"> (opens in new tab)</span>
           </a>
         </div>
       </section>
-    </main>
 
-    <SiteFooter />
+      <SiteFooter />
+    </main>
 
     <script>
       import "../scripts/site";
     </script>
   </body>
 </html>
+
+<style>
+  .hero { padding-top: clamp(56px, 4.4vw, 72px); padding-bottom: clamp(64px, 6vw, 88px); border-top: 0; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "fig" "parts" "cta";
+    gap: 32px;
+  }
+  .hero-intro { grid-area: intro; }
+  .hero-parts { grid-area: parts; border-top: 2px solid var(--ink); }
+  .hero-cta { grid-area: cta; }
+  .hero-fig { grid-area: fig; min-width: 0; }
+  .hero-parts li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.4;
+    transition: background-color 140ms var(--ease-out);
+  }
+  .hero-parts li > :first-child { padding-top: 2px; }
+  .hero-parts li.is-hl { background: #efefe9; }
+
+  @media (min-width: 1080px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas: "intro fig" "parts fig" "cta fig";
+      grid-template-rows: auto auto 1fr;
+      column-gap: clamp(40px, 4vw, 72px);
+      row-gap: 22px;
+    }
+    .hero-fig { align-self: start; padding-top: 8px; }
+  }
+
+  .engines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+  .engines li > :not(svg) { padding-right: 28px; }
+  /* Each drawing stands on the one ground line that runs under all four. */
+  .engines .cube {
+    display: block; width: 100%; height: 150px; overflow: visible;
+    border-bottom: 2px solid var(--ink); padding-bottom: 0;
+  }
+  .engines h3 { margin-top: 22px; }
+  .engines .owner { margin-top: 10px; font-size: 15px; }
+  .engines .is-spiral .owner { font-weight: 650; }
+  :global(.cube-num) { font: 800 15px "Archivo", sans-serif; font-stretch: 125%; fill: #111; }
+  .fig-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 28px; font-size: 14px; }
+  :global(.fig-letter) { font-size: 22px; font-weight: 800; }
+  @media (min-width: 900px) { .engines { grid-template-columns: repeat(4, minmax(0, 1fr)); } .engines li:last-child::before { right: 0; } }
+
+  .readings { border-top: 2px solid var(--ink); }
+  .reading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .r-scale svg { display: block; width: 100%; height: 40px; overflow: visible; }
+  .r-ticks { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--graphite); }
+  .r-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .state { font-size: 11px; padding: 4px 8px 3px; border: 1px solid var(--ink); }
+  .is-holds .state { border-width: 2px; }
+  .is-baseline .state { border-style: dashed; }
+  .is-missed .state { border: 2px solid var(--vermilion); color: var(--vermilion); }
+  .is-missed .r-result p:first-child { color: var(--vermilion); }
+  @media (min-width: 1000px) {
+    .reading {
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 3fr) minmax(0, 2.2fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .r-meta { flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  }
+
+  .close {
+    border-top: 2px solid var(--ink);
+    padding: clamp(64px, 8vw, 112px) var(--gutter);
+  }
+</style>

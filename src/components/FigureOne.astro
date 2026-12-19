@@ -1,0 +1,295 @@
+---
+// FIG. 1: a line drawing of the intended Spiral window, with its agent
+// permission dialog exploded forward out of its seat. Dashed projection
+// lines tie the dialog back to where it sits; numbered leaders key parts
+// to the list beside the headline. The window does not exist yet, so the
+// figure is labelled a design preview (PRODUCT.md). The dialog works.
+const grants = [
+  { label: "Read page content", scope: "This tab" },
+  { label: "Click and fill forms", scope: "Ask each time" },
+  { label: "Network access", scope: "Same origin" },
+];
+---
+
+<figure class="fig1" aria-labelledby="fig1-caption">
+  <div class="canvas" data-draw>
+    <!-- The window, drawn in line -->
+    <div class="win" aria-hidden="true">
+      <div class="win-bar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span class="win-url">docs.example.com/guides/agents</span>
+        <span class="win-agent t-letter">Agent: on</span>
+      </div>
+      <div class="win-page">
+        <p class="page-title">Build with agents, safely.</p>
+        <span class="page-line" style="width:72%"></span>
+        <span class="page-line" style="width:58%"></span>
+        <span class="page-line" style="width:66%"></span>
+        <span class="page-plate hatch"></span>
+        <span class="page-line" style="width:48%"></span>
+        <span class="seat"></span>
+      </div>
+    </div>
+
+    <!-- The dialog: real, operable -->
+    <div class="dlg" data-permission-dialog role="group" aria-labelledby="dlg-q" aria-describedby="dlg-who">
+      <p id="dlg-q" class="dlg-q">Allow this agent to act?</p>
+      <p id="dlg-who" class="dlg-who">Research Assistant is asking on docs.example.com.</p>
+      <dl class="dlg-grants" data-part="12">
+        {grants.map((g) => (
+          <div><dt>{g.label}</dt><dd>{g.scope}</dd></div>
+        ))}
+      </dl>
+      <div class="dlg-btns" data-part="14">
+        <button type="button" data-permit-deny>Deny</button>
+        <button type="button" data-permit-allow class="is-primary">Allow once</button>
+      </div>
+      <p class="dlg-log" data-part="16">Exits logged by fingerprint, never contents.</p>
+      <p class="dlg-status" data-permit-status aria-live="polite">Nothing runs until you answer.</p>
+      <button type="button" data-permit-reset class="dlg-reset" hidden>Ask again</button>
+    </div>
+
+    <!-- Projection lines + leaders, in the figure's own coordinates -->
+    <svg class="leaders" viewBox="0 0 100 84" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <g class="proj" stroke="#111" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke">
+        <line x1="24" y1="18" x2="48" y2="30" vector-effect="non-scaling-stroke" />
+        <line x1="66" y1="18" x2="90" y2="30" vector-effect="non-scaling-stroke" />
+        <line x1="24" y1="60" x2="48" y2="72" vector-effect="non-scaling-stroke" />
+      </g>
+      <g stroke="#111" stroke-width="0.2">
+        <line class="draw ld" data-leader="10" x1="77" y1="3.5" x2="66.5" y2="9" pathLength="400" style="--i:0" />
+        <line class="draw ld" data-leader="12" x1="95.5" y1="44" x2="88" y2="44" pathLength="400" style="--i:1" />
+        <line class="draw ld" data-leader="14" x1="95.5" y1="55" x2="88" y2="55" pathLength="400" style="--i:2" />
+        <line class="draw ld" data-leader="16" x1="95.5" y1="65" x2="88" y2="65" pathLength="400" style="--i:3" />
+      </g>
+    </svg>
+    <span class="num t-letter" data-num="10" style="left:77.6cqw;top:3.5cqw">10</span>
+    <span class="num t-letter" data-num="12" style="left:96cqw;top:44cqw">12</span>
+    <span class="num t-letter" data-num="14" style="left:96cqw;top:55cqw">14</span>
+    <span class="num t-letter" data-num="16" style="left:96cqw;top:65cqw">16</span>
+  </div>
+  <figcaption id="fig1-caption">
+    <span class="fig-letter t-letter">Fig. 1</span>
+    <span class="text-graphite">Design preview of the intended Spiral window. The windowed browser isn't built yet; the dialog works.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .fig1 { container-type: inline-size; container-name: fig1; }
+
+  /* ---------- Shared drawing parts ---------- */
+  .win {
+    position: relative;
+    border: 2px solid var(--ink);
+    background: #fff;
+  }
+  .win-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .win-dots { display: flex; gap: 6px; }
+  .win-dots i { width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; }
+  .win-url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 1.5px solid var(--ink);
+    padding: 3px 10px;
+    font: 500 12px/1.3 "JetBrains Mono Variable", monospace;
+  }
+  .win-agent { font-size: 10px; white-space: nowrap; }
+  .win-page { position: relative; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .page-title { font-weight: 720; font-stretch: 90%; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 4px; }
+  .page-line { display: block; height: 0; border-top: 1.5px solid var(--ink); opacity: 0.55; }
+  .page-plate { display: block; width: 46%; height: 72px; border: 1.5px solid var(--ink); }
+  .seat { display: none; }
+
+  .dlg {
+    position: relative;
+    z-index: 2;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  /* Drawn thickness: a second outline offset behind, the drafting
+     convention for a raised plate (not a shadow). */
+  .dlg::after {
+    content: "";
+    position: absolute;
+    inset: 6px -8px -8px 6px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    pointer-events: none;
+  }
+  .dlg-q { font-weight: 720; font-stretch: 92%; font-size: 1.32em; letter-spacing: -0.015em; line-height: 1.1; }
+  .dlg-who { margin-top: 4px; color: var(--graphite); }
+  .dlg-grants { margin-top: 12px; border-top: 1.5px solid var(--ink); }
+  .dlg-grants div {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 6px 0; border-bottom: 1px solid var(--rule);
+  }
+  .dlg-grants dd { font-size: 0.93em; font-weight: 560; white-space: nowrap; }
+  .dlg-log { margin-top: 10px; font-size: 0.93em; }
+  .dlg-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .dlg-btns button {
+    flex: 1;
+    min-height: 44px;
+    border: 2px solid var(--ink);
+    font-weight: 650;
+    font-size: 1em;
+    background: #fff;
+    transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  .dlg-btns button:hover:not(:disabled) { background: #efefe9; }
+  .dlg-btns .is-primary { background: var(--ink); color: var(--sheet); }
+  .dlg-btns .is-primary:hover:not(:disabled) { background: #2b2b2b; }
+  .dlg-btns button:disabled { opacity: 0.35; cursor: default; }
+  .dlg-status { margin-top: 10px; min-height: 2.7em; font-size: 0.93em; }
+  .dlg > * { flex-shrink: 0; }
+  .dlg[data-state="decided"] .dlg-btns,
+  .dlg[data-state="decided"] .dlg-log { display: none; }
+  .dlg-reset { align-self: flex-start; }
+  .dlg[data-state="decided"] .dlg-status :global(.stamp) { margin: 0 0 6px; display: table; }
+  .dlg[data-state="decided"] .dlg-status { margin-top: auto; padding-top: 10px; border-top: 1.5px solid var(--ink); min-height: 0; }
+  .dlg-reset {
+    min-height: 44px;
+    font-size: 0.93em;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  :global(.stamp) {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 2px solid var(--ink);
+    transform: rotate(-3deg);
+    font: 640 11px/1.4 "Archivo", sans-serif;
+    font-stretch: 125%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .leaders, .num { display: none; }
+
+  .fig-letter { font-size: 22px; font-weight: 800; }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: baseline;
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  /* Narrow: the dialog overlaps the window's lower edge, no exploded view. */
+  .dlg { margin: -36px 0 0 auto; width: min(92%, 380px); }
+
+  /* ---------- Exploded view (figure ≥ 620px wide) ---------- */
+  @container fig1 (min-width: 620px) {
+    .canvas { position: relative; height: 84cqw; }
+    .win { position: absolute; left: 0; top: 6cqw; width: 68cqw; height: 58cqw; }
+    .win-page > :not(.seat) { max-width: 19cqw; }
+    .page-title { font-size: clamp(14px, 2.3cqw, 18px); }
+    .page-plate { width: 100%; height: 9cqw; }
+    .win-page { height: calc(58cqw - 44px); }
+    .seat {
+      display: block;
+      position: absolute;
+      /* seat = (22,17)-(66,61) in figure units, minus the window origin (0,6) and bar */
+      left: calc(24cqw - 2px); top: calc(12cqw - 44px); width: 42cqw; height: 42cqw;
+      border: 1.5px dashed var(--ink);
+      background: transparent;
+    }
+    .dlg {
+      position: absolute;
+      margin: 0;
+      left: 48cqw; top: 30cqw; width: 42cqw; height: 42cqw;
+      padding: 1.9cqw 2.1cqw;
+      font-size: clamp(12.5px, 1.95cqw, 15px);
+      display: flex; flex-direction: column;
+    }
+    .dlg-grants { margin-top: 1.4cqw; }
+    .dlg-grants div { padding: 0.55cqw 0; }
+    .dlg-btns { margin-top: 1.4cqw; }
+    .dlg-log { margin-top: 1cqw; }
+    .dlg-status { margin-top: auto !important; }
+    .dlg-btns button { min-height: max(44px, 5.4cqw); }
+    .dlg-status { min-height: 1.4em; margin-top: 1cqw; }
+    .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .proj { opacity: 0.7; }
+    .num {
+      display: block;
+      position: absolute;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 3px;
+      background: var(--sheet);
+      transform: translate(0, -50%);
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+  }
+
+  /* Part highlighting from the part list (driven by site.ts). */
+  .canvas.hl-10 .win,
+  .canvas.hl-12 .dlg-grants,
+  .canvas.hl-14 .dlg-btns,
+  .canvas.hl-16 .dlg-log { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .canvas.hl-10 [data-num="10"], .canvas.hl-12 [data-num="12"],
+  .canvas.hl-14 [data-num="14"], .canvas.hl-16 [data-num="16"] { background: var(--ink); color: var(--sheet); }
+  .canvas.hl-10 [data-leader="10"], .canvas.hl-12 [data-leader="12"],
+  .canvas.hl-14 [data-leader="14"], .canvas.hl-16 [data-leader="16"] { stroke-width: 0.45; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLElement>("[data-permission-dialog]");
+  const allow = dialog?.querySelector<HTMLButtonElement>("[data-permit-allow]");
+  const deny = dialog?.querySelector<HTMLButtonElement>("[data-permit-deny]");
+  const reset = dialog?.querySelector<HTMLButtonElement>("[data-permit-reset]");
+  const status = dialog?.querySelector<HTMLElement>("[data-permit-status]");
+
+  if (allow && deny && reset && status) {
+    // A plausible-looking, clearly illustrative fingerprint for the demo.
+    const fingerprint = () =>
+      Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, "0")).join("");
+
+    const decide = (allowed: boolean) => {
+      allow.disabled = true;
+      deny.disabled = true;
+      dialog!.dataset.state = "decided";
+      const stamp = document.createElement("span");
+      stamp.className = "stamp";
+      status.replaceChildren();
+      if (allowed) {
+        stamp.textContent = `Logged ${fingerprint()}`;
+        status.append(stamp, "Allowed once. Logged by fingerprint; the contents stayed on your machine.");
+      } else {
+        stamp.textContent = "Held";
+        status.append(stamp, "Held. The agent stopped and nothing was sent.");
+      }
+      reset.hidden = false;
+      reset.focus();
+    };
+
+    allow.addEventListener("click", () => decide(true));
+    deny.addEventListener("click", () => decide(false));
+    reset.addEventListener("click", () => {
+      allow.disabled = false;
+      deny.disabled = false;
+      reset.hidden = true;
+      delete dialog!.dataset.state;
+      status.textContent = "Nothing runs until you answer.";
+      allow.focus();
+    });
+  }
+</script>
