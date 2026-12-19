@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Foundry-7/spiralbrowser.com/security/advisories/new
+    about: Do not open a public issue — report privately instead.
+  - name: Community discussion
+    url: https://github.com/Foundry-7/spiralbrowser.com/discussions
+    about: Questions and general discussion about Spiral.
