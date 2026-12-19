@@ -1,20 +1,28 @@
 ---
-import Base from '../layouts/Base.astro';
-import { t, getLocaleFromUrl, type Locale } from '../i18n';
-
-const locale: Locale = getLocaleFromUrl(Astro.url);
+import "../styles/global.css";
 ---
 
-<Base title={t(locale, '404.title')} noindex>
-  <section class="container-wide flex flex-col items-center justify-center py-32 text-center">
-    <p class="text-sm font-medium uppercase tracking-widest text-muted-foreground">404</p>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{t(locale, '404.title')}</h1>
-    <p class="mt-4 max-w-md text-muted-foreground">{t(locale, '404.body')}</p>
-    <a
-      href="/"
-      class="mt-8 inline-flex h-10 items-center justify-center rounded-md bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
-    >
-      {t(locale, '404.button')} →
-    </a>
-  </section>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not found — Spiral Browser</title>
+    <meta name="theme-color" content="#0B0C19" />
+  </head>
+  <body class="bg-night text-mist">
+    <main class="mx-auto flex min-h-screen max-w-site flex-col items-center justify-center px-5 text-center">
+      <p class="text-2xl font-bold tracking-[-0.02em]">Spiral</p>
+      <h1 class="mt-8 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">This page took a wrong turn.</h1>
+      <p class="mt-4 max-w-md leading-relaxed text-mist/70">
+        The address doesn't exist on this site. The homepage does, and it explains why a fourth browser engine exists.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex h-12 items-center rounded-full bg-mist px-6 text-[15px] font-semibold text-night transition-colors duration-150 hover:bg-white"
+      >
+        Back to the homepage
+      </a>
+    </main>
+  </body>
+</html>

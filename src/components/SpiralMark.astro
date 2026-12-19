@@ -1,0 +1,24 @@
+---
+// Flat one-colour redraw of the spiral glyph in resources/icons/logo.png.
+// The PNG is a blue-gold gradient swirl; the site uses nested cobalt arcs
+// so the mark survives the bone/cobalt system at any size.
+// Brand sign-off: owner retained the redrawn mark for the site (2026-12-19).
+interface Props {
+  class?: string;
+}
+const { class: className = "h-7 w-7" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3.2"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path d="M24 5a19 19 0 1 1-19 19"></path>
+  <path d="M24 12a12 12 0 1 1-12 12"></path>
+  <path d="M24 19a5 5 0 1 1-5 5"></path>
+</svg>

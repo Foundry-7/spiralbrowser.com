@@ -1,107 +1,137 @@
+/* Self-hosted Inter Tight (Fontsource variable files), aliased as the
+   site's own display face. */
+@font-face {
+  font-family: "Spiral Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spiral Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@import "@fontsource-variable/jetbrains-mono";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5% 64.9%;
-    --radius: 0.5rem;
-  }
+/*
+  Radius: 12px frames, 10px panels, full pills for primary actions.
+  Button heights: 44px (h-11) primary/secondary throughout.
+  Palette sampled from the approved comp: ground #0b0c19, panels
+  #242c32 family, blue accent #1b58c4 family brightened for text.
+*/
+:root {
+  --night: #0b0c19;
+  --mist: #edf3f5;
+  --accent: #2f6bff;
+  --accentbright: #8fb0ff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+html {
+  scroll-behavior: smooth;
+  /* Anchors clear the sticky 72px header. */
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--night);
+  color: var(--mist);
+  font-family: "Spiral Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--accentbright);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* One disciplined focus treatment everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accentbright);
+  outline-offset: 2px;
+}
+
+/* Scrollspy current-section cue: colour + weight + underline. */
+[aria-current="location"] {
+  color: var(--accentbright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*
+  Reveal: visible by default. Only when JS is confirmed (html.js, set by an
+  inline script before first paint) do below-fold elements start hidden —
+  JS-off or JS-failed loads show content.
+*/
+.js [data-reveal] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease),
+    visibility 0s linear 220ms;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease),
+    visibility 0s;
+}
+
+/* Tabular numerals for mono data (specs, measurements). */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin themed scrollbars (browser surface). */
+pre, html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(237, 243, 245, 0.35) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 243, 245, 0.22);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
+@media (prefers-reduced-motion: reduce) {
   html {
-    -webkit-text-size-adjust: 100%;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
-
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
-  }
-
-  ::selection {
-    @apply bg-foreground/10;
-  }
-}
-
-@layer components {
-  .container-prose {
-    @apply mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8;
-  }
-
-  .container-wide {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
-  }
-
-  .prose-spiral {
-    @apply prose prose-slate max-w-none
-      prose-headings:tracking-tight
-      prose-headings:font-semibold
-      prose-h1:text-3xl
-      prose-h2:mt-12
-      prose-h2:text-2xl
-      prose-h3:mt-8
-      prose-h3:text-xl
-      prose-p:leading-relaxed
-      prose-a:font-medium
-      prose-a:underline-offset-4
-      prose-pre:overflow-x-auto
-      prose-pre:rounded-lg
-      prose-pre:border
-      prose-pre:border-border
-      prose-code:rounded
-      prose-code:bg-muted
-      prose-code:px-1
-      prose-code:py-0.5
-      prose-code:font-medium
-      prose-code:before:content-none
-      prose-code:after:content-none
-      prose-blockquote:border-l-2
-      prose-blockquote:border-border
-      prose-blockquote:not-italic;
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

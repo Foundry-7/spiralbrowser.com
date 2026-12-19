@@ -1,30 +1,25 @@
 {
-  "name": "spiralbrowser.com",
-  "type": "module",
+  "name": "spiral-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Marketing site for Spiral Browser — a from-scratch Rust browser, LLM-assisted, human-directed, adversarially reviewed.",
-  "license": "AGPL-3.0",
+  "type": "module",
+  "description": "Marketing and download site for Spiral Browser. Static Astro output, deployed to Cloudflare Pages.",
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.5.0",
-    "@astrojs/rss": "^4.0.11",
-    "@astrojs/sitemap": "^3.2.1",
-    "@astrojs/tailwind": "^5.1.4",
-    "astro": "^5.1.1",
-    "tailwindcss": "^3.4.17"
+    "@fontsource-variable/inter-tight": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "astro": "^5.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.15",
+    "@astrojs/check": "^0.9.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

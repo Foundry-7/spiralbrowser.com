@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T15:22:29Z",
+  "title": "Design System: Spiral Browser",
+  "extensions": {
+    "colorMeta": {
+      "night":        { "role": "neutral", "displayName": "Night Ground", "canonical": "#0B0C19", "tonalRamp": ["oklch(15% 0.03 285)", "oklch(25% 0.035 285)", "oklch(35% 0.04 282)", "oklch(50% 0.045 280)", "oklch(65% 0.04 278)", "oklch(78% 0.03 275)", "oklch(88% 0.018 272)", "oklch(95% 0.008 270)"] },
+      "coal":         { "role": "neutral", "displayName": "Coal Panel", "canonical": "#12141D", "tonalRamp": ["oklch(16% 0.028 282)", "oklch(26% 0.033 283)", "oklch(36% 0.038 281)", "oklch(51% 0.042 279)", "oklch(66% 0.037 277)", "oklch(79% 0.027 274)", "oklch(89% 0.016 271)", "oklch(95% 0.008 269)"] },
+      "panel":        { "role": "neutral", "displayName": "Lifted Panel", "canonical": "#1B1E29", "tonalRamp": ["oklch(18% 0.03 280)", "oklch(28% 0.035 281)", "oklch(38% 0.04 279)", "oklch(53% 0.044 277)", "oklch(68% 0.038 275)", "oklch(80% 0.028 272)", "oklch(89% 0.017 270)", "oklch(95% 0.008 268)"] },
+      "mist":         { "role": "neutral", "displayName": "Mist", "canonical": "#EDF3F5", "tonalRamp": ["oklch(15% 0.01 210)", "oklch(25% 0.012 208)", "oklch(35% 0.014 206)", "oklch(50% 0.015 205)", "oklch(65% 0.014 204)", "oklch(78% 0.012 203)", "oklch(88% 0.009 202)", "oklch(95% 0.008 205)"] },
+      "muted":        { "role": "neutral", "displayName": "Declared Muted Slate", "canonical": "#A7B0BE", "tonalRamp": ["oklch(15% 0.02 258)", "oklch(25% 0.025 257)", "oklch(35% 0.03 256)", "oklch(50% 0.035 255)", "oklch(65% 0.032 254)", "oklch(74% 0.026 253)", "oklch(85% 0.016 252)", "oklch(94% 0.007 251)"] },
+      "accent":       { "role": "primary", "displayName": "Decision Blue", "canonical": "#2F6BFF", "tonalRamp": ["oklch(18% 0.08 262)", "oklch(28% 0.14 262)", "oklch(38% 0.19 262)", "oklch(48% 0.22 262)", "oklch(58% 0.21 262)", "oklch(70% 0.16 262)", "oklch(82% 0.09 262)", "oklch(92% 0.035 262)"] },
+      "accentbright": { "role": "primary", "displayName": "Decision Blue, Bright", "canonical": "#8FB0FF", "tonalRamp": ["oklch(20% 0.06 262)", "oklch(32% 0.09 262)", "oklch(45% 0.12 262)", "oklch(58% 0.14 262)", "oklch(72% 0.13 262)", "oklch(82% 0.09 262)", "oklch(90% 0.05 262)", "oklch(96% 0.018 262)"] },
+      "paper":        { "role": "neutral", "displayName": "Mock Paper", "canonical": "#F4F5F7", "tonalRamp": ["oklch(16% 0.004 260)", "oklch(28% 0.005 260)", "oklch(42% 0.006 260)", "oklch(58% 0.006 260)", "oklch(72% 0.005 260)", "oklch(84% 0.005 260)", "oklch(92% 0.004 260)", "oklch(97% 0.003 260)"] },
+      "ink":          { "role": "neutral", "displayName": "Code Ink", "canonical": "#15171C", "tonalRamp": ["oklch(16% 0.01 285)", "oklch(27% 0.011 284)", "oklch(39% 0.012 283)", "oklch(54% 0.012 282)", "oklch(69% 0.01 281)", "oklch(81% 0.008 280)", "oklch(90% 0.006 279)", "oklch(96% 0.004 278)"] },
+      "white":        { "role": "neutral", "displayName": "White", "canonical": "#FFFFFF", "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(42% 0 0)", "oklch(58% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(93% 0 0)", "oklch(98% 0 0)"] },
+      "hair":         { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(237, 243, 245, 0.16)", "tonalRamp": ["oklch(15% 0.01 210)", "oklch(25% 0.012 208)", "oklch(35% 0.014 206)", "oklch(50% 0.015 205)", "oklch(65% 0.014 204)", "oklch(78% 0.012 203)", "oklch(88% 0.009 202)", "oklch(95% 0.008 205)"] },
+      "hairlight":    { "role": "neutral", "displayName": "Hairline Light", "canonical": "rgba(11, 12, 25, 0.16)", "tonalRamp": ["oklch(15% 0.03 285)", "oklch(25% 0.035 285)", "oklch(35% 0.04 282)", "oklch(50% 0.045 280)", "oklch(65% 0.04 278)", "oklch(78% 0.03 275)", "oklch(88% 0.018 272)", "oklch(95% 0.008 270)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis only; centred, sentence case, blue full stop. Scales by viewport inside the lg hero frame." },
+      "headline": { "displayName": "Headline", "purpose": "Section openings. 2.25rem base, 3rem at sm and up." },
+      "title": { "displayName": "Title", "purpose": "Card names, panel headings, row titles, footer wordmark." },
+      "body": { "displayName": "Body", "purpose": "Leads at 1.125rem and running prose at 15–17px, relaxed rhythm, Mist at 75–80% for secondary copy." },
+      "label": { "displayName": "Label / Mono", "purpose": "Uppercase mono labels, spec terms, dates, and stage headers; tabular numerals for measured data." }
+    },
+    "shadows": [
+      { "name": "window", "value": "0 24px 60px rgba(0, 0, 0, 0.45)", "purpose": "Hero browser mock only — the one physical window in the system." },
+      { "name": "dialog", "value": "0 20px 50px rgba(0, 0, 0, 0.4)", "purpose": "Light permission dialog overlapping the browser mock." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Reveal easing (global.css --ease) for the 220ms scroll-reveal settle." },
+      { "name": "reveal", "value": "opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Below-fold sections rise 10px and fade in once; JS-gated start, timed fail-safe, disabled under prefers-reduced-motion." },
+      { "name": "color-transition", "value": "color 150ms, background-color 150ms, border-color 150ms", "purpose": "All hover state changes on buttons, links, and tabs; colour-only, no lifts or scale." },
+      { "name": "smooth-scroll", "value": "scroll-behavior: smooth (auto under prefers-reduced-motion)", "purpose": "Anchor navigation beneath the sticky 72px header (88px scroll padding)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hero call to action: white pill, Night text; hover settles to Mist.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Follow on GitHub</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 9999px; background: #FFFFFF; color: #0B0C19; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 150ms; } .ds-btn-primary:hover { background: #EDF3F5; } .ds-btn-primary:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary hero action: transparent pill, Mist border at 40%, Bright Blue on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Read the receipts</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 9999px; border: 1px solid rgba(237, 243, 245, 0.4); background: transparent; color: #EDF3F5; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; transition: color 150ms, border-color 150ms; } .ds-btn-ghost:hover { color: #8FB0FF; border-color: #8FB0FF; } .ds-btn-ghost:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Button (Allow once)",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The in-dialog decision: Decision Blue fill, component-local hover deepening, disabled fade.",
+      "html": "<button type=\"button\" class=\"ds-btn-accent\">Allow once</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: none; border-radius: 8px; background: #2F6BFF; color: #FFFFFF; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-btn-accent:hover { background: #255fd6; } .ds-btn-accent:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; } .ds-btn-accent:disabled { opacity: 0.6; cursor: default; }"
+    },
+    {
+      "name": "Deny Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The dialog's refusal path: white, hairlight border, ink 5% hover wash.",
+      "html": "<button type=\"button\" class=\"ds-btn-deny\">Deny</button>",
+      "css": ".ds-btn-deny { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(11, 12, 25, 0.16); background: #FFFFFF; color: #15171C; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms; } .ds-btn-deny:hover { background: rgba(21, 23, 28, 0.05); } .ds-btn-deny:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; } .ds-btn-deny:disabled { opacity: 0.5; cursor: default; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky translucent header: mark + wordmark, section links with scrollspy current state, Mist Follow pill.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M24 5a19 19 0 1 1-19 19\"></path><path d=\"M24 12a12 12 0 1 1-12 12\"></path><path d=\"M24 19a5 5 0 1 1-5 5\"></path></svg><span class=\"ds-word\">Spiral</span></a><nav class=\"ds-links\"><a class=\"ds-link\" href=\"#why\" aria-current=\"location\">Why</a><a class=\"ds-link\" href=\"#agent\">Agent-safe</a><a class=\"ds-link\" href=\"#proof\">Proof</a><a class=\"ds-link\" href=\"#build\">Build</a></nav><a class=\"ds-follow\" href=\"#\">Follow</a></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 72px; padding: 0 64px; background: rgba(11, 12, 25, 0.9); backdrop-filter: blur(8px); font-family: \"Spiral Sans\", system-ui, sans-serif; } .ds-brand { display: flex; align-items: center; gap: 10px; color: #EDF3F5; text-decoration: none; } .ds-mark { width: 28px; height: 28px; color: #8FB0FF; } .ds-word { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; } .ds-links { display: flex; align-items: center; gap: 32px; } .ds-link { display: inline-flex; align-items: center; height: 44px; color: rgba(237, 243, 245, 0.8); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 150ms; } .ds-link:hover { color: #8FB0FF; } .ds-link[aria-current=\"location\"] { color: #8FB0FF; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .ds-follow { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 9999px; background: #EDF3F5; color: #0B0C19; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 150ms; } .ds-follow:hover { background: #FFFFFF; } .ds-topbar a:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Agent-Mode Chip",
+      "kind": "chip",
+      "refersTo": "chip-agent",
+      "description": "Browser-mock status pill: Decision Blue at 20% with a Bright Blue dot and label.",
+      "html": "<span class=\"ds-chip-agent\"><span class=\"ds-chip-dot\"></span>Agent mode</span>",
+      "css": ".ds-chip-agent { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; background: rgba(47, 107, 255, 0.2); color: #8FB0FF; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 11px; font-weight: 500; } .ds-chip-dot { width: 6px; height: 6px; border-radius: 9999px; background: #8FB0FF; }"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Coal card with hairline border and 12px frame; the Lifted Panel step marks the highlighted card.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-label\">No parent company</p><p class=\"ds-card-title\">Spiral</p><p class=\"ds-card-body\">Independent · from scratch</p></div>",
+      "css": ".ds-card { padding: 24px; border-radius: 12px; border: 1px solid rgba(237, 243, 245, 0.16); background: #12141D; font-family: \"Spiral Sans\", system-ui, sans-serif; } .ds-card-label { margin: 0; font-family: \"JetBrains Mono Variable\", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8FB0FF; } .ds-card-title { margin: 8px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #EDF3F5; } .ds-card-body { margin: 4px 0 0; font-size: 14px; color: rgba(237, 243, 245, 0.6); }"
+    },
+    {
+      "name": "Code Specimen",
+      "kind": "custom",
+      "refersTo": "button-copy",
+      "description": "Ink terminal block with Panel stage header and a hairline copy button that turns Bright Blue on hover.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-head\"><span class=\"ds-code-label\">shell — Stage 1 · Rust</span><button type=\"button\" class=\"ds-copy\">Copy</button></div><pre class=\"ds-code-body\">cargo test --workspace</pre></div>",
+      "css": ".ds-code { border-radius: 8px; border: 1px solid rgba(237, 243, 245, 0.16); overflow: hidden; font-family: \"JetBrains Mono Variable\", ui-monospace, monospace; } .ds-code-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; background: #1B1E29; border-bottom: 1px solid rgba(237, 243, 245, 0.16); } .ds-code-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(237, 243, 245, 0.6); } .ds-copy { height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid rgba(237, 243, 245, 0.16); background: #0B0C19; color: #EDF3F5; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-copy:hover { color: #8FB0FF; border-color: #8FB0FF; } .ds-copy:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; } .ds-code-body { margin: 0; padding: 12px; background: #15171C; color: rgba(237, 243, 245, 0.85); font-size: 12px; line-height: 1.625; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Permission Dialog",
+      "kind": "custom",
+      "refersTo": "button-accent",
+      "description": "Signature component: light dialog over the mock — scope rows, notice bar, Deny / Allow once, live status.",
+      "html": "<div class=\"ds-permit\"><p class=\"ds-permit-title\">Allow this agent to act?</p><p class=\"ds-permit-sub\">Research Assistant wants permission on this site.</p><div class=\"ds-permit-row\"><span>docs.example.com</span><span class=\"ds-permit-mono\">This tab</span></div><div class=\"ds-permit-row\"><span>Click and fill forms</span><span class=\"ds-permit-scope\">Ask each time</span></div><p class=\"ds-permit-note\">Spiral will log every action. You can stop the agent at any time.</p><div class=\"ds-permit-actions\"><button type=\"button\" class=\"ds-btn-deny\">Deny</button><button type=\"button\" class=\"ds-btn-accent\">Allow once</button></div><p class=\"ds-permit-status\">Nothing runs until you answer.</p></div>",
+      "css": ".ds-permit { max-width: 340px; padding: 14px; border-radius: 12px; border: 1px solid rgba(11, 12, 25, 0.16); background: #FFFFFF; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); color: #15171C; font-family: \"Spiral Sans\", system-ui, sans-serif; font-size: 13px; } .ds-permit-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; } .ds-permit-sub { margin: 2px 0 0; font-size: 11px; line-height: 1.3; color: rgba(21, 23, 28, 0.6); } .ds-permit-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(11, 12, 25, 0.16); font-size: 11px; } .ds-permit-mono { font-family: \"JetBrains Mono Variable\", ui-monospace, monospace; font-size: 10px; color: rgba(21, 23, 28, 0.7); } .ds-permit-scope { padding: 2px 6px; border-radius: 4px; background: rgba(21, 23, 28, 0.05); font-family: \"JetBrains Mono Variable\", ui-monospace, monospace; font-size: 10px; color: rgba(21, 23, 28, 0.7); } .ds-permit-note { margin: 8px 0 0; padding: 6px 9px; border-radius: 6px; background: rgba(47, 107, 255, 0.1); font-size: 11px; line-height: 1.3; color: rgba(21, 23, 28, 0.75); } .ds-permit-actions { display: flex; gap: 8px; margin-top: 10px; } .ds-permit-actions .ds-btn-deny, .ds-permit-actions .ds-btn-accent { flex: 1; } .ds-permit-status { margin: 7px 0 0; min-height: 18px; font-size: 12px; line-height: 1.3; color: rgba(21, 23, 28, 0.7); } .ds-permit .ds-btn-deny { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(11, 12, 25, 0.16); background: #FFFFFF; color: #15171C; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms; } .ds-permit .ds-btn-deny:hover { background: rgba(21, 23, 28, 0.05); } .ds-permit .ds-btn-deny:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; } .ds-permit .ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: none; border-radius: 8px; background: #2F6BFF; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-permit .ds-btn-accent:hover { background: #255fd6; } .ds-permit .ds-btn-accent:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Played-Straight Fourth Engine",
+    "overview": "Spiral's site is a category-standard dark hero played completely straight — near-black ground, centred white grotesque headline, browser mock beneath — because the copy carries the differentiation, not the chrome. The own-world is precise and quiet: a violet-black ground, mist-white sentence-case display type set tight, hairline white-alpha rules, charcoal panels with 12px frames, and a single calm blue accent that appears only where a decision is taken. Mono is never decorative; it speaks only for measured data, code, and labels.\n\nThe voice is plain-spoken and measured (PRODUCT.md): developer visitors arrive sceptical and read receipts, so every number ships with its harness, denominator, and date linked, and published misses sit at the same prominence as passes. Density is generous below the fold — 80–112px section rhythm on a 1440px container — while the first viewport stays ruthlessly spare: nav, thesis, one primary action, the working permission dialog overlapping the browser mock. Provenance: built from the approved comp `.impeccable/mocks/decision/canon-standard.webp`; headline is Spiral Sans at measured size (catalog-nearest Karla was not installed per phase instruction) and the hero/responsive gates were force-advanced on the owner's quoted downgrade \"the comp is stale\".",
+    "keyCharacteristics": [
+      "Near-black violet ground everywhere; light surfaces exist only inside the product mock.",
+      "One blue accent, scarce and functional: primary decision, focus, links, and the headline's full stop.",
+      "Spiral Sans (self-hosted Inter Tight variable) does all prose; JetBrains Mono does all receipts.",
+      "Hairline rules and tonal charcoal steps carry structure; shadows appear only on the hero mock.",
+      "Everything is keyboard-operable, visible with JavaScript off, and calm under reduced motion."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Decision Blue is reserved for the moment of choice: primary actions, focus, links that lead to receipts, and the full stop in the hero headline. If blue appears twice in one viewport without a decision at stake, remove one.", "section": "colors" },
+      { "name": "The Mist Opacity Rule", "body": "Secondary text on dark is Mist at reduced opacity (75% for leads, 60–65% for captions, 55% for footnotes and mono metadata). Do not introduce new grey text colours.", "section": "colors" },
+      { "name": "The Mono Is For Receipts Rule", "body": "JetBrains Mono carries only checkable things — measurements, commands, file-bound metadata, and uppercase labels. Prose never sets in mono.", "section": "typography" },
+      { "name": "The No-Kicker Rule", "body": "No eyebrow or kicker label sits above a heading. Headings open their sections directly; the mono label, when used, lives inside cards and tables as data.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Page surfaces cast no shadow at rest. Shadows are reserved for the one thing that depicts a window; if a new element needs elevation, lift its surface step (coal → panel) before reaching for a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set the page on Night #0B0C19 with Mist text; lift surfaces through Coal then Panel steps.",
+      "Do reserve Decision Blue #2F6BFF fills for decisions, and Bright Blue #8FB0FF for accent text, icons, focus, and the headline full stop.",
+      "Do set secondary text as Mist at 55–80% opacity; keep rules at the 16% hairline.",
+      "Do keep display type Spiral Sans bold, sentence case, tracking −0.03em, and mono for receipts, commands, and uppercase labels only.",
+      "Do keep every interactive target at least 44px tall, transitions colour-only at 150ms, and the single 2px Bright Blue focus outline.",
+      "Do keep reveals visible by default (JS-gated start, fail-safe force-visible) and honour prefers-reduced-motion.",
+      "Do label every depiction of the unbuilt window as a design preview, in place, at caption size."
+    ],
+    "donts": [
+      "Don't add a kicker or eyebrow above any heading, or set prose in mono.",
+      "Don't use Decision Blue as body text on dark, or introduce new grey text colours beyond the Mist opacity ladder.",
+      "Don't shadow page cards or lift elements on hover; depth is tonal steps and hairlines.",
+      "Don't place shadows anywhere except the browser mock and its dialog, or round page actions with anything but the pill / 8px / 6px steps.",
+      "Don't invent decoration from reference imagery — no stock stars, logos, testimonials, or competitor marks; engines are named in text only.",
+      "Don't hide content behind JavaScript: copy, proof rows, and build panels must all read static with JS off."
+    ]
+  }
+}

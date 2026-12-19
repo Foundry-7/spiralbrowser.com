@@ -1,0 +1,66 @@
+---
+import SpiralMark from "./SpiralMark.astro";
+
+const nav = [
+  { label: "Why", href: "#why" },
+  { label: "Agent-safe", href: "#agent" },
+  { label: "Proof", href: "#proof" },
+  { label: "Build", href: "#build" },
+];
+
+const githubIcon =
+  "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.57-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.38-2.06 3.74-4.02 3.95.31.27.59.8.59 1.62 0 1.17-.01 2.11-.01 2.4 0 .21.15.46.55.38C17.71 14.53 20 11.54 20 8c0-4.42-3.58-8-8-8Z";
+---
+
+<header class="sticky top-0 z-50 bg-night/90 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-site items-center justify-between gap-3 px-5 sm:px-8 lg:px-16">
+    <a href="#top" class="flex shrink-0 items-center gap-2.5 text-mist" aria-label="Spiral — back to top">
+      <span class="text-accentbright"><SpiralMark class="h-7 w-7" /></span>
+      <span class="text-[17px] font-bold tracking-[-0.02em]">Spiral</span>
+      <span class="hidden text-[13px] text-mist/55 lg:inline">Browser</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href.slice(1)}
+            class="inline-flex h-11 items-center text-sm font-medium text-mist/80 transition-colors duration-150 hover:text-accentbright"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="https://github.com/Foundry-7/spiral-browser"
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-mist px-4 text-sm font-semibold text-night transition-colors duration-150 hover:bg-white"
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d={githubIcon} />
+      </svg>
+      Follow<span class="sr-only"> Spiral on GitHub (opens in new tab)</span>
+    </a>
+  </div>
+
+  {/* Mobile nav row — links must not vanish below md. */}
+  <nav class="border-t border-hair md:hidden" aria-label="Primary sections">
+    <div class="mx-auto flex max-w-site flex-wrap items-center gap-x-1 px-4 py-1 sm:px-7">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href.slice(1)}
+            class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded px-1.5 text-[13px] font-medium text-mist/80 transition-colors duration-150 hover:text-accentbright"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
