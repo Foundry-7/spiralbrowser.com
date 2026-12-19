@@ -1,205 +1,141 @@
 ---
-// Honest alpha distribution: no binary releases exist yet (packaging is
-// later work), so this block distributes BUILD INSTRUCTIONS per OS,
-// detected from the visitor's platform. Instructions run as numbered
-// stages; each stage is copyable on its own, and a per-panel button
-// copies every stage in order. No panel is pre-selected in markup:
-// JS activates the detected OS; with JS off, <noscript> shows every
-// panel and hides the tablist. Run modes mirror README.md "Try it".
-const cloneStages = "git clone https://github.com/Foundry-7/spiral-browser.git\ncd spiral-browser\ncargo build --release";
-const rustupSite = "https://rustup.rs";
+// FIG. 4: build from source. No binaries ship yet, so this distributes
+// build stages per OS. JS picks the visitor's OS; with JS off every panel
+// shows and the dead tablist hides. Run modes mirror README.md "Try it".
+const repo = "https://github.com/Foundry-7/spiral-browser";
+const clone = "git clone https://github.com/Foundry-7/spiral-browser.git\ncd spiral-browser\ncargo build --release";
+const rustup = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version";
 
 const oses = [
   {
     id: "macos",
     label: "macOS",
-    shell: "shell",
-    binary: "target/release/spiral-browser",
-    prereq: `Work through the stages in order. macOS may pop a dialog to confirm the Apple Command Line Tools (stage 2). Prefer not to pipe an installer into your shell? <a class="inline-flex min-h-[44px] items-center text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
-    stage0: null,
+    note: "macOS may ask to install the Command Line Tools in stage 2.",
+    manual: null,
     stages: [
-      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain). The first line downloads and runs the Rust installer; manual installs are documented at rustup.rs." },
-      { title: "Stage 2 · Apple tools", cmd: "xcode-select --install", expect: "macOS prompts to install the Command Line Tools. Confirm it." },
-      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
+      { title: "Install Rust", cmd: rustup, expect: "A cargo version line. Manual installs are documented at rustup.rs." },
+      { title: "Apple build tools", cmd: "xcode-select --install", expect: "Confirm the Command Line Tools prompt." },
+      { title: "Clone, build, run", cmd: `${clone}\n./target/release/spiral-browser --hello`, expect: "The first build takes minutes, then it renders “Hello, Spiral!” to a frame you can inspect." },
     ],
   },
   {
     id: "linux",
     label: "Linux",
-    shell: "shell",
-    binary: "target/release/spiral-browser",
-    prereq: `Work through the stages in order; after stage 1, open a fresh terminal so cargo is on your PATH. You also need a C compiler. Stage 2 installs it on Debian/Ubuntu; on Fedora run <code class="font-mono text-[0.85em] text-mist">sudo dnf install gcc</code> instead. Prefer not to pipe an installer into your shell? <a class="inline-flex min-h-[44px] items-center text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
-    stage0: null,
+    note: "Open a fresh terminal after stage 1. On Fedora, use sudo dnf install gcc for stage 2.",
+    manual: null,
     stages: [
-      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain). The first line downloads and runs the Rust installer; manual installs are documented at rustup.rs." },
-      { title: "Stage 2 · C compiler (Debian/Ubuntu)", cmd: "sudo apt-get update && sudo apt-get install -y build-essential", expect: "Packages install without errors. On Fedora, run dnf install gcc instead." },
-      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
+      { title: "Install Rust", cmd: rustup, expect: "A cargo version line. Manual installs are documented at rustup.rs." },
+      { title: "C compiler (Debian, Ubuntu)", cmd: "sudo apt-get update && sudo apt-get install -y build-essential", expect: "Packages install without errors." },
+      { title: "Clone, build, run", cmd: `${clone}\n./target/release/spiral-browser --hello`, expect: "The first build takes minutes, then it renders “Hello, Spiral!” to a frame you can inspect." },
     ],
   },
   {
     id: "windows",
     label: "Windows",
-    shell: "PowerShell",
-    binary: "target/release/spiral-browser.exe",
-    prereq: `Work through the stages in order in PowerShell. Stage 0 below is a manual install to do first, by hand.`,
-    stage0: {
-      title: "Stage 0 · Visual Studio (install first, by hand)",
-      body: "Install Visual Studio 2022 or later with the “Desktop development with C++” workload, or the standalone Build Tools. This step is manual, so it is not part of Copy all.",
-    },
+    note: "Run the stages in PowerShell.",
+    manual: "First, by hand: install Visual Studio 2022 or later with the “Desktop development with C++” workload, or the standalone Build Tools. It isn't part of Copy all.",
     stages: [
-      { title: "Stage 1 · Rust", cmd: "winget install --id Rustlang.Rustup\n# Close and reopen PowerShell so the new PATH applies, then:\ncargo --version", expect: "After reopening PowerShell, cargo prints a version line." },
-      { title: "Stage 2 · Clone + build", cmd: `${cloneStages}\n.\\target\\release\\spiral-browser.exe --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
+      { title: "Install Rust", cmd: "winget install --id Rustlang.Rustup\n# Reopen PowerShell so the new PATH applies, then:\ncargo --version", expect: "After reopening PowerShell, cargo prints a version line." },
+      { title: "Clone, build, run", cmd: `${clone}\n.\\target\\release\\spiral-browser.exe --hello`, expect: "The first build takes minutes, then it renders “Hello, Spiral!” to a frame you can inspect." },
     ],
   },
 ];
 ---
 
-<section id="build" aria-labelledby="build-heading" class="border-t border-hair" data-reveal tabindex="-1">
-  <!-- No-JS: OS detection cannot run, so show every panel and hide the dead tablist. -->
-  <noscript><style is:inline>[data-os-panel] { display: block !important; } [data-os-tablist] { display: none !important; }</style></noscript>
-  <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="min-w-0 md:col-span-5">
-        <h2 id="build-heading" class="text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
-          Build it yourself.<br />That is the point.
-        </h2>
-        <p class="mt-5 max-w-md leading-relaxed text-mist/75">
-          No binaries ship yet. Packaging comes after the windowed browser. Until then, Spiral is a Rust
-          workspace you clone and compile. Run it with <code class="font-mono text-[0.85em] text-mist">--hello</code>
-          to render the demo frame yourself, or point the engine at a page you serve locally
-          (<code class="font-mono text-[0.85em] text-mist">python3 -m http.server 8123</code> in that folder).
-        </p>
-        <p class="mt-4 max-w-md leading-relaxed text-mist/75">
-          <strong class="text-mist">You need first:</strong> a terminal, a few minutes for the first build,
-          and disk space for the Rust toolchain. Every stage is copyable on its own, in order. Or copy them all at once.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href="https://github.com/Foundry-7/spiral-browser/blob/main/README.md"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-12 items-center rounded-full bg-mist px-6 text-[15px] font-semibold text-night transition-colors duration-150 hover:bg-white"
-          >
-            Full build guide<span class="sr-only"> (opens in new tab)</span>
-          </a>
-          <a
-            href="https://github.com/Foundry-7/spiral-browser/releases"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-12 items-center text-[15px] font-semibold text-accentbright underline underline-offset-4 transition-colors duration-150 hover:text-mist"
-          >
-            Releases (documentation only, no downloads yet)<span class="sr-only"> (opens in new tab)</span>
-          </a>
-        </div>
-      </div>
+<section id="build" aria-labelledby="build-heading" class="fig-section" tabindex="-1">
+  <noscript><style is:inline>[data-os-panel]{display:block!important}[data-os-tablist]{display:none!important}</style></noscript>
+  <span class="fig-tag t-letter">Sheet 4 of 4</span>
 
-      <div class="min-w-0 md:col-span-7">
-        <div class="overflow-hidden rounded-xl border border-hair bg-coal">
-          <div class="flex flex-wrap items-center gap-1 border-b border-hair p-2" role="tablist" aria-label="Choose your operating system" data-os-tablist>
-            {
-              oses.map((os) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`os-tab-${os.id}`}
-                  aria-controls={`os-panel-${os.id}`}
-                  data-os-btn={os.id}
-                  aria-selected="false"
-                  tabindex="-1"
-                  class="inline-flex min-h-[44px] items-center rounded-lg px-3 font-mono text-xs text-mist/60 transition-colors duration-150 hover:text-mist"
-                >
-                  {os.label}
-                </button>
-              ))
-            }
-            <span id="os-detected" class="ml-auto px-2 font-mono text-xs text-mist/55">Choose your OS:</span>
-          </div>
-
-          {
-            oses.map((os) => (
-              <div id={`os-panel-${os.id}`} data-os-panel={os.id} role="tabpanel" aria-labelledby={`os-tab-${os.id}`} hidden class="p-5 sm:p-6">
-                <p data-os-phone-note hidden class="mb-4 rounded-lg border border-hair bg-panel px-3 py-2 text-[13px] leading-relaxed text-mist/75">
-                  You are on a phone, so Spiral cannot build here yet. These stages run on a desktop. Pick the OS you will build on above.
-                </p>
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <p class="max-w-[54ch] text-sm leading-relaxed text-mist/70" set:html={os.prereq} />
-                  <button
-                    type="button"
-                    data-copy-all={os.id}
-                    class="inline-flex h-11 shrink-0 items-center rounded-lg border border-hair px-3.5 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright"
-                  >
-                    Copy all stages in order
-                  </button>
-                </div>
-                {os.stage0 && (
-                  <div class="mt-6 border-t border-hair pt-4">
-                    <p class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">{os.stage0.title}</p>
-                    <p class="mt-2 max-w-xl text-sm leading-relaxed text-mist/70">{os.stage0.body}</p>
-                  </div>
-                )}
-                {os.stages.map((stage) => (
-                  <div class="mt-6 min-w-0 border-t border-hair pt-4">
-                    <div class="flex items-center justify-between gap-3">
-                      <span class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">{os.shell} · {stage.title}</span>
-                      <button
-                        type="button"
-                        data-copy
-                        class="inline-flex h-11 shrink-0 items-center rounded-md border border-hair bg-night px-3 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright"
-                      >
-                        Copy
-                      </button>
-                    </div>
-                    <pre data-stage-cmd class="mt-2 overflow-x-auto rounded-lg bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">{stage.cmd}</pre>
-                    <p class="mt-2 text-[13px] leading-relaxed text-mist/60">{stage.expect}</p>
-                  </div>
-                ))}
-                <p class="mt-5 font-mono text-xs leading-relaxed text-mist/55">
-                  Binary: <span class="text-mist">{os.binary}</span>. Run it with <span class="text-mist">--hello</span> to
-                  render the demo frame and inspect it yourself.
-                </p>
-              </div>
-            ))
-          }
-        </div>
-        <p id="copy-status" class="sr-only" aria-live="polite"></p>
-      </div>
+  <div class="mx-auto grid max-w-site gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="min-w-0 lg:col-span-4">
+      <h2 id="build-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)]">Build it yourself.</h2>
+      <p class="mt-6 max-w-[44ch] text-graphite">
+        No binaries yet. Clone, compile, and run <code class="whitespace-nowrap font-mono text-[0.85em] text-ink">--hello</code> to render a frame yourself.
+      </p>
+      <ul class="mt-8 border-t-2 border-ink">
+        <li class="border-b border-rule"><a class="row-link" href={`${repo}/blob/main/README.md`} target="_blank" rel="noreferrer">Full build guide<span class="sr-only"> (opens in new tab)</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></li>
+        <li class="border-b border-rule"><a class="row-link" href={`${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer">Contributing guide<span class="sr-only"> (opens in new tab)</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></li>
+        <li class="border-b border-rule"><a class="row-link" href={`${repo}/issues`} target="_blank" rel="noreferrer">Open issues<span class="sr-only"> (opens in new tab)</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></li>
+        <li class="border-b-2 border-ink"><a class="row-link" href={`${repo}/blob/main/PLAN.md`} target="_blank" rel="noreferrer">The plan, and what's next<span class="sr-only"> (opens in new tab)</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></li>
+      </ul>
     </div>
 
-    <div class="mt-10 grid gap-6 rounded-xl border border-hair bg-coal p-6 sm:grid-cols-2 lg:p-8" data-reveal>
-      <div class="min-w-0">
-        <h3 class="text-xl font-bold tracking-[-0.02em]">Run the tests</h3>
-        <p class="mt-2 text-sm leading-relaxed text-mist/70">
-          Start with the shipped HTML parser’s tests (the parser is the most finished part), then run everything:
-        </p>
-        <div class="mt-4">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">shell</span>
-            <button type="button" data-copy class="inline-flex h-11 items-center rounded-md border border-hair bg-night px-3 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright">
-              Copy
+    <div class="min-w-0 lg:col-span-8">
+      <div class="plate">
+        <div class="tabs" role="tablist" aria-label="Choose your operating system" data-os-tablist>
+          {oses.map((os) => (
+            <button type="button" role="tab" id={`os-tab-${os.id}`} aria-controls={`os-panel-${os.id}`} data-os-btn={os.id} aria-selected="false" tabindex="-1" class="tab">
+              {os.label}
             </button>
-          </div>
-          <pre class="mt-2 overflow-x-auto rounded-lg bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">cargo test -p spiral-fmt
-cargo test --workspace</pre>
+          ))}
+          <span id="os-detected" class="tabs-note t-letter">Choose your OS</span>
         </div>
+
+        {oses.map((os) => (
+          <div id={`os-panel-${os.id}`} data-os-panel={os.id} role="tabpanel" aria-labelledby={`os-tab-${os.id}`} hidden class="panel">
+            <p data-os-phone-note hidden class="mb-5 border-2 border-ink px-4 py-3 text-[15px]">
+              Spiral builds on a desktop, not a phone. Pick the system you'll build on.
+            </p>
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <p class="max-w-[52ch] text-[15px] text-graphite">{os.note}</p>
+              <button type="button" data-copy-all={os.id} class="btn-line">Copy all stages</button>
+            </div>
+            {os.manual && <p class="mt-6 border-2 border-dashed border-ink px-4 py-3 text-[15px]">{os.manual}</p>}
+            <ol class="mt-6">
+              {os.stages.map((stage, i) => (
+                <li class="stage">
+                  <span class="stage-n t-letter" aria-hidden="true">{i + 1}</span>
+                  <div class="min-w-0">
+                    <div class="flex items-center justify-between gap-3">
+                      <h3 class="text-[16px] font-[680]">{stage.title}</h3>
+                      <button type="button" data-copy class="copy">Copy</button>
+                    </div>
+                    <pre data-stage-cmd class="mt-2 overflow-x-auto border-2 border-ink bg-white px-4 py-3">{stage.cmd}</pre>
+                    <p class="mt-2 text-[14px] text-graphite">{stage.expect}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
-      <div class="min-w-0">
-        <h3 class="text-xl font-bold tracking-[-0.02em]">Help build Spiral</h3>
-        <p class="mt-2 text-sm leading-relaxed text-mist/70">
-          Spiral is built in small, reviewed pieces. One change at a time, each with tests. Read the short
-          contributing guide, then pick an open issue and say hello:
-        </p>
-        <ul class="mt-4 space-y-1 font-mono text-xs">
-          <li>
-            <a class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing guide<span class="sr-only"> (opens in new tab)</span></a>
-          </li>
-          <li>
-            <a class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/issues" target="_blank" rel="noreferrer">Open issues<span class="sr-only"> (opens in new tab)</span></a>
-          </li>
-          <li>
-            <a class="inline-flex min-h-[44px] items-center text-accentbright underline-offset-4 hover:text-mist hover:underline" href="https://github.com/Foundry-7/spiral-browser/blob/main/STATE.md" target="_blank" rel="noreferrer">Live state<span class="sr-only"> (opens in new tab)</span></a>
-          </li>
-        </ul>
-      </div>
+      <p class="fig-caption"><span class="fig-letter t-letter">Fig. 4</span><span class="text-graphite">Build stages, in order.</span></p>
+      <p id="copy-status" class="sr-only" aria-live="polite"></p>
     </div>
   </div>
 </section>
+
+<style>
+  .fig-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 24px; font-size: 14px; }
+  .row-link {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 52px; font-weight: 600;
+    transition: padding 160ms var(--ease-out);
+  }
+  .row-link:hover { padding-left: 8px; }
+  .plate { border: 2px solid var(--ink); background: var(--sheet); }
+  .tabs { display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 2px solid var(--ink); }
+  .tab {
+    min-height: 48px; padding: 0 22px; font-weight: 620; font-size: 15px;
+    border-right: 2px solid var(--ink);
+    transition: background-color 140ms var(--ease-out);
+  }
+  .tab:hover { background: #efefe9; }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+  .tabs-note { margin-left: auto; align-self: center; padding: 0 16px; font-size: 10.5px; color: var(--graphite); }
+  .panel { padding: clamp(18px, 3vw, 32px); }
+  .stage { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .stage-n {
+    display: grid; place-items: center; width: 34px; height: 34px;
+    border: 2px solid var(--ink); border-radius: 50%; font-size: 13px;
+  }
+  .copy {
+    min-height: 44px; min-width: 64px; padding: 0 12px; font-size: 14px; font-weight: 620;
+    text-decoration: underline; text-underline-offset: 0.22em;
+  }
+  .copy:hover { text-decoration-thickness: 3px; }
+  @media (max-width: 560px) {
+    .tabs-note { width: 100%; padding: 10px 16px; border-top: 2px solid var(--ink); }
+    .stage { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

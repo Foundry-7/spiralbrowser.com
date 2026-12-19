@@ -1,31 +1,45 @@
-// Page chrome: scroll reveals, OS-aware build instructions, copy buttons,
-// platform-aware ⌘/Ctrl labelling.
+// Page behaviour: line draw-in, FIG. 1 part highlighting, scrollspy,
+// OS-aware build stages and copy buttons.
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// --- Scroll reveal (visible by default; html.js gates the hidden start) -----
-const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
+// --- Line draw-in: the page's one motion. Lines are visible by default;
+// html.js arms them, and each [data-draw] plays once when it enters view.
+const drawEls = document.querySelectorAll<HTMLElement>("[data-draw]");
 if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
+  drawEls.forEach((el) => el.classList.add("is-drawn"));
 } else {
-  const observer = new IntersectionObserver(
+  const drawObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          entry.target.classList.add("is-drawn");
+          drawObserver.unobserve(entry.target);
         }
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    { threshold: 0.2 },
   );
-  revealEls.forEach((el) => observer.observe(el));
-  // Fail-safe (F42): never leave reveals trapped invisible if the
-  // observer never fires.
-  window.setTimeout(() => {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }, 1200);
+  drawEls.forEach((el) => drawObserver.observe(el));
+  // Fail-safe: never leave lines undrawn.
+  window.setTimeout(() => drawEls.forEach((el) => el.classList.add("is-drawn")), 2500);
 }
+
+// --- FIG. 1 part list: hovering a numbered part highlights it in the drawing.
+const canvas = document.querySelector<HTMLElement>(".fig1 .canvas");
+document.querySelectorAll<HTMLElement>("[data-part-key]").forEach((item) => {
+  const key = item.dataset.partKey;
+  const on = () => {
+    canvas?.classList.add(`hl-${key}`);
+    item.classList.add("is-hl");
+  };
+  const off = () => {
+    canvas?.classList.remove(`hl-${key}`);
+    item.classList.remove("is-hl");
+  };
+  item.addEventListener("mouseenter", on);
+  item.addEventListener("mouseleave", off);
+});
 
 // --- Nav scrollspy: mark the section currently in view (F7) ------------------
 const spyLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
@@ -44,7 +58,7 @@ if (spyLinks.length > 0 && "IntersectionObserver" in window) {
     },
     { rootMargin: "-30% 0px -55% 0px" },
   );
-  ["why", "agent", "proof", "build"].forEach((id) => {
+  ["agent", "why", "proof", "build"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -73,8 +87,6 @@ const OS_NAMES: Record<OsId, string> = {
   windows: "Windows",
 };
 
-// (The old replica demo's ⌘K labelling is gone with the replica.)
-
 // --- OS tabs (build block): complete tab pattern incl. Home/End (F19) ------- 
 const osButtons = Array.from(
   document.querySelectorAll<HTMLButtonElement>("[data-os-btn]"),
@@ -84,14 +96,11 @@ function activateOs(id: OsId, focus = false): void {
   const lbl = document.getElementById("os-detected");
   if (lbl)
     lbl.textContent =
-      !isMobileUA && id === detected ? `Detected: ${OS_NAMES[id]}` : `Viewing: ${OS_NAMES[id]}`;
+      !isMobileUA && id === detected ? `Detected: ${OS_NAMES[id]}` : `Showing: ${OS_NAMES[id]}`;
   for (const btn of osButtons) {
     const active = btn.dataset.osBtn === id;
     btn.setAttribute("aria-selected", String(active));
     btn.tabIndex = active ? 0 : -1;
-    btn.classList.toggle("bg-mist", active);
-    btn.classList.toggle("text-night", active);
-    btn.classList.toggle("text-mist/60", !active);
     if (active && focus) btn.focus();
   }
   document
@@ -130,7 +139,7 @@ if (isMobileUA) {
   // show the in-panel phone notice so the default panel is not mistaken
   // for phone instructions.
   activateOs("macos");
-  if (detectedEl) detectedEl.textContent = "Desktop builds. Choose yours:";
+  if (detectedEl) detectedEl.textContent = "Desktop builds only";
   document
     .querySelectorAll<HTMLElement>("[data-os-phone-note]")
     .forEach((note) => note.removeAttribute("hidden"));
@@ -138,24 +147,6 @@ if (isMobileUA) {
   activateOs(detected);
   if (detectedEl) detectedEl.textContent = `Detected: ${OS_NAMES[detected]}`;
 }
-
-// --- Appendix details: summary label tracks state; #architecture opens (F29) -
-const specDetails = document.querySelector<HTMLDetailsElement>("#architecture details");
-const specLabel = document.getElementById("spec-summary-label");
-function syncSpecLabel(): void {
-  if (specLabel)
-    specLabel.textContent = specDetails?.open
-      ? "Close the spec sheet"
-      : "Open the full spec sheet";
-}
-specDetails?.addEventListener("toggle", syncSpecLabel);
-function openSpecIfHash(): void {
-  if (window.location.hash === "#architecture" && specDetails)
-    specDetails.open = true;
-}
-window.addEventListener("hashchange", openSpecIfHash);
-openSpecIfHash();
-syncSpecLabel();
 
 // --- Copy buttons: honest success/failure with live announcement -------------
 const copyStatus = document.getElementById("copy-status");
