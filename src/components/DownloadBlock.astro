@@ -15,11 +15,12 @@ const oses = [
     label: "macOS",
     shell: "shell",
     binary: "target/release/spiral-browser",
-    prereq: `Work through the stages in order. macOS may pop a dialog to confirm the Apple Command Line Tools (stage 2). Prefer not to pipe an installer into your shell? <a class="text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
+    prereq: `Work through the stages in order. macOS may pop a dialog to confirm the Apple Command Line Tools (stage 2). Prefer not to pipe an installer into your shell? <a class="inline-flex min-h-[44px] items-center text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
+    stage0: null,
     stages: [
-      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain)." },
-      { title: "Stage 2 · Apple tools", cmd: "xcode-select --install", expect: "macOS prompts to install the Command Line Tools — confirm it." },
-      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!” — inspect the frame it writes." },
+      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain). The first line downloads and runs the Rust installer; manual installs are documented at rustup.rs." },
+      { title: "Stage 2 · Apple tools", cmd: "xcode-select --install", expect: "macOS prompts to install the Command Line Tools. Confirm it." },
+      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
     ],
   },
   {
@@ -27,11 +28,12 @@ const oses = [
     label: "Linux",
     shell: "shell",
     binary: "target/release/spiral-browser",
-    prereq: `Work through the stages in order; after stage 1, open a fresh terminal so cargo is on your PATH. You also need a C compiler — stage 2 installs it on Debian/Ubuntu; on Fedora run <code class="font-mono text-[0.85em] text-mist">sudo dnf install gcc</code> instead. Prefer not to pipe an installer into your shell? <a class="text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
+    prereq: `Work through the stages in order; after stage 1, open a fresh terminal so cargo is on your PATH. You also need a C compiler. Stage 2 installs it on Debian/Ubuntu; on Fedora run <code class="font-mono text-[0.85em] text-mist">sudo dnf install gcc</code> instead. Prefer not to pipe an installer into your shell? <a class="inline-flex min-h-[44px] items-center text-accentbright underline underline-offset-4 hover:text-mist" href="${rustupSite}" target="_blank" rel="noreferrer">rustup.rs<span class="sr-only"> (opens in new tab)</span></a> documents manual installs.`,
+    stage0: null,
     stages: [
-      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain)." },
-      { title: "Stage 2 · C compiler", cmd: "sudo apt-get update && sudo apt-get install -y build-essential", expect: "Packages install without errors. On Fedora, use dnf install gcc instead." },
-      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!” — inspect the frame it writes." },
+      { title: "Stage 1 · Rust", cmd: "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\ncargo --version", expect: "You should see a cargo version line (the repo pins its toolchain). The first line downloads and runs the Rust installer; manual installs are documented at rustup.rs." },
+      { title: "Stage 2 · C compiler (Debian/Ubuntu)", cmd: "sudo apt-get update && sudo apt-get install -y build-essential", expect: "Packages install without errors. On Fedora, run dnf install gcc instead." },
+      { title: "Stage 3 · Clone + build", cmd: `${cloneStages}\n./target/release/spiral-browser --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
     ],
   },
   {
@@ -39,16 +41,20 @@ const oses = [
     label: "Windows",
     shell: "PowerShell",
     binary: "target/release/spiral-browser.exe",
-    prereq: `Stage 0, by hand first: install <strong class="text-mist">Visual Studio 2022+</strong> with the “Desktop development with C++” workload (or the standalone Build Tools). Then run the stages below in PowerShell.`,
+    prereq: `Work through the stages in order in PowerShell. Stage 0 below is a manual install to do first, by hand.`,
+    stage0: {
+      title: "Stage 0 · Visual Studio (install first, by hand)",
+      body: "Install Visual Studio 2022 or later with the “Desktop development with C++” workload, or the standalone Build Tools. This step is manual, so it is not part of Copy all.",
+    },
     stages: [
       { title: "Stage 1 · Rust", cmd: "winget install --id Rustlang.Rustup\n# Close and reopen PowerShell so the new PATH applies, then:\ncargo --version", expect: "After reopening PowerShell, cargo prints a version line." },
-      { title: "Stage 2 · Clone + build", cmd: `${cloneStages}\n.\\target\\release\\spiral-browser.exe --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!” — inspect the frame it writes." },
+      { title: "Stage 2 · Clone + build", cmd: `${cloneStages}\n.\\target\\release\\spiral-browser.exe --hello`, expect: "First build takes minutes. Then: rendered “Hello, Spiral!”. Inspect the frame it writes." },
     ],
   },
 ];
 ---
 
-<section id="build" aria-labelledby="build-heading" class="border-t border-hair" data-reveal>
+<section id="build" aria-labelledby="build-heading" class="border-t border-hair" data-reveal tabindex="-1">
   <!-- No-JS: OS detection cannot run, so show every panel and hide the dead tablist. -->
   <noscript><style is:inline>[data-os-panel] { display: block !important; } [data-os-tablist] { display: none !important; }</style></noscript>
   <div class="mx-auto max-w-site px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
@@ -58,14 +64,14 @@ const oses = [
           Build it yourself.<br />That is the point.
         </h2>
         <p class="mt-5 max-w-md leading-relaxed text-mist/75">
-          No binaries ship yet — packaging comes after the windowed browser. Until then, Spiral is a Rust
+          No binaries ship yet. Packaging comes after the windowed browser. Until then, Spiral is a Rust
           workspace you clone and compile. Run it with <code class="font-mono text-[0.85em] text-mist">--hello</code>
-          to render the demo frame yourself, or point the default slice at a page you serve locally
-          (<code class="font-mono text-[0.85em] text-mist">python3 -m http.server 8123</code> in its folder).
+          to render the demo frame yourself, or point the engine at a page you serve locally
+          (<code class="font-mono text-[0.85em] text-mist">python3 -m http.server 8123</code> in that folder).
         </p>
         <p class="mt-4 max-w-md leading-relaxed text-mist/75">
           <strong class="text-mist">You need first:</strong> a terminal, a few minutes for the first build,
-          and disk space for the Rust toolchain. Every stage is copyable on its own, in order — or copy them all at once.
+          and disk space for the Rust toolchain. Every stage is copyable on its own, in order. Or copy them all at once.
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-3">
           <a
@@ -82,7 +88,7 @@ const oses = [
             rel="noreferrer"
             class="inline-flex h-12 items-center text-[15px] font-semibold text-accentbright underline underline-offset-4 transition-colors duration-150 hover:text-mist"
           >
-            Releases — documentation tag only; no downloads yet<span class="sr-only"> (opens in new tab)</span>
+            Releases (documentation only, no downloads yet)<span class="sr-only"> (opens in new tab)</span>
           </a>
         </div>
       </div>
@@ -112,8 +118,11 @@ const oses = [
           {
             oses.map((os) => (
               <div id={`os-panel-${os.id}`} data-os-panel={os.id} role="tabpanel" aria-labelledby={`os-tab-${os.id}`} hidden class="p-5 sm:p-6">
+                <p data-os-phone-note hidden class="mb-4 rounded-lg border border-hair bg-panel px-3 py-2 text-[13px] leading-relaxed text-mist/75">
+                  You are on a phone, so Spiral cannot build here yet. These stages run on a desktop. Pick the OS you will build on above.
+                </p>
                 <div class="flex flex-wrap items-start justify-between gap-3">
-                  <p class="max-w-xl text-sm leading-relaxed text-mist/70" set:html={os.prereq} />
+                  <p class="max-w-[54ch] text-sm leading-relaxed text-mist/70" set:html={os.prereq} />
                   <button
                     type="button"
                     data-copy-all={os.id}
@@ -122,24 +131,30 @@ const oses = [
                     Copy all stages in order
                   </button>
                 </div>
+                {os.stage0 && (
+                  <div class="mt-6 border-t border-hair pt-4">
+                    <p class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">{os.stage0.title}</p>
+                    <p class="mt-2 max-w-xl text-sm leading-relaxed text-mist/70">{os.stage0.body}</p>
+                  </div>
+                )}
                 {os.stages.map((stage) => (
-                  <div class="mt-3 min-w-0 overflow-hidden rounded-lg border border-hair">
-                    <div class="flex items-center justify-between border-b border-hair bg-panel px-3 py-1.5">
-                      <span class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">{os.shell} — {stage.title}</span>
+                  <div class="mt-6 min-w-0 border-t border-hair pt-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">{os.shell} · {stage.title}</span>
                       <button
                         type="button"
                         data-copy
-                        class="inline-flex h-11 items-center rounded-md border border-hair bg-night px-3 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright"
+                        class="inline-flex h-11 shrink-0 items-center rounded-md border border-hair bg-night px-3 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright"
                       >
                         Copy
                       </button>
                     </div>
-                    <pre data-stage-cmd class="overflow-x-auto bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">{stage.cmd}</pre>
-                    <p class="border-t border-hair bg-panel px-3 py-2 text-[13px] leading-relaxed text-mist/60">{stage.expect}</p>
+                    <pre data-stage-cmd class="mt-2 overflow-x-auto rounded-lg bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">{stage.cmd}</pre>
+                    <p class="mt-2 text-[13px] leading-relaxed text-mist/60">{stage.expect}</p>
                   </div>
                 ))}
-                <p class="mt-4 font-mono text-xs leading-relaxed text-mist/55">
-                  Binary: <span class="text-mist">{os.binary}</span> — run it with <span class="text-mist">--hello</span> to
+                <p class="mt-5 font-mono text-xs leading-relaxed text-mist/55">
+                  Binary: <span class="text-mist">{os.binary}</span>. Run it with <span class="text-mist">--hello</span> to
                   render the demo frame and inspect it yourself.
                 </p>
               </div>
@@ -156,21 +171,21 @@ const oses = [
         <p class="mt-2 text-sm leading-relaxed text-mist/70">
           Start with the shipped HTML parser’s tests (the parser is the most finished part), then run everything:
         </p>
-        <div class="mt-4 overflow-hidden rounded-lg border border-hair">
-          <div class="flex items-center justify-between border-b border-hair bg-panel px-3 py-1.5">
+        <div class="mt-4">
+          <div class="flex items-center justify-between">
             <span class="font-mono text-[13px] uppercase tracking-[0.14em] text-mist/60">shell</span>
             <button type="button" data-copy class="inline-flex h-11 items-center rounded-md border border-hair bg-night px-3 font-mono text-xs font-medium text-mist transition-colors duration-150 hover:border-accentbright hover:text-accentbright">
               Copy
             </button>
           </div>
-          <pre class="overflow-x-auto bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">cargo test -p spiral-fmt
+          <pre class="mt-2 overflow-x-auto rounded-lg bg-ink px-3 py-3 font-mono text-xs leading-relaxed text-mist/85">cargo test -p spiral-fmt
 cargo test --workspace</pre>
         </div>
       </div>
       <div class="min-w-0">
         <h3 class="text-xl font-bold tracking-[-0.02em]">Help build Spiral</h3>
         <p class="mt-2 text-sm leading-relaxed text-mist/70">
-          Spiral is built in small, reviewed pieces — one change at a time, each with tests. Read the short
+          Spiral is built in small, reviewed pieces. One change at a time, each with tests. Read the short
           contributing guide, then pick an open issue and say hello:
         </p>
         <ul class="mt-4 space-y-1 font-mono text-xs">

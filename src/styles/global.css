@@ -42,6 +42,24 @@ html {
   scroll-padding-top: 88px;
 }
 
+/* Mobile header is 56px row + second nav row (~109px total). */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 117px;
+  }
+}
+
+/* Sections are focus targets for nav activation (F35); the scrollspy
+   aria-current cue shows place, so no outline around a whole section. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Avoid orphaned last words on paragraph wraps (progressive). */
+p {
+  text-wrap: pretty;
+}
+
 body {
   background: var(--night);
   color: var(--mist);
@@ -72,7 +90,7 @@ body {
 
 /*
   Reveal: visible by default. Only when JS is confirmed (html.js, set by an
-  inline script before first paint) do below-fold elements start hidden —
+  inline script before first paint) do below-fold elements start hidden:
   JS-off or JS-failed loads show content.
 */
 .js [data-reveal] {
