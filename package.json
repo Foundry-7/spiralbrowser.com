@@ -13,7 +13,7 @@
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.1.0",
     "@fontsource-variable/jetbrains-mono": "^5.1.0",
-    "astro": "^5.1.0"
+    "astro": "^7.4.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
