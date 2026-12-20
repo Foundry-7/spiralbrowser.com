@@ -25,21 +25,73 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
   window.setTimeout(() => drawEls.forEach((el) => el.classList.add("is-drawn")), 2500);
 }
 
-// --- FIG. 1 part list: hovering a numbered part highlights it in the drawing.
+// --- FIG. 1 part list: hover, focus or tap a numbered part to highlight it
+// in the drawing. A tap pins the highlight until the next tap.
 const canvas = document.querySelector<HTMLElement>(".fig1 .canvas");
-document.querySelectorAll<HTMLElement>("[data-part-key]").forEach((item) => {
-  const key = item.dataset.partKey;
-  const on = () => {
-    canvas?.classList.add(`hl-${key}`);
-    item.classList.add("is-hl");
-  };
-  const off = () => {
-    canvas?.classList.remove(`hl-${key}`);
-    item.classList.remove("is-hl");
-  };
-  item.addEventListener("mouseenter", on);
-  item.addEventListener("mouseleave", off);
+const partBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-part-key]"));
+let pinned: string | null = null;
+const highlight = (key: string | null) => {
+  partBtns.forEach((b) => {
+    const k = b.dataset.partKey;
+    const on = k === key;
+    canvas?.classList.toggle(`hl-${k}`, on);
+    b.classList.toggle("is-hl", on);
+  });
+};
+partBtns.forEach((btn) => {
+  const key = btn.dataset.partKey ?? null;
+  btn.addEventListener("mouseenter", () => highlight(key));
+  btn.addEventListener("mouseleave", () => highlight(pinned));
+  btn.addEventListener("focus", () => highlight(key));
+  btn.addEventListener("blur", () => highlight(pinned));
+  btn.addEventListener("click", () => {
+    pinned = pinned === key ? null : key;
+    highlight(pinned ?? key);
+  });
 });
+
+// --- FIG. 1 leaders: put each numbered leader on the centre of the part it
+// names, measured from the real layout, so they stay true at every width.
+// After the dialog is answered, leader 4 moves to the logged stamp and redraws.
+const leaderSvg = canvas?.querySelector<SVGSVGElement>(".leaders");
+const dlg = canvas?.querySelector<HTMLElement>("[data-permission-dialog]");
+function placeLeaders(redraw4 = false): void {
+  if (!canvas || !leaderSvg || !dlg || getComputedStyle(leaderSvg).display === "none") return;
+  const box = canvas.getBoundingClientRect();
+  const unit = box.width / 100;
+  const decided = dlg.dataset.state === "decided";
+  const targets: Record<string, Element | null> = {
+    "2": dlg.querySelector(".dlg-grants"),
+    "3": dlg.querySelector(".dlg-btns"),
+    "4": decided ? dlg.querySelector(".stamp") : dlg.querySelector(".dlg-log"),
+  };
+  for (const [key, el] of Object.entries(targets)) {
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height === 0) continue;
+    const y = (r.top + r.height / 2 - box.top) / unit;
+    const line = leaderSvg.querySelector<SVGLineElement>(`[data-leader="${key}"]`);
+    const num = canvas.querySelector<HTMLElement>(`[data-num="${key}"]`);
+    line?.setAttribute("y1", y.toFixed(2));
+    line?.setAttribute("y2", y.toFixed(2));
+    if (num) num.style.top = `${y.toFixed(2)}cqw`;
+    if (key === "4" && redraw4 && line && !reducedMotion.matches) {
+      line.style.transition = "none";
+      line.style.strokeDasharray = "400";
+      line.style.strokeDashoffset = "400";
+      line.getBoundingClientRect();
+      line.style.transition = "stroke-dashoffset 700ms var(--ease-out)";
+      line.style.strokeDashoffset = "0";
+    }
+  }
+}
+if (canvas) {
+  placeLeaders();
+  document.fonts?.ready.then(() => placeLeaders());
+  new ResizeObserver(() => placeLeaders()).observe(canvas);
+  document.addEventListener("fig1:decided", () => requestAnimationFrame(() => placeLeaders(true)));
+  document.addEventListener("fig1:reset", () => requestAnimationFrame(() => placeLeaders()));
+}
 
 // --- Nav scrollspy: mark the section currently in view (F7) ------------------
 const spyLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
@@ -58,7 +110,7 @@ if (spyLinks.length > 0 && "IntersectionObserver" in window) {
     },
     { rootMargin: "-30% 0px -55% 0px" },
   );
-  ["agent", "why", "proof", "build"].forEach((id) => {
+  ["overview", "different", "proof", "build"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -220,6 +272,14 @@ document
       }
 
       setFeedback(btn, "Copied", "Copy failed", copied);
+      if (copied && pre) {
+        btn.classList.add("is-copied");
+        pre.classList.add("is-copied");
+        window.setTimeout(() => {
+          btn.classList.remove("is-copied");
+          pre.classList.remove("is-copied");
+        }, 2500);
+      }
       if (copyStatus)
         copyStatus.textContent = copied
           ? "Copied to clipboard."
@@ -227,24 +287,3 @@ document
     });
   });
 
-// --- Copy all stages (build block): joins the panel's stage commands ------
-document
-  .querySelectorAll<HTMLButtonElement>("[data-copy-all]")
-  .forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const panel = document.getElementById(`os-panel-${btn.dataset.copyAll}`);
-      const pres = panel?.querySelectorAll<HTMLElement>("pre[data-stage-cmd]");
-      if (!pres || pres.length === 0) return;
-      const text = Array.from(pres)
-        .map((pre) => pre.textContent?.trim() ?? "")
-        .join("\n\n");
-
-      const copied = await copyText(text);
-
-      setFeedback(btn, "Copied all stages", "Copy failed. Copy each stage below", copied);
-      if (copyStatus)
-        copyStatus.textContent = copied
-          ? "All stages copied to clipboard, in order."
-          : "Copy failed. Copy each stage block by hand.";
-    });
-  });

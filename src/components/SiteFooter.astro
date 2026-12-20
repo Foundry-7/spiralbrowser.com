@@ -25,7 +25,7 @@ const links = [
   </div>
   <div class="tb-cell">
     <span class="tb-k t-letter">Drawn by</span>
-    <span>FoundrySeven</span>
+    <span>Foundry-7</span>
   </div>
   <div class="tb-cell">
     <span class="tb-k t-letter">Tracking</span>
@@ -61,7 +61,7 @@ const links = [
   .tb-cell:first-child { padding-left: var(--gutter); }
   .tb-title { grid-row: span 2; justify-content: center; }
   .tb-links { grid-column: span 2; }
-  .tb-k { font-size: 10.5px; color: var(--graphite); }
+  .tb-k { font-size: 11px; color: var(--graphite); }
   .titleblock > :nth-child(4), .titleblock > :last-child { border-right: 0; }
   .titleblock > :nth-last-child(-n + 2), .tb-title { border-bottom: 0; }
   @media (max-width: 900px) {
@@ -71,5 +71,7 @@ const links = [
     .tb-cell { border-right: 0; padding-left: var(--gutter); }
     .titleblock > :nth-last-child(-n + 2) { border-bottom: 1px solid var(--ink); }
     .titleblock > :last-child { border-bottom: 0; }
+    /* Tracking pairs with nothing in a two-column grid: give it the row. */
+    .titleblock > :nth-child(4) { grid-column: span 2; }
   }
 </style>

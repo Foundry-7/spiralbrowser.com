@@ -40,6 +40,9 @@ html {
   scroll-padding-top: 84px;
   background: var(--sheet);
 }
+@media (max-width: 767px) {
+  html { scroll-padding-top: 132px; }
+}
 
 body {
   background: var(--sheet);
@@ -201,5 +204,6 @@ html, pre { scrollbar-width: thin; scrollbar-color: var(--graphite) transparent;
 
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* Commands never break mid-token: they scroll sideways instead. */
+  pre { white-space: pre; overflow-x: auto; }
 }
