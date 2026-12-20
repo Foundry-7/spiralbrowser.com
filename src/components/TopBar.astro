@@ -2,10 +2,10 @@
 import SpiralMark from "./SpiralMark.astro";
 
 const nav = [
-  { label: "Overview", href: "#overview", fig: "1" },
-  { label: "Agent", href: "#different", fig: "2" },
-  { label: "Readings", href: "#proof", fig: "3" },
-  { label: "Build", href: "#build", fig: "4" },
+  { label: "Overview", href: "#overview" },
+  { label: "Agent", href: "#different" },
+  { label: "Readings", href: "#proof" },
+  { label: "Build", href: "#build" },
 ];
 ---
 
@@ -19,9 +19,8 @@ const nav = [
     <nav class="hidden items-stretch md:flex" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link">
-            <span class="t-letter text-[11px] text-graphite">Fig.&nbsp;{item.fig}</span>
-            <span class="text-[15px] font-[600]">{item.label}</span>
+          <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link text-[15px] font-[600]">
+            {item.label}
           </a>
         ))
       }
@@ -76,9 +75,8 @@ const nav = [
   }
   .nav-link {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 1px;
     padding: 0 22px;
     border-left: 2px solid var(--ink);
     min-width: 116px;
@@ -86,14 +84,34 @@ const nav = [
   }
   .nav-link:hover { background: #efefe9; }
   .nav-link[aria-current="location"] { background: var(--ink); color: var(--sheet); }
-  .nav-link[aria-current="location"] span { color: inherit; }
 
   .topbar-mobile { display: none; }
-  @media (max-width: 767px) { .topbar-mobile {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 2px solid var(--ink);
-  } }
+  /* Phone: the section strip hangs below the brand row, out of flow, so
+     tucking it while scrolling down (site.ts) never shifts the page. The
+     header's bottom margin reserves its space at the top of the page. */
+  @media (max-width: 767px) {
+    .topbar { margin-bottom: 46px; }
+    .topbar-mobile {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: absolute;
+      top: 100%;
+      left: -2px;
+      right: -2px;
+      height: 46px;
+      border: 2px solid var(--ink);
+      border-top: 0;
+      background: var(--sheet);
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 220ms var(--ease-out);
+    }
+    .topbar.is-tucked .topbar-mobile {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition: clip-path 220ms var(--ease-out), visibility 0s 220ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .topbar-mobile, .topbar.is-tucked .topbar-mobile { transition: none; } }
   .nav-link-m {
     display: flex;
     min-height: 44px;

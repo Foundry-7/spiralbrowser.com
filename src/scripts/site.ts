@@ -26,9 +26,12 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
 }
 
 // --- FIG. 1 part list: hover, focus or tap a numbered part to highlight it
-// in the drawing. A tap pins the highlight until the next tap.
+// in the drawing. A tap pins the highlight (aria-pressed) until the next
+// tap. Where the list sits below the figure, a tap brings the figure into
+// view so the highlight is seen.
 const canvas = document.querySelector<HTMLElement>(".fig1 .canvas");
 const partBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-part-key]"));
+const stacked = window.matchMedia("(max-width: 1079px)");
 let pinned: string | null = null;
 const highlight = (key: string | null) => {
   partBtns.forEach((b) => {
@@ -46,13 +49,20 @@ partBtns.forEach((btn) => {
   btn.addEventListener("blur", () => highlight(pinned));
   btn.addEventListener("click", () => {
     pinned = pinned === key ? null : key;
+    partBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.partKey === pinned)));
     highlight(pinned ?? key);
+    if (pinned && stacked.matches && canvas) {
+      const r = canvas.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight)
+        canvas.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
   });
 });
 
 // --- FIG. 1 leaders: put each numbered leader on the centre of the part it
 // names, measured from the real layout, so they stay true at every width.
-// After the dialog is answered, leader 4 moves to the logged stamp and redraws.
+// Leader 2 follows the dialog's step (the grant rows, then the grant line).
+// After an allowed send, leader 4 moves to the logged stamp and redraws.
 const leaderSvg = canvas?.querySelector<SVGSVGElement>(".leaders");
 const dlg = canvas?.querySelector<HTMLElement>("[data-permission-dialog]");
 function placeLeaders(redraw4 = false): void {
@@ -60,8 +70,10 @@ function placeLeaders(redraw4 = false): void {
   const box = canvas.getBoundingClientRect();
   const unit = box.width / 100;
   const decided = dlg.dataset.state === "decided";
+  const visible = (sel: string) =>
+    Array.from(dlg.querySelectorAll(sel)).find((el) => el.getBoundingClientRect().height > 0) ?? null;
   const targets: Record<string, Element | null> = {
-    "2": dlg.querySelector(".dlg-grants"),
+    "2": visible('[data-part="2"]'),
     "3": dlg.querySelector(".dlg-btns"),
     "4": decided ? dlg.querySelector(".stamp") : dlg.querySelector(".dlg-log"),
   };
@@ -91,6 +103,7 @@ if (canvas) {
   new ResizeObserver(() => placeLeaders()).observe(canvas);
   document.addEventListener("fig1:decided", () => requestAnimationFrame(() => placeLeaders(true)));
   document.addEventListener("fig1:reset", () => requestAnimationFrame(() => placeLeaders()));
+  document.addEventListener("fig1:step", () => requestAnimationFrame(() => placeLeaders()));
 }
 
 // --- Nav scrollspy: mark the section currently in view (F7) ------------------
@@ -146,9 +159,13 @@ const osButtons = Array.from(
 
 function activateOs(id: OsId, focus = false): void {
   const lbl = document.getElementById("os-detected");
-  if (lbl)
-    lbl.textContent =
-      !isMobileUA && id === detected ? `Detected: ${OS_NAMES[id]}` : `Showing: ${OS_NAMES[id]}`;
+  if (lbl) {
+    // The lettering style is uppercase; product names keep their own case.
+    const name = document.createElement("span");
+    name.className = "os-name";
+    name.textContent = OS_NAMES[id];
+    lbl.replaceChildren(!isMobileUA && id === detected ? "Detected: " : "Showing: ", name);
+  }
   for (const btn of osButtons) {
     const active = btn.dataset.osBtn === id;
     btn.setAttribute("aria-selected", String(active));
@@ -197,7 +214,36 @@ if (isMobileUA) {
     .forEach((note) => note.removeAttribute("hidden"));
 } else {
   activateOs(detected);
-  if (detectedEl) detectedEl.textContent = `Detected: ${OS_NAMES[detected]}`;
+}
+
+// --- Build stages: collapsed behind a toggle when JS runs (visible without).
+document.querySelectorAll<HTMLButtonElement>("[data-stages-toggle]").forEach((btn) => {
+  const body = document.getElementById(btn.getAttribute("aria-controls") ?? "");
+  if (!body) return;
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    body.classList.toggle("is-open", open);
+    btn.querySelector("[data-toggle-label]")!.textContent = open ? "Hide the commands" : "Show the commands";
+  });
+});
+
+// --- Phone header: the section strip tucks away while scrolling down and
+// comes back on any scroll up, so it costs one row while reading.
+const topbar = document.querySelector<HTMLElement>(".topbar");
+if (topbar) {
+  let lastY = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      topbar.classList.toggle("is-tucked", y > lastY && y > 240);
+      lastY = y;
+    },
+    { passive: true },
+  );
+  topbar.addEventListener("focusin", () => topbar.classList.remove("is-tucked"));
 }
 
 // --- Copy buttons: honest success/failure with live announcement -------------
