@@ -2,10 +2,10 @@
 import SpiralMark from "./SpiralMark.astro";
 
 const nav = [
-  { label: "Agent", href: "#agent", fig: "1" },
-  { label: "Engines", href: "#why", fig: "2" },
-  { label: "Readings", href: "#proof", fig: "3" },
-  { label: "Build", href: "#build", fig: "4" },
+  { label: "Overview", href: "#overview" },
+  { label: "Agent", href: "#different" },
+  { label: "Readings", href: "#proof" },
+  { label: "Build", href: "#build" },
 ];
 ---
 
@@ -19,9 +19,8 @@ const nav = [
     <nav class="hidden items-stretch md:flex" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link">
-            <span class="t-letter text-[11px] text-graphite">Fig.&nbsp;{item.fig}</span>
-            <span class="text-[15px] font-[600]">{item.label}</span>
+          <a href={item.href} data-nav-link={item.href.slice(1)} class="nav-link text-[15px] font-[600]">
+            {item.label}
           </a>
         ))
       }
@@ -29,7 +28,7 @@ const nav = [
 
     <a href="https://github.com/Foundry-7/spiral-browser" target="_blank" rel="noreferrer" class="btn-line shrink-0">
       <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      Follow<span class="sr-only"> Spiral on GitHub (opens in new tab)</span>
+      Star<span class="sr-only"> Spiral on GitHub (opens in new tab)</span>
     </a>
   </div>
 
@@ -76,9 +75,8 @@ const nav = [
   }
   .nav-link {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 1px;
     padding: 0 22px;
     border-left: 2px solid var(--ink);
     min-width: 116px;
@@ -86,14 +84,34 @@ const nav = [
   }
   .nav-link:hover { background: #efefe9; }
   .nav-link[aria-current="location"] { background: var(--ink); color: var(--sheet); }
-  .nav-link[aria-current="location"] span { color: inherit; }
 
   .topbar-mobile { display: none; }
-  @media (max-width: 767px) { .topbar-mobile {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 2px solid var(--ink);
-  } }
+  /* Phone: the section strip hangs below the brand row, out of flow, so
+     tucking it while scrolling down (site.ts) never shifts the page. The
+     header's bottom margin reserves its space at the top of the page. */
+  @media (max-width: 767px) {
+    .topbar { margin-bottom: 46px; }
+    .topbar-mobile {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: absolute;
+      top: 100%;
+      left: -2px;
+      right: -2px;
+      height: 46px;
+      border: 2px solid var(--ink);
+      border-top: 0;
+      background: var(--sheet);
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 220ms var(--ease-out);
+    }
+    .topbar.is-tucked .topbar-mobile {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition: clip-path 220ms var(--ease-out), visibility 0s 220ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .topbar-mobile, .topbar.is-tucked .topbar-mobile { transition: none; } }
   .nav-link-m {
     display: flex;
     min-height: 44px;

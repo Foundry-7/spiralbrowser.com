@@ -27,10 +27,15 @@ incumbent contrasts taken in sequence:
 2. Unbounded AI browsing agents, which act inside the visitor's
    logged-in accounts.
 
-The page's single primary action is **Follow on GitHub**. Success:
+The page's single primary action is **Star on GitHub**. Success:
 a first-time developer visitor can say, within five seconds, what
-Spiral is, why a fourth option matters against both contrasts, and
-what to do next — and can repeat the thesis an hour later.
+Spiral is, what its bounded agent does differently, and what to do
+next — and can repeat the thesis an hour later.
+
+Independence alone no longer differentiates: Servo and Ladybird are
+also built outside the three (Ladybird shipped its first alpha in
+November 2026). The monoculture is context; the differentiator is
+the agent layer, permissioned by construction inside the engine.
 
 ## Positioning
 
@@ -42,8 +47,9 @@ agent may touch, risky steps stop for exact-parameter approval, and
 every exit is logged by fingerprint, never content. Its built-in
 adviser warns and explains from checkable structural facts and can
 never permit, block, or act. No neighbouring browser could truthfully
-copy "a fourth, inspectable engine whose agent cannot quietly leave
-with your data" today.
+copy "an independent, inspectable engine whose agent cannot quietly
+leave with your data" today. Never call Spiral "the fourth engine":
+name Servo and Ladybird when independence comes up.
 
 ## Operating Context
 
