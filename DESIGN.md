@@ -42,6 +42,24 @@ typography:
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.55
+  body-sm:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.55
+  item-title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 700
+    lineHeight: 1.2
+  letter-sm:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 640
+    lineHeight: 1
+    letterSpacing: "0.08em"
+    fontFeature: "'tnum', 'lnum'"
+    fontVariation: "'wdth' 125"
   letter:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "13px"
@@ -140,7 +158,7 @@ components:
 
 The site is one drawing sheet. A 2px black ink border runs down both sides of the viewport and closes under a drafting title block; every section is a figure sheet separated by a 2px rule, tagged top-left like a plate in a patent filing. Black ink line is the only structure. There are no cards, no tinted panels, no gradients: a thing is a thing because a line goes around it, and a thing is important because the line is heavier or the block is filled solid.
 
-The world reads like an engineering disclosure rather than a pitch. Drawings carry the argument: the browser window with its permission dialog exploded forward on numbered leader lines, the four engine figures standing on one ground line, the readings drawn as scales with hatched bars. Text is short and keyed to the drawings by reference numerals. Tone comes from hatching, not from fill colors. One color outside the ink family exists, vermilion, and it is spent only on a measured miss.
+The world reads like an engineering disclosure rather than a pitch. Drawings carry the argument: the browser window with its permission dialog exploded forward on numbered leader lines, the agent's one path to the web drawn as three gates with dashed notes for what each stops, the readings drawn as scales with hatched bars. Text is short and keyed to the drawings by reference numerals. Tone comes from hatching, not from fill colors. One color outside the ink family exists, vermilion, and it is spent only on a measured miss.
 
 Density is calm and wide. Sections breathe (56 to 112px vertical), copy runs to 42 to 56 characters, and the only motion on the page is lines drawing themselves once. The world rejects the centred dark SaaS hero, walls of text, and hacker/terminal costume (code sits on a white ink-bordered plate, never a dark console).
 
@@ -189,7 +207,7 @@ An ink-on-paper palette: warm white, near-black, two greys, and one red reserved
 - **Title** (740, wdth 90%, clamp(1.6rem, 2.4vw, 2.1rem), -0.02em): figure item names (engine names).
 - **Subtitle** (720, wdth 92%, 22px, -0.015em): sub-section heads and the drawn page title inside FIG. 1; reading names are 700 at 19px.
 - **Body** (400, 18px / 1.55; 17px under 640px): reading copy at 42 to 56ch, set in graphite beside headings; `text-wrap: pretty` on paragraphs and `balance` on headings.
-- **Letter** (640, wdth 125%, uppercase, 0.08em, tabular lining figures; 10 to 15px): sheet tags, nav "Fig. n" lines, state stamps, tick labels, title-block keys, part numerals.
+- **Letter** (640, wdth 125%, uppercase, 0.08em, tabular lining figures; 11 to 15px, never below 11px): sheet tags, nav "Fig. n" lines, state stamps, tick labels, title-block keys, part numerals.
 - **Fig-letter** (800, wdth 125%, 22px): "Fig. n" in captions and the reference numerals on leaders.
 - **Mono** (13.5px / 1.65; readings 15px at 600): code plates, URL field, reading results and percentages.
 
@@ -200,7 +218,7 @@ An ink-on-paper palette: warm white, near-black, two greys, and one red reserved
 
 ## Layout
 
-The page is a single bordered sheet inset from the viewport by `sheet-inset` (8 to 20px). The sticky top bar is the sheet's top edge: a bordered row whose nav cells are divided by 2px verticals, with the Follow outline button flush into the right edge. Content is capped at 1440px and padded by `gutter` (20 to 56px). Each figure section opens with a 2px ink rule and a sheet tag pinned top-left, then `section-y` vertical padding.
+The page is a single bordered sheet inset from the viewport by `sheet-inset` (8 to 20px). The sticky top bar is the sheet's top edge: a bordered row whose nav cells are divided by 2px verticals, with the Star outline button flush into the right edge. Content is capped at 1440px and padded by `gutter` (20 to 56px). Each figure section opens with a 2px ink rule and a sheet tag pinned top-left, then `section-y` vertical padding.
 
 Section headers sit on a 12-column grid: heading over 7 columns, graphite lede over 5, top-aligned. The hero splits 5:7 at 1080px (intro, part list and primary action left; FIG. 1 right) and stacks headline, figure, parts, action on phones. Engines run 2-up, 4-up from 900px, all on one shared ground line. Readings are rows of four columns from 1000px (name, scale, result, meta) and stack below. The build sheet splits 4:8. Every figure ends with a caption: "Fig. n" in fig-letter, then a graphite sentence.
 
@@ -226,7 +244,7 @@ Square corners throughout (`rounded.none`): buttons, plates, tabs, stamps, sheet
 ### Buttons
 Solid ink for the one action, outlined ink for everything secondary. Square, heavy, no icons beyond a drawn arrow and the GitHub mark as inline SVG.
 - **Shape:** square corners (0px).
-- **Primary (ink block):** ink fill, sheet text, 650 weight at 19px, 60px tall, 24px side padding, contents spread with the arrow at the far end; 300px minimum width from sm up. Used only for Follow on GitHub (and Back to the homepage on 404).
+- **Primary (ink block):** ink fill, sheet text, 650 weight at 19px, 60px tall, 24px side padding, contents spread with the arrow at the far end; 300px minimum width from sm up. Used only for Star on GitHub, one shared component in the hero and the close (and Back to the homepage on 404).
 - **Hover / Focus:** fill shifts to ink-press over 160ms and the arrow slides 4px right; reduced motion removes the slide. Focus is a 2px ink outline offset 3px, site-wide.
 - **Secondary (line):** 2px ink outline, 620 at 15px, 44px tall; hover inverts to an ink fill with sheet text. In the top bar it loses its outline except a 2px left edge and fills the bar height.
 - **Text actions** (Copy, Ask again, ink links): underlined ink at 1px, offset 0.22em, thickening to 3px on hover.
@@ -239,7 +257,7 @@ Solid ink for the one action, outlined ink for everything secondary. Square, hea
 - **Caption:** "Fig. n" in fig-letter followed by a graphite 14px sentence, baseline-aligned, under every figure.
 
 ### Exploded Figure (signature)
-The browser window is a white plate with a 2px border, a 40px bar (outlined dots, outlined mono URL field, "Agent: on" in lettering) and a page drawn in 1.5px lines and a hatched plate. When the figure is 620px or wider (container query), the dialog lifts out of a dashed seat and sits forward with dashed projection lines (70% opacity) back to it; hairline leader lines run to reference numerals 10, 12, 14, 16 set in 22px fig-letter on the sheet ground. Hovering or focusing a part in the numbered list beside the headline outlines that part with a 3px ink ring offset 4px, inverts its numeral, and thickens its leader. Narrower, the dialog simply overlaps the window's lower edge.
+The browser window is a white plate with a 2px border, a 40px bar (outlined dots, outlined mono URL field, "Agent: on" in lettering) and a page drawn in 1.5px lines and a hatched plate. When the figure is 620px or wider (container query), the dialog lifts out of a dashed seat and sits forward with dashed projection lines (70% opacity) back to it; hairline leader lines run to reference numerals 1 to 4 set in 22px fig-letter on the sheet ground. Leaders are placed by script on the measured centre of each part, so they stay true at every width. Answering the dialog hides leader 3 with the buttons and redraws leader 4 onto the logged stamp. Hovering, focusing or tapping a part in the numbered list beside the headline outlines that part with a 3px ink ring offset 4px, inverts its numeral, and thickens its leader. Narrower, the dialog overlaps the window's lower edge and the numerals sit in the margin beside each part. With JavaScript off the dialog's buttons are hidden, not inert.
 
 ### Permission Dialog
 White plate, 2px ink border, drawn-thickness offset outline, 16px padding. Question in 720 / wdth 92% at 1.32em, requester in graphite, grants as a ruled definition list, two equal 44px buttons (Deny outlined, Allow once in ink). Answering replaces the buttons with a status line under a 1.5px rule, led by a stamp: a 2px-bordered expanded-caps label rotated -3 degrees ("Logged" plus a fingerprint, or "Held").

@@ -2,7 +2,7 @@
 // FIG. 1: a line drawing of the intended Spiral window, with its agent
 // permission dialog exploded forward out of its seat. Dashed projection
 // lines tie the dialog back to where it sits; numbered leaders key parts
-// to the list beside the headline. The window does not exist yet, so the
+// to the list beside the headline; site.ts places them on the real layout. The window does not exist yet, so the
 // figure is labelled a design preview (PRODUCT.md). The dialog works.
 const grants = [
   { label: "Read page content", scope: "This tab" },
@@ -15,7 +15,7 @@ const grants = [
   <div class="canvas" data-draw>
     <!-- The window, drawn in line -->
     <div class="win" aria-hidden="true">
-      <div class="win-bar">
+      <div class="win-bar" data-part="1">
         <span class="win-dots"><i></i><i></i><i></i></span>
         <span class="win-url">docs.example.com/guides/agents</span>
         <span class="win-agent t-letter">Agent: on</span>
@@ -35,17 +35,17 @@ const grants = [
     <div class="dlg" data-permission-dialog role="group" aria-labelledby="dlg-q" aria-describedby="dlg-who">
       <p id="dlg-q" class="dlg-q">Allow this agent to act?</p>
       <p id="dlg-who" class="dlg-who">Research Assistant is asking on docs.example.com.</p>
-      <dl class="dlg-grants" data-part="12">
+      <dl class="dlg-grants" data-part="2">
         {grants.map((g) => (
           <div><dt>{g.label}</dt><dd>{g.scope}</dd></div>
         ))}
       </dl>
-      <div class="dlg-btns" data-part="14">
+      <div class="dlg-btns" data-part="3">
         <button type="button" data-permit-deny>Deny</button>
         <button type="button" data-permit-allow class="is-primary">Allow once</button>
       </div>
-      <p class="dlg-log" data-part="16">Exits logged by fingerprint, never contents.</p>
-      <p class="dlg-status" data-permit-status aria-live="polite">Nothing runs until you answer.</p>
+      <p class="dlg-log" data-part="4">Exits logged by fingerprint, never contents.</p>
+      <p class="dlg-status" data-permit-status aria-live="polite"><span class="nojs">Choose Deny or Allow once. </span>Nothing runs until you answer.</p>
       <button type="button" data-permit-reset class="dlg-reset" hidden>Ask again</button>
     </div>
 
@@ -57,16 +57,16 @@ const grants = [
         <line x1="24" y1="60" x2="48" y2="72" vector-effect="non-scaling-stroke" />
       </g>
       <g stroke="#111" stroke-width="0.2">
-        <line class="draw ld" data-leader="10" x1="77" y1="3.5" x2="66.5" y2="9" pathLength="400" style="--i:0" />
-        <line class="draw ld" data-leader="12" x1="95.5" y1="44" x2="88" y2="44" pathLength="400" style="--i:1" />
-        <line class="draw ld" data-leader="14" x1="95.5" y1="55" x2="88" y2="55" pathLength="400" style="--i:2" />
-        <line class="draw ld" data-leader="16" x1="95.5" y1="65" x2="88" y2="65" pathLength="400" style="--i:3" />
+        <line class="draw ld" data-leader="1" x1="77" y1="3.5" x2="66.5" y2="9" pathLength="400" style="--i:0" />
+        <line class="draw ld" data-leader="2" x1="95.5" y1="44" x2="88" y2="44" pathLength="400" style="--i:1" />
+        <line class="draw ld" data-leader="3" x1="95.5" y1="55" x2="88" y2="55" pathLength="400" style="--i:2" />
+        <line class="draw ld" data-leader="4" x1="95.5" y1="65" x2="88" y2="65" pathLength="400" style="--i:3" />
       </g>
     </svg>
-    <span class="num t-letter" data-num="10" style="left:77.6cqw;top:3.5cqw">10</span>
-    <span class="num t-letter" data-num="12" style="left:96cqw;top:44cqw">12</span>
-    <span class="num t-letter" data-num="14" style="left:96cqw;top:55cqw">14</span>
-    <span class="num t-letter" data-num="16" style="left:96cqw;top:65cqw">16</span>
+    <span class="num t-letter" data-num="1" style="left:77.6cqw;top:3.5cqw">1</span>
+    <span class="num t-letter" data-num="2" style="left:96cqw;top:44cqw">2</span>
+    <span class="num t-letter" data-num="3" style="left:96cqw;top:55cqw">3</span>
+    <span class="num t-letter" data-num="4" style="left:96cqw;top:65cqw">4</span>
   </div>
   <figcaption id="fig1-caption">
     <span class="fig-letter t-letter">Fig. 1</span>
@@ -103,7 +103,7 @@ const grants = [
     padding: 3px 10px;
     font: 500 12px/1.3 "JetBrains Mono Variable", monospace;
   }
-  .win-agent { font-size: 10px; white-space: nowrap; }
+  .win-agent { font-size: 11px; white-space: nowrap; }
   .win-page { position: relative; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
   .page-title { font-weight: 720; font-stretch: 90%; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 4px; }
   .page-line { display: block; height: 0; border-top: 1.5px solid var(--ink); opacity: 0.55; }
@@ -157,6 +157,9 @@ const grants = [
   .dlg[data-state="decided"] .dlg-btns,
   .dlg[data-state="decided"] .dlg-log { display: none; }
   .dlg-reset { align-self: flex-start; }
+  /* JS off: the buttons can't work, so they don't pretend to. */
+  :global(html:not(.js)) .dlg-btns { display: none; }
+  :global(html.js) .nojs { display: none; }
   .dlg[data-state="decided"] .dlg-status :global(.stamp) { margin: 0 0 6px; display: table; }
   .dlg[data-state="decided"] .dlg-status { margin-top: auto; padding-top: 10px; border-top: 1.5px solid var(--ink); min-height: 0; }
   .dlg-reset {
@@ -191,8 +194,26 @@ const grants = [
     font-size: 14px;
   }
 
-  /* Narrow: the dialog overlaps the window's lower edge, no exploded view. */
-  .dlg { margin: -36px 0 0 auto; width: min(92%, 380px); }
+  /* Narrow: the dialog overlaps the window's lower edge, no exploded view.
+     Reference numerals sit in the margin beside each part instead of on leaders. */
+  .dlg { margin: -36px 0 0 auto; width: min(calc(100% - 40px), 380px); }
+  .win-bar::after, .dlg-grants::before, .dlg-btns::before, .dlg-log::before,
+  .dlg[data-state="decided"] .dlg-status::before {
+    font: 800 15px/1 "Archivo", sans-serif;
+    font-stretch: 125%;
+    letter-spacing: 0.08em;
+  }
+  .win-bar::after { content: attr(data-part); padding-left: 10px; border-left: 1.5px solid var(--ink); align-self: stretch; display: grid; place-items: center; }
+  .dlg-grants, .dlg-btns, .dlg-log, .dlg-status { position: relative; }
+  .dlg-grants::before, .dlg-btns::before, .dlg-log::before,
+  .dlg[data-state="decided"] .dlg-status::before {
+    content: attr(data-part);
+    position: absolute;
+    right: calc(100% + 26px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .dlg[data-state="decided"] .dlg-status::before { content: "4"; }
 
   /* ---------- Exploded view (figure ≥ 620px wide) ---------- */
   @container fig1 (min-width: 620px) {
@@ -225,6 +246,8 @@ const grants = [
     .dlg-status { margin-top: auto !important; }
     .dlg-btns button { min-height: max(44px, 5.4cqw); }
     .dlg-status { min-height: 1.4em; margin-top: 1cqw; }
+    .win-bar::after, .dlg-grants::before, .dlg-btns::before, .dlg-log::before,
+    .dlg[data-state="decided"] .dlg-status::before { content: none; }
     .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
     .proj { opacity: 0.7; }
     .num {
@@ -240,15 +263,21 @@ const grants = [
     }
   }
 
+  /* After an answer the buttons are gone: their leader goes with them,
+     and leader 4 is redrawn onto the logged stamp (site.ts). */
+  .dlg[data-state="decided"] ~ .leaders [data-leader="3"],
+  .dlg[data-state="decided"] ~ [data-num="3"] { visibility: hidden; }
+
   /* Part highlighting from the part list (driven by site.ts). */
-  .canvas.hl-10 .win,
-  .canvas.hl-12 .dlg-grants,
-  .canvas.hl-14 .dlg-btns,
-  .canvas.hl-16 .dlg-log { outline: 3px solid var(--ink); outline-offset: 4px; }
-  .canvas.hl-10 [data-num="10"], .canvas.hl-12 [data-num="12"],
-  .canvas.hl-14 [data-num="14"], .canvas.hl-16 [data-num="16"] { background: var(--ink); color: var(--sheet); }
-  .canvas.hl-10 [data-leader="10"], .canvas.hl-12 [data-leader="12"],
-  .canvas.hl-14 [data-leader="14"], .canvas.hl-16 [data-leader="16"] { stroke-width: 0.45; }
+  .canvas.hl-1 .win,
+  .canvas.hl-2 .dlg-grants,
+  .canvas.hl-3 .dlg-btns,
+  .canvas.hl-4 .dlg-log,
+  .canvas.hl-4 .dlg[data-state="decided"] .dlg-status { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .canvas.hl-1 [data-num="1"], .canvas.hl-2 [data-num="2"],
+  .canvas.hl-3 [data-num="3"], .canvas.hl-4 [data-num="4"] { background: var(--ink); color: var(--sheet); }
+  .canvas.hl-1 [data-leader="1"], .canvas.hl-2 [data-leader="2"],
+  .canvas.hl-3 [data-leader="3"], .canvas.hl-4 [data-leader="4"] { stroke-width: 0.45; }
 </style>
 
 <script>
@@ -272,13 +301,14 @@ const grants = [
       status.replaceChildren();
       if (allowed) {
         stamp.textContent = `Logged ${fingerprint()}`;
-        status.append(stamp, "Allowed once. Logged by fingerprint; the contents stayed on your machine.");
+        status.append(stamp, "Allowed once, within these grants. The exit was logged by fingerprint, not contents.");
       } else {
         stamp.textContent = "Held";
         status.append(stamp, "Held. The agent stopped and nothing was sent.");
       }
       reset.hidden = false;
       reset.focus();
+      document.dispatchEvent(new CustomEvent("fig1:decided"));
     };
 
     allow.addEventListener("click", () => decide(true));
@@ -290,6 +320,7 @@ const grants = [
       delete dialog!.dataset.state;
       status.textContent = "Nothing runs until you answer.";
       allow.focus();
+      document.dispatchEvent(new CustomEvent("fig1:reset"));
     });
   }
 </script>
