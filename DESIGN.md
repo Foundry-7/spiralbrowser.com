@@ -207,7 +207,7 @@ An ink-on-paper palette: warm white, near-black, two greys, and one red reserved
 - **Title** (740, wdth 90%, clamp(1.6rem, 2.4vw, 2.1rem), -0.02em): figure item names (engine names).
 - **Subtitle** (720, wdth 92%, 22px, -0.015em): sub-section heads and the drawn page title inside FIG. 1; reading names are 700 at 19px.
 - **Body** (400, 18px / 1.55; 17px under 640px): reading copy at 42 to 56ch, set in graphite beside headings; `text-wrap: pretty` on paragraphs and `balance` on headings.
-- **Letter** (640, wdth 125%, uppercase, 0.08em, tabular lining figures; 11 to 15px, never below 11px): sheet tags, nav "Fig. n" lines, state stamps, tick labels, title-block keys, part numerals.
+- **Letter** (640, wdth 125%, uppercase, 0.08em, tabular lining figures; 11 to 15px, never below 11px): sheet tags, state stamps, tick labels, title-block keys, part numerals. Product names inside lettering keep their own case ("macOS").
 - **Fig-letter** (800, wdth 125%, 22px): "Fig. n" in captions and the reference numerals on leaders.
 - **Mono** (13.5px / 1.65; readings 15px at 600): code plates, URL field, reading results and percentages.
 
@@ -220,7 +220,7 @@ An ink-on-paper palette: warm white, near-black, two greys, and one red reserved
 
 The page is a single bordered sheet inset from the viewport by `sheet-inset` (8 to 20px). The sticky top bar is the sheet's top edge: a bordered row whose nav cells are divided by 2px verticals, with the Star outline button flush into the right edge. Content is capped at 1440px and padded by `gutter` (20 to 56px). Each figure section opens with a 2px ink rule and a sheet tag pinned top-left, then `section-y` vertical padding.
 
-Section headers sit on a 12-column grid: heading over 7 columns, graphite lede over 5, top-aligned. The hero splits 5:7 at 1080px (intro, part list and primary action left; FIG. 1 right) and stacks headline, figure, parts, action on phones. Engines run 2-up, 4-up from 900px, all on one shared ground line. Readings are rows of four columns from 1000px (name, scale, result, meta) and stack below. The build sheet splits 4:8. Every figure ends with a caption: "Fig. n" in fig-letter, then a graphite sentence.
+Section headers sit on a 12-column grid: heading over 7 columns, graphite lede over 5, top-aligned. The hero splits 5:7 at 1080px (intro, part list and primary action left; FIG. 1 right) and stacks headline, action, figure, then the part list as the figure's legend on phones. Sheet 2's agent path runs as one horizontal line from 1000px (entry, three gates with their dashed stop notes below, exit; the adviser above the approval gate) and as a vertical run on phones. Readings are rows of four columns from 1000px (name, scale, result, meta) and stack below. The build sheet splits 4:8. Every figure ends with a caption: "Fig. n" in fig-letter, then a graphite sentence.
 
 The footer is a drafting title block: a 4-column grid (title spanning two rows, then Revision, Drawn by, Tracking, References, Sheet), separated by 1px ink cell lines; 2 columns under 900px.
 
@@ -250,32 +250,32 @@ Solid ink for the one action, outlined ink for everything secondary. Square, hea
 - **Text actions** (Copy, Ask again, ink links): underlined ink at 1px, offset 0.22em, thickening to 3px on hover.
 
 ### Navigation
-- **Top bar:** sheet ground, 2px ink border, 64px tall. Each nav cell is a 116px minimum column with a 2px left border, a "Fig. n" lettering line in graphite over a 600-weight 15px label. Hover is the wash; the current section inverts to ink with sheet text. Under 768px a 4-cell strip with 1px dividers replaces it, same inversion for current.
+- **Top bar:** sheet ground, 2px ink border, 64px tall. Each nav cell is a 116px minimum column with a 2px left border and a 600-weight 15px label (no "Fig. n" line: the sheet tags and captions already carry the index). Hover is the wash; the current section inverts to ink with sheet text. Under 768px a 4-cell strip with 1px dividers hangs below the brand row, out of flow; it tucks away (clip-path, 220ms) while scrolling down and returns on any scroll up or focus, so the page never shifts. Same inversion for current.
 
 ### Sheet Tag and Caption
 - **Sheet tag:** expanded caps at 13px, set in a box made by the section's top rule plus a 2px right and bottom border, sheet ground, pinned to the section's top-left corner.
 - **Caption:** "Fig. n" in fig-letter followed by a graphite 14px sentence, baseline-aligned, under every figure.
 
 ### Exploded Figure (signature)
-The browser window is a white plate with a 2px border, a 40px bar (outlined dots, outlined mono URL field, "Agent: on" in lettering) and a page drawn in 1.5px lines and a hatched plate. When the figure is 620px or wider (container query), the dialog lifts out of a dashed seat and sits forward with dashed projection lines (70% opacity) back to it; hairline leader lines run to reference numerals 1 to 4 set in 22px fig-letter on the sheet ground. Leaders are placed by script on the measured centre of each part, so they stay true at every width. Answering the dialog hides leader 3 with the buttons and redraws leader 4 onto the logged stamp. Hovering, focusing or tapping a part in the numbered list beside the headline outlines that part with a 3px ink ring offset 4px, inverts its numeral, and thickens its leader. Narrower, the dialog overlaps the window's lower edge and the numerals sit in the margin beside each part. With JavaScript off the dialog's buttons are hidden, not inert.
+The browser window is a white plate with a 2px border, a 40px bar (outlined dots, outlined mono URL field, "Agent: on" in lettering) and a page drawn in 1.5px lines and a hatched plate. When the figure is 620px or wider (container query), the dialog lifts out of a dashed seat and sits forward with dashed projection lines (70% opacity) back to it; hairline leader lines run to reference numerals 1 to 4 set in 22px fig-letter on the sheet ground: 1 the window frame (the engine's output), 2 the grant, 3 the approval buttons, 4 the exit log. Leaders are placed by script on the measured centre of each part, so they stay true at every width, and leader 2 follows the dialog's step. Answering hides leader 3 with the buttons; an allowed send redraws leader 4 onto the logged stamp, and a held one hides it, because nothing was logged. Hovering, focusing or tapping a part in the numbered list outlines that part with a 3px ink ring offset 4px, inverts its numeral, and thickens its leader; a tap pins it (`aria-pressed`, the list numeral inverts), and where the list sits below the figure a tap brings the figure into view. Narrower, window and dialog share a 40px left margin where 18px numerals sit, each with a 14px hairline tick into its part. With JavaScript off the buttons and leader 3 are hidden, and the dialog reads as static content.
 
 ### Permission Dialog
-White plate, 2px ink border, drawn-thickness offset outline, 16px padding. Question in 720 / wdth 92% at 1.32em, requester in graphite, grants as a ruled definition list, two equal 44px buttons (Deny outlined, Allow once in ink). Answering replaces the buttons with a status line under a 1.5px rule, led by a stamp: a 2px-bordered expanded-caps label rotated -3 degrees ("Logged" plus a fingerprint, or "Held").
+White plate, 2px ink border, drawn-thickness offset outline, 16px padding. Two steps, the mechanism the page argues for: first a per-site grant (question, requester in graphite, grants as a ruled definition list, buttons Deny and Grant), then one risky step inside that grant shown with its exact values (the grant it falls under in graphite, then destination and field values as the same ruled list, buttons Deny and Allow once). Two equal 44px buttons, Deny outlined and the affirmative in ink. Dialog text never goes below 12px. Answering replaces the buttons with a status line under a 1.5px rule, led by a stamp: a 2px-bordered expanded-caps label rotated -3 degrees ("Logged" plus a fingerprint, or "Held").
 
 ### Reading Rows
-Rows under a 2px top rule, divided by hairlines, 22px vertical padding. Each row: name and detail; a drawn scale (hatched bar on a ticked baseline, or a single 3px measured line); the result in 15px mono; then a state stamp, date and receipt link stacked right on wide screens.
+Rows under a 2px top rule, divided by hairlines, 22px vertical padding, the agent's readings first. A legend of the three stamps sits in the section lede, and every HOLDS row names its gate in its detail. Each row: name and detail; a drawn scale (hatched bar on a ticked baseline, or a single 3px measured line; where fewer is better, the axis is zoomed to the gate and shows a dashed "before" bar over a solid zero "after" mark, with the gate as the heavy line at the right); the result in 15px mono; then a state stamp, date and receipt link stacked right on wide screens.
 - **BASELINE:** 1px dashed ink stamp. A starting measurement, not a claim.
 - **HOLDS:** 2px solid ink stamp.
 - **MISSED:** 2px vermilion stamp with vermilion text; the result text turns vermilion and the scale draws the shortfall as a dashed vermilion gap between the measured line and the ink requirement line.
 
 ### Build Plate and Code
-A 2px ink-bordered plate on the sheet. OS tabs are 48px cells with 2px right borders; hover is the wash, selected inverts to ink. Stages are ruled rows with a circled numeral, a 680-weight title, a Copy text action, and a command on a white code plate (2px ink border, mono 13.5px, `$` prompts in graphite). Link rows under the build copy are 52px ruled rows that nudge 8px right on hover.
+A 2px ink-bordered plate on the sheet. OS tabs are 48px cells with 2px right borders; hover is the wash, selected inverts to ink. Each OS panel shows its stages as one summary line ("1. Install Rust → 2. …"), then a "Show the commands" toggle (2px ink outline, chevron); with JavaScript off the toggle is hidden and the commands always show. Stages are ruled rows with a circled numeral, a 680-weight title, a Copy text action, and a command on a white code plate (2px ink border, mono 13.5px, `$` prompts in graphite). Link rows under the build copy are 52px ruled rows that nudge 8px right on hover.
 
 ### Title Block
 The footer as a drafting title block: keys in 10.5px graphite lettering over values, cells divided by 1px ink lines, title cell carrying the spiral mark and the name in 760 / wdth 88% at 26px.
 
 ### Motion
-One motion: on first view, figure lines marked for drawing (FIG. 1 leaders, FIG. 2 engine outlines) draw in by stroke-dashoffset over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 90ms per line. Lines are visible without JavaScript; reduced motion shows them drawn with no transition. Everything else is limited to 120 to 200ms color, thickness and small position shifts on hover.
+One motion: on first view, figure lines marked for drawing (FIG. 1 leaders, FIG. 2 path connectors) draw in by stroke-dashoffset over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 90ms per line. Lines are visible without JavaScript; reduced motion shows them drawn with no transition. Everything else is limited to 120 to 200ms color, thickness and small position shifts on hover.
 
 ## Do's and Don'ts
 

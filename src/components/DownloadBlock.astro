@@ -80,7 +80,14 @@ const oses = [
             </p>
             <p class="max-w-[60ch] text-[15px] text-graphite">{os.note}</p>
             {os.manual && <p class="mt-6 border-2 border-dashed border-ink px-4 py-3 text-[15px]">{os.manual}</p>}
-            <ol class="mt-6">
+            <p class="summary mt-6 text-[17px] font-[620]">
+              {os.stages.map((st, i) => (<>{i > 0 && <span class="text-graphite" aria-hidden="true"> → </span>}<span class="whitespace-nowrap">{i + 1}. {st.title}</span></>))}
+            </p>
+            <button type="button" class="stages-toggle js-only" data-stages-toggle aria-expanded="false" aria-controls={`stages-${os.id}`}>
+              <span data-toggle-label>Show the commands</span>
+              <svg class="chev h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <ol id={`stages-${os.id}`} class="stages mt-4" data-stages-body>
               {os.stages.map((stage, i) => (
                 <li class="stage">
                   <span class="stage-n t-letter" aria-hidden="true">{i + 1}</span>
@@ -97,13 +104,13 @@ const oses = [
             </ol>
             <p class="fails border-t border-rule pt-4 text-[15px] text-graphite">
               If a stage fails:{" "}
-              <a class="ink-link text-ink" href={`${repo}/issues?q=is%3Aissue+build+${os.label}`} target="_blank" rel="noreferrer">search {os.label} build issues<span class="sr-only"> (opens in new tab)</span></a>, or{" "}
+              <a class="ink-link text-ink" href={`${repo}/issues?q=is%3Aissue+build`} target="_blank" rel="noreferrer">search build issues<span class="sr-only"> (opens in new tab)</span></a>, or{" "}
               <a class="ink-link text-ink" href={`${repo}/issues/new`} target="_blank" rel="noreferrer">open one<span class="sr-only"> (opens in new tab)</span></a> with the stage and its output.
             </p>
           </div>
         ))}
       </div>
-      <p class="fig-caption"><span class="fig-letter t-letter">Fig. 4</span><span class="text-graphite">Build stages, in order.</span></p>
+      <p class="fig-caption"><span class="fig-letter t-letter">Fig. 4</span><span class="text-graphite">From a clean machine to a rendered frame, one stage at a time. Nothing to download but the source.</span></p>
       <p id="copy-status" class="sr-only" aria-live="polite"></p>
     </div>
   </div>
@@ -127,6 +134,18 @@ const oses = [
   .tab:hover { background: #efefe9; }
   .tab[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
   .tabs-note { margin-left: auto; align-self: center; padding: 0 16px; font-size: 11px; color: var(--graphite); }
+  .tabs-note :global(.os-name) { text-transform: none; letter-spacing: 0.02em; }
+  .summary { line-height: 1.5; }
+  .stages-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; margin-top: 8px; padding: 0 16px;
+    border: 2px solid var(--ink); font-size: 15px; font-weight: 620;
+    transition: background-color 140ms var(--ease-out);
+  }
+  .stages-toggle:hover { background: #efefe9; }
+  .stages-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  /* JS on: commands start collapsed behind the toggle. JS off: always shown. */
+  :global(html.js) [data-stages-body]:not(.is-open) { display: none; }
   .panel { padding: clamp(18px, 3vw, 32px); }
   .stage { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--rule); }
   .stage-n {

@@ -207,3 +207,6 @@ html, pre { scrollbar-width: thin; scrollbar-color: var(--graphite) transparent;
   /* Commands never break mid-token: they scroll sideways instead. */
   pre { white-space: pre; overflow-x: auto; }
 }
+
+/* Controls that only work with JavaScript don't show without it. */
+html:not(.js) .js-only { display: none !important; }
