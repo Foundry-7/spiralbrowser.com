@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const L = (href: string, text: string) =>
+  `<a class="ink-link" href="${href}">${text}</a>`;
+
+const groups = [
+  {
+    title: "Basics & availability",
+    items: [
+      {
+        q: "What is Spiral?",
+        html: `Spiral is a browser engine written from scratch in safe Rust, built from the web standards. It is not Blink, WebKit or Gecko. Its agent layer sits inside the engine and works only inside limits you set, which is the part the other independent engines, Servo and Ladybird, do not have. ${L("/docs/how-it-works", "How Spiral works")} walks through the mechanism.`,
+        text: "Spiral is a browser engine written from scratch in safe Rust, built from the web standards. It is not Blink, WebKit or Gecko. Its agent layer sits inside the engine and works only inside limits you set, which is the part the other independent engines, Servo and Ladybird, do not have. How Spiral works walks through the mechanism.",
+      },
+      {
+        q: "Can I download it and use it today?",
+        html: `There is nothing to download yet. Spiral is pre-alpha and headless: no window, no bookmarks, no passwords, no extensions, and not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with <code>--hello</code>. ${L("/docs/getting-started", "Getting started")} has the stages, one per operating system.`,
+        text: "There is nothing to download yet. Spiral is pre-alpha and headless: no window, no bookmarks, no passwords, no extensions, and not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with --hello. Getting started has the stages, one per operating system.",
+      },
+      {
+        q: "When will the first release land?",
+        html: `No date is promised. The next milestone is a windowed alpha, and it counts as done when it renders a named set of real sites and publishes the pass rate. Until that measurement exists, there is no date to give. Progress lands in the ${L("/blog", "blog")} and on the ${L("/#proof", "readings")} as it is measured.`,
+        text: "No date is promised. The next milestone is a windowed alpha, and it counts as done when it renders a named set of real sites and publishes the pass rate. Until that measurement exists, there is no date to give. Progress lands in the blog and on the readings as it is measured.",
+      },
+      {
+        q: "Which platforms?",
+        html: `You build it yourself on a desktop: macOS and Linux have a stage-by-stage path, and Windows works in PowerShell after a manual Visual Studio or Build Tools install. There is no phone build. Phones cannot build Spiral yet, so the build page says to pick the system you will build on.`,
+        text: "You build it yourself on a desktop: macOS and Linux have a stage-by-stage path, and Windows works in PowerShell after a manual Visual Studio or Build Tools install. There is no phone build. Phones cannot build Spiral yet, so the build page says to pick the system you will build on.",
+      },
+    ],
+  },
+  {
+    title: "Tech & licensing",
+    items: [
+      {
+        q: "How is it different from Chrome, Safari or Firefox?",
+        html: `Those browsers render through Blink, WebKit and Gecko, each governed by a single organisation. When one of them changes direction or ships a bug, almost every browser inherits it. Spiral is built outside the three, in safe Rust, with no parent company and nothing to sell you.`,
+        text: "Those browsers render through Blink, WebKit and Gecko, each governed by a single organisation. When one of them changes direction or ships a bug, almost every browser inherits it. Spiral is built outside the three, in safe Rust, with no parent company and nothing to sell you.",
+      },
+      {
+        q: "What about Servo and Ladybird?",
+        html: `Servo and Ladybird are independent engines too, and Ladybird shipped its first alpha in November 2026. Independence on its own no longer sets Spiral apart. What Spiral adds is the agent's path: per-site grants, approval with exact values, and an exit log, all enforced by the engine.`,
+        text: "Servo and Ladybird are independent engines too, and Ladybird shipped its first alpha in November 2026. Independence on its own no longer sets Spiral apart. What Spiral adds is the agent's path: per-site grants, approval with exact values, and an exit log, all enforced by the engine.",
+      },
+      {
+        q: "Why from scratch, and why Rust?",
+        html: `The agent gates above have to live inside the engine, so the people checking them are checking the engine itself. Writing the engine from the standards gives Spiral that codebase. Rust is the language because memory safety is enforced by the compiler, which removes a whole class of bugs other engines patch after the fact.`,
+        text: "The agent gates above have to live inside the engine, so the people checking them are checking the engine itself. Writing the engine from the standards gives Spiral that codebase. Rust is the language because memory safety is enforced by the compiler, which removes a whole class of bugs other engines patch after the fact.",
+      },
+      {
+        q: "What does MPL-2.0 mean in practice?",
+        html: `Spiral is open source under the Mozilla Public License 2.0. You can use, study, modify and share the code, including commercially. If you change an MPL-covered file and hand out the result, that file's source stays available under MPL-2.0. The full text is in the repository's ${L("https://github.com/Foundry-7/spiral-browser/blob/main/LICENSE", "LICENSE")}.`,
+        text: "Spiral is open source under the Mozilla Public License 2.0. You can use, study, modify and share the code, including commercially. If you change an MPL-covered file and hand out the result, that file's source stays available under MPL-2.0. The full text is in the repository's LICENSE.",
+      },
+    ],
+  },
+  {
+    title: "Agent & privacy",
+    items: [
+      {
+        q: "What stops the agent acting on its own?",
+        html: `Three checks, in order. You set a per-site grant bounding what the agent may touch. A risky step inside that grant stops and shows its exact values for your approval. Anything that leaves is recorded by fingerprint in the exit log. ${L("/docs/security", "Security and the agent model")} has the details, including what each gate stops.`,
+        text: "Three checks, in order. You set a per-site grant bounding what the agent may touch. A risky step inside that grant stops and shows its exact values for your approval. Anything that leaves is recorded by fingerprint in the exit log. Security and the agent model has the details, including what each gate stops.",
+      },
+      {
+        q: "Does the built-in adviser make decisions?",
+        html: `The adviser warns and explains, using structural facts you can check. It has no connection to the gates: it cannot permit, block or act, and a verdict it reaches carries no authority. Approval stays a human decision, taken on the exact values shown.`,
+        text: "The adviser warns and explains, using structural facts you can check. It has no connection to the gates: it cannot permit, block or act, and a verdict it reaches carries no authority. Approval stays a human decision, taken on the exact values shown.",
+      },
+      {
+        q: "What data does Spiral record? What about this site?",
+        html: `In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through, down from 4 of 100 (19 Dec 2026). ${L("/#proof", "The readings")} link to both runs.`,
+        text: "In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through, down from 4 of 100 (19 Dec 2026). The readings link to both runs.",
+      },
+    ],
+  },
+  {
+    title: "Project & contributing",
+    items: [
+      {
+        q: "Who is behind Spiral, and who pays?",
+        html: `Foundry-7 maintains Spiral in the open. The project has no parent company, no platform agenda and nothing to sell you. The engine and this site are published under MPL-2.0, and the plan, state and measurements all live in the open repositories.`,
+        text: "Foundry-7 maintains Spiral in the open. The project has no parent company, no platform agenda and nothing to sell you. The engine and this site are published under MPL-2.0, and the plan, state and measurements all live in the open repositories.",
+      },
+      {
+        q: "How do I follow along, or help?",
+        html: `Star the ${L("https://github.com/Foundry-7/spiral-browser", "engine repository")} on GitHub, watch for releases, and read the ${L("/blog", "blog")} when a measurement lands. To help, build Spiral from source first, then pick something up from the open issues. ${L("/docs/contributing", "Contributing")} covers what a good pull request looks like here.`,
+        text: "Star the engine repository on GitHub, watch for releases, and read the blog when a measurement lands. To help, build Spiral from source first, then pick something up from the open issues. Contributing covers what a good pull request looks like here.",
+      },
+    ],
+  },
+];
+
+let counter = 0;
+const faqs = groups.flatMap((g) => g.items.map((item) => ({ ...item, group: g.title, id: `q-${++counter}` })));
+---
+
+<BaseLayout
+  title="FAQ: Spiral Browser"
+  description="Short answers: what Spiral is, when it ships, how its agent is bounded, what data it records, and how to follow or help."
+  current=""
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.text },
+    })),
+  }}
+>
+  <section class="fig-section" aria-labelledby="faq-heading">
+    <span class="fig-tag t-letter">FAQ</span>
+    <div class="mx-auto max-w-site">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <h1 id="faq-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+          Asked often, answered straight.
+        </h1>
+        <div class="max-w-[48ch] space-y-4 text-graphite lg:col-span-5 lg:pt-2">
+          <p>
+            Short answers, each linking to the docs or the receipt behind
+            it.
+          </p>
+        </div>
+      </div>
+
+      {
+        groups.map((g) => (
+          <div class="faq-group">
+            <h2 class="t-letter text-[13px]">{g.title}</h2>
+            {g.items.map((item) => {
+              const entry = faqs.find((f) => f.q === item.q)!;
+              return (
+                <details class="faq-item" id={entry.id}>
+                  <summary>{item.q}</summary>
+                  <div class="faq-answer" set:html={item.html} />
+                </details>
+              );
+            })}
+          </div>
+        ))
+      }
+
+      <p class="fig-caption mt-12">
+        <span class="fig-letter t-letter">Fig. Q</span>
+        <span class="text-graphite">
+          Something missing? The <a class="ink-link text-ink" href="/docs">docs</a> go
+          deeper, and the <a class="ink-link text-ink" href="/blog">blog</a> carries the measurements.
+        </span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-group { margin-top: 40px; }
+  .faq-group h2 { padding-bottom: 12px; }
+  .faq-item { border-top: 1px solid var(--rule); }
+  .faq-group .faq-item:first-of-type { border-top: 2px solid var(--ink); }
+  .faq-item:last-of-type { border-bottom: 2px solid var(--ink); }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 44px; padding: 14px 0; cursor: pointer; list-style: none;
+    font-size: 19px; font-weight: 700; line-height: 1.3;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+"; flex-shrink: 0; font-weight: 640; font-size: 22px; line-height: 1;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item summary:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.22em; }
+  .faq-answer { max-width: 68ch; padding: 0 0 26px; color: var(--graphite); font-size: 17px; line-height: 1.6; }
+  .faq-answer :global(a) { color: var(--ink); }
+  .faq-answer :global(code) {
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+    font-size: 0.85em; background: #fff; border: 1px solid var(--rule); padding: 0.1em 0.35em;
+  }
+  .fig-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 14px; }
+  .fig-letter { font-size: 22px; font-weight: 800; }
+</style>

@@ -6,7 +6,7 @@ import { escapeXml } from "../lib/cms/markdown";
 
 export const prerender = false;
 
-const STATIC_PATHS = ["/", "/blog", "/docs", "/changelog", "/search"];
+const STATIC_PATHS = ["/", "/blog", "/docs", "/faq", "/changelog", "/search"];
 
 export const GET: APIRoute = async () => {
   const site = "https://spiralbrowser.com";
