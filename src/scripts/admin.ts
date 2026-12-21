@@ -15,12 +15,24 @@ function showStatus(form: HTMLFormElement, message: string, isError = false): vo
 }
 
 async function readError(res: Response): Promise<string> {
+  if (res.redirected && res.url.includes("cloudflareaccess.com")) {
+    return "Your sign-in session expired or does not cover the API. Refresh this page, sign in again, then retry.";
+  }
   try {
     const data = (await res.json()) as { error?: string };
     return data.error ?? `Request failed (${res.status})`;
   } catch {
     return `Request failed (${res.status})`;
   }
+}
+
+function friendlyError(err: unknown): string {
+  // Safari says "Load Failed", Chrome "Failed to fetch" — both mean the
+  // request never reached the server (usually an Access redirect).
+  if (err instanceof TypeError) {
+    return "Network request failed. If you just signed in, refresh the page and retry; otherwise check your connection.";
+  }
+  return err instanceof Error ? err.message : "Request failed";
 }
 
 document.querySelectorAll<HTMLFormElement>("[data-post-form]").forEach((form) => {
@@ -57,7 +69,7 @@ document.querySelectorAll<HTMLFormElement>("[data-post-form]").forEach((form) =>
         form.dataset.postId = String(data.post.id);
       }
     } catch (err) {
-      showStatus(form, err instanceof Error ? err.message : "Save failed", true);
+      showStatus(form, friendlyError(err), true);
     } finally {
       if (saveBtn) saveBtn.disabled = false;
     }

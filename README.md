@@ -69,13 +69,17 @@ One-time Cloudflare setup:
 2. Apply migrations to the **remote** database by its ID:
    `npx cf d1 migrations apply <database-id> --dir migrations`
    (get the ID from `cf d1 list` / the dashboard; names are not accepted).
-3. Access → Applications → create two self-hosted apps with **path-scoped
-   destinations** (`spiralbrowser.com/admin` and
-   `spiralbrowser.com/api/admin`, one "Allow editors" email policy each).
-   Note: the legacy `domain` + `path` body fields are ignored by the
-   current Access API — a domain-only app gates the *whole* site. Use
-   `destinations: [{type: "public", uri: "spiralbrowser.com/admin"}]`.
-   Both apps were created 2026-12-21.
+3. Access → Applications → create **one** self-hosted app with two
+   **path-scoped destinations** (`spiralbrowser.com/admin` and
+   `spiralbrowser.com/api/admin`, one "Allow editors" email policy).
+   Both paths must live in the *same* app: separate apps have different
+   audiences, so the login from `/admin` does not cover the editor's
+   `/api/admin` fetches and saves fail in-browser with a Load Failed /
+   Failed-to-fetch error. Note: the legacy `domain` + `path` body fields
+   are ignored by the current Access API — a domain-only app gates the
+   *whole* site. Use `destinations: [{type: "public", uri:
+   "spiralbrowser.com/admin"}, {type: "public", uri:
+   "spiralbrowser.com/api/admin"}]`. Created 2026-12-21.
 4. Attach the custom domain (`spiralbrowser.com`, www → apex redirect) to
    the Worker. Remove any stale proxied A records pointing at the old
    GitHub Pages origin first — they currently return Cloudflare 522.
