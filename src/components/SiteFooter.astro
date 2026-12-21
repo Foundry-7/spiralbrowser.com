@@ -4,14 +4,17 @@
 import SpiralMark from "./SpiralMark.astro";
 const repo = "https://github.com/Foundry-7/spiral-browser";
 const links = [
-  { label: "GitHub", href: repo },
-  { label: "Project state", href: `${repo}/blob/main/STATE.md` },
-  { label: "Plan", href: `${repo}/blob/main/PLAN.md` },
-  { label: "Licence (MPL-2.0)", href: `${repo}/blob/main/LICENSE` },
+  { label: "Blog", href: "/blog", external: false },
+  { label: "Docs", href: "/docs", external: false },
+  { label: "Changelog", href: "/changelog", external: false },
+  { label: "GitHub", href: repo, external: true },
+  { label: "Project state", href: `${repo}/blob/main/STATE.md`, external: true },
+  { label: "Plan", href: `${repo}/blob/main/PLAN.md`, external: true },
+  { label: "Licence (MPL-2.0)", href: `${repo}/blob/main/LICENSE`, external: true },
 ];
 ---
 
-<footer class="titleblock" aria-label="Title block">
+<footer class="titleblock" aria-label="Title block" data-pagefind-ignore>
   <div class="tb-cell tb-title">
     <span class="tb-k t-letter">Title</span>
     <span class="flex items-center gap-3 text-[26px] font-[760] [font-stretch:88%] tracking-[-0.02em]">
@@ -35,7 +38,13 @@ const links = [
     <span class="tb-k t-letter">References</span>
     <ul class="flex flex-wrap gap-x-5">
       {links.map((l) => (
-        <li><a href={l.href} target="_blank" rel="noreferrer" class="ink-link inline-flex min-h-[44px] items-center">{l.label}<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li>
+          {l.external ? (
+            <a href={l.href} target="_blank" rel="noreferrer" class="ink-link inline-flex min-h-[44px] items-center">{l.label}<span class="sr-only"> (opens in new tab)</span></a>
+          ) : (
+            <a href={l.href} class="ink-link inline-flex min-h-[44px] items-center">{l.label}</a>
+          )}
+        </li>
       ))}
     </ul>
   </nav>

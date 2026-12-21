@@ -1,0 +1,47 @@
+---
+title: "How Spiral works"
+description: "A from-scratch engine in safe Rust — not Blink, WebKit or Gecko — with an agent layer permissioned by construction: grant, approval, exit log."
+group: "Concepts"
+order: 1
+verified: 2026-12-20
+---
+
+Spiral is a browser engine written from scratch in safe Rust, from the web
+standards. It is not Blink (Chrome/Edge), WebKit (Safari) or Gecko (Firefox).
+Servo and Ladybird are also built outside the three, so independence alone
+does not set Spiral apart. The agent layer does, and it lives *inside* the
+engine rather than being bolted on with the browser's full reach.
+
+## The agent's one way out
+
+An AI browsing agent usually acts inside your logged-in sessions with
+everything the browser can do. In Spiral the agent has exactly one path to
+the web, and the engine checks every step on it:
+
+1. **Grant.** You set what the agent may touch, per site: read this tab, fill
+   forms, reach this origin. Outside the grant, the step cannot run.
+2. **Approval.** A risky step stops and shows the exact action and values
+   before anything happens. Say no and it is held; nothing is sent.
+3. **Exit log.** Anything that leaves the browser is recorded by
+   fingerprint, so you can check it later. The log keeps fingerprints,
+   never contents.
+
+Beside the path sits the **adviser**: it warns and explains from checkable
+structural facts, and it has no wire to the gates. It can never permit,
+block, or act. Advice never becomes authority.
+
+## The engine pillars
+
+- **Agent-safe browsing** — the gates above, enforced by the engine.
+- **Hybrid memory** — isolated by default today. The shared-memory design
+  had to scale 1.5× better than isolation to ship; it measured 1.0003×, so
+  isolation stays. See [Status](/docs/status) for how misses are published.
+- **Engine policy filtering** — default-OFF until its correctness gate
+  passes. JIT and checkpointing are experiments with no product commitment.
+
+## Pre-alpha honesty
+
+There is no window yet, and no bookmarks, passwords or extensions. Spiral
+is not for daily use. Every compliance or performance number published
+here carries its harness, denominator, and date — the measurement
+discipline is described in [Status and measured claims](/docs/status).

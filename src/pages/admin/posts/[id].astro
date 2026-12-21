@@ -1,0 +1,61 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostEditor from "../../../components/PostEditor.astro";
+import { getDb } from "../../../lib/cms/env";
+import { requireEditor } from "../../../lib/cms/auth";
+import { getById } from "../../../lib/cms/queries";
+import { formatDate } from "../../../lib/cms/markdown";
+
+const gate = await requireEditor(Astro.request);
+if (!gate.ok) return gate.response;
+
+const id = Number(Astro.params.id);
+const db = await getDb();
+const post = db && Number.isInteger(id) ? await getById(db, id) : null;
+if (!post) Astro.response.status = 404;
+---
+
+<BaseLayout
+  title={post ? `Edit “${post.title}”: Spiral admin` : "Post not found: Spiral admin"}
+  description="Edit a blog post."
+  current="admin"
+  noindex={true}
+>
+  <section class="fig-section" aria-labelledby="edit-heading">
+    <span class="fig-tag t-letter">Admin · Edit</span>
+    <div class="mx-auto max-w-site">
+      <p class="text-[14px] text-graphite">
+        <a class="ink-link text-ink" href="/admin">← All posts</a>
+        <span aria-hidden="true"> · </span>
+        Signed in as <span class="font-mono">{gate.email}</span>
+      </p>
+      {
+        post ? (
+          <>
+            <h1 id="edit-heading" class="t-display text-[clamp(2rem,3.6vw,3.2rem)] mt-4 max-w-[24ch]">
+              {post.title}
+            </h1>
+            <p class="mt-3 text-[13px] text-graphite font-mono">
+              Created {formatDate(post.created_at)} · Updated {formatDate(post.updated_at)} by {post.updated_by || "—"}
+            </p>
+            <div class="mt-10 max-w-[920px]">
+              <PostEditor post={post} />
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 id="edit-heading" class="t-display text-[clamp(2rem,3.6vw,3.2rem)] mt-4">Post not found.</h1>
+            <p class="mt-4 text-graphite">
+              <a class="ink-link text-ink" href="/admin">Back to all posts</a>.
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+  <script>
+    import "../../../scripts/admin";
+  </script>
+</BaseLayout>

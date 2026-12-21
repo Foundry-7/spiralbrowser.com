@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import releasesData from "../data/releases.json";
+import { formatDate } from "../lib/cms/markdown";
+
+interface Release {
+  tag: string;
+  name: string;
+  published_at: string | null;
+  url: string;
+  prerelease: boolean;
+  body: string;
+}
+
+const releases = (releasesData as { releases: Release[] }).releases;
+const repoReleases = "https://github.com/Foundry-7/spiral-browser/releases";
+
+function excerpt(body: string): string {
+  const lines = body
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#") && !l.startsWith("<!--"));
+  const text = lines.join(" ").replace(/[*_`>#-]/g, " ").replace(/\s+/g, " ").trim();
+  return text.length > 280 ? text.slice(0, 277).trimEnd() + "…" : text;
+}
+---
+
+<BaseLayout
+  title="Changelog: Spiral Browser"
+  description="Engine releases as they ship. Spiral is pre-alpha and publishes no binaries yet — the changelog stays empty until the first tagged release earns it."
+  current="changelog"
+>
+  <section class="fig-section" aria-labelledby="changelog-heading">
+    <span class="fig-tag t-letter">Changelog</span>
+    <div class="mx-auto max-w-site">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <h1 id="changelog-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+          Releases, when they exist.
+        </h1>
+        <div class="max-w-[48ch] space-y-4 text-graphite lg:col-span-5 lg:pt-2">
+          <p>
+            This page mirrors the engine repository's GitHub Releases. No
+            binaries ship in pre-alpha — builds are from source — so the
+            set is empty until the first release is tagged.
+          </p>
+        </div>
+      </div>
+
+      {
+        releases.length === 0 ? (
+          <div class="mt-14 border-t-2 border-ink pt-8 max-w-[62ch]">
+            <p class="font-mono text-[15px] font-[600]">No releases yet</p>
+            <p class="mt-2 text-graphite">
+              Spiral is pre-alpha and headless today. The next milestone is a windowed
+              alpha, counted done when it renders a named set of real sites and publishes
+              the pass rate. Until then, <a class="ink-link text-ink" href="/docs/getting-started">build from source</a> or
+              follow along on <a class="ink-link text-ink" href={repoReleases} target="_blank" rel="noreferrer">GitHub Releases<span class="sr-only"> (opens in new tab)</span></a>.
+            </p>
+          </div>
+        ) : (
+          <ol class="rel-list mt-14">
+            {releases.map((release) => (
+              <li class="rel-row">
+                <div>
+                  <h2 class="text-[22px] font-[720] [font-stretch:92%] tracking-[-0.015em]">
+                    <a class="ink-link" href={release.url} target="_blank" rel="noreferrer">
+                      {release.name}<span class="sr-only"> (opens in new tab)</span>
+                    </a>
+                  </h2>
+                  {excerpt(release.body) && <p class="mt-2 text-graphite max-w-[62ch]">{excerpt(release.body)}</p>}
+                </div>
+                <div class="rel-meta">
+                  <p class="font-mono text-[14px] font-[600]">{release.tag}</p>
+                  <p class="text-[13px] text-graphite">{formatDate(release.published_at)}</p>
+                  {release.prerelease && <p class="state-stamp">Prerelease</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      <p class="fig-caption mt-10">
+        <span class="fig-letter t-letter">Fig. R</span>
+        <span class="text-graphite">
+          Snapshot of <a class="ink-link text-ink" href={repoReleases} target="_blank" rel="noreferrer">github.com/Foundry-7/spiral-browser/releases<span class="sr-only"> (opens in new tab)</span></a>,
+          refreshed weekly by a scheduled workflow.
+        </span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rel-list { border-top: 2px solid var(--ink); }
+  .rel-row {
+    display: grid; gap: 10px; padding: 22px 0; border-bottom: 1px solid var(--rule);
+  }
+  .rel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .state-stamp {
+    font-size: 11px; padding: 4px 8px 3px; border: 1px dashed var(--ink);
+    text-transform: uppercase; letter-spacing: 0.08em; font-weight: 640; font-stretch: 125%;
+  }
+  @media (min-width: 900px) {
+    .rel-row { grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; }
+    .rel-meta { flex-direction: column; align-items: flex-end; }
+  }
+  .fig-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 14px; }
+  .fig-letter { font-size: 22px; font-weight: 800; }
+</style>

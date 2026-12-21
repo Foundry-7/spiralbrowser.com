@@ -274,6 +274,19 @@ A 2px ink-bordered plate on the sheet. OS tabs are 48px cells with 2px right bor
 ### Title Block
 The footer as a drafting title block: keys in 10.5px graphite lettering over values, cells divided by 1px ink lines, title cell carrying the spiral mark and the name in 760 / wdth 88% at 26px.
 
+### Long-form prose (blog + docs)
+
+Reading text uses one prose measure (`68ch`, 18px/1.65) under the same
+rules as the rest of the sheet: headings in condensed Archivo, links as
+underlined ink that thickens on hover, lists square/decimal, blockquotes
+behind a dashed ink rule, tables ruled with hairlines under a 2px head
+rule. Code sits on white plates with a 2px ink border — inline code gets a
+1px `rule` border — and syntax highlighting is a light ink-on-paper theme,
+never a dark terminal. Docs callouts are dashed-border plates (provisional
+voice); there are no tinted panels, and vermilion remains reserved for
+measured misses. The docs index is a ruled list, not cards; the blog index
+rows follow the reading-row pattern (date, stamp-like tags, title, lede).
+
 ### Motion
 One motion: on first view, figure lines marked for drawing (FIG. 1 leaders, FIG. 2 path connectors) draw in by stroke-dashoffset over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 90ms per line. Lines are visible without JavaScript; reduced motion shows them drawn with no transition. Everything else is limited to 120 to 200ms color, thickness and small position shifts on hover.
 
