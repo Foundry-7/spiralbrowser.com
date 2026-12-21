@@ -120,6 +120,25 @@ real binary's output must be labelled a design preview.
 5. Succinct persuasion: one thesis, one action, receipts one click
    away — never a spec sheet wearing a landing page's clothes.
 
+## Site Systems: Blog, Docs, Search
+
+- **Docs (`/docs`)** are authored in this repo (`src/content/docs`) and
+  versioned with the site; each page carries a last-verified date. Engine
+  receipts (STATE, PLAN, ADRs) remain in the engine repo and are linked —
+  never copied — so no number here can silently drift from its source.
+- **Blog (`/blog`)** is backed by a small custom CMS on Cloudflare:
+  D1 (posts/tags/media metadata, Markdown bodies rendered + sanitized on
+  read), R2 (media binaries), and a Cloudflare Access gate on `/admin`
+  and `/api/admin` — no passwords, no sessions, no analytics. The same
+  measured-honesty rules bind blog posts as bind the homepage.
+- **Search** is local: Pagefind indexes the static build (docs, changelog,
+  homepage) and D1 FTS5 covers blog posts. Typing a query sends it only to
+  this site's own search endpoint.
+- **Changelog (`/changelog`)** mirrors engine GitHub Releases from a
+  committed snapshot (`src/data/releases.json`, refreshed weekly). It is
+  legitimately empty until the first release is tagged; pre-alpha ships
+  no binaries, and the page says so.
+
 ## Accessibility & Inclusion
 
 Baseline already set by the current site and kept:

@@ -107,8 +107,10 @@ if (canvas) {
 }
 
 // --- Nav scrollspy: mark the section currently in view (F7) ------------------
+// Home-only: on other pages the server-rendered aria-current stands.
 const spyLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
-if (spyLinks.length > 0 && "IntersectionObserver" in window) {
+const isHome = window.location.pathname === "/" || window.location.pathname.endsWith("index.html");
+if (isHome && spyLinks.length > 0 && "IntersectionObserver" in window) {
   const spy = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -130,12 +132,15 @@ if (spyLinks.length > 0 && "IntersectionObserver" in window) {
 }
 
 // --- Nav activation moves focus to the section (keyboard/SR wayfinding) -----
-spyLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    const el = document.getElementById(link.dataset.navLink ?? "");
-    el?.focus({ preventScroll: true });
+// Home sections only; anchor links from other pages navigate normally.
+if (isHome) {
+  spyLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const el = document.getElementById(link.dataset.navLink ?? "");
+      el?.focus({ preventScroll: true });
+    });
   });
-});
+}
 
 // --- Platform detection (shared by OS tabs and ⌘/Ctrl labels) ----------------
 const ua = navigator.userAgent.toLowerCase();

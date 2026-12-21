@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDocs, docGroups, docHref } from "../../lib/docs";
+
+const entries = await getDocs();
+const groups = docGroups(entries);
+---
+
+<BaseLayout
+  title="Docs: Spiral Browser"
+  description="Build Spiral from source, understand the agent gates and security model, and read the measured status — pre-alpha, receipts linked."
+  current="docs"
+>
+  <section class="fig-section" aria-labelledby="docs-heading">
+    <span class="fig-tag t-letter">Docs</span>
+    <div class="mx-auto max-w-site">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <h1 id="docs-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+          The drawing set, in prose.
+        </h1>
+        <div class="max-w-[48ch] space-y-4 text-graphite lg:col-span-5 lg:pt-2">
+          <p>
+            Short pages for people who build, host, follow, or champion an
+            independent engine. The receipts — state, plan, ADRs — stay in
+            the engine repository; nothing here copies a number that could
+            drift.
+          </p>
+        </div>
+      </div>
+
+      <div class="docs-index mt-14">
+        {
+          groups.map((g) => (
+            <div class="docs-group">
+              <h2 class="t-letter text-[13px]">{g.group}</h2>
+              <ul>
+                {g.docs.map((doc) => (
+                  <li>
+                    <a href={docHref(doc)} class="doc-row">
+                      <span>
+                        <strong class="text-[19px] font-[700] leading-tight block">{doc.data.title}</strong>
+                        <span class="block text-[15px] text-graphite mt-1 max-w-[62ch]">{doc.data.description}</span>
+                      </span>
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="fig-caption mt-10">
+        <span class="fig-letter t-letter">Fig. D</span>
+        <span class="text-graphite">Every docs page carries the date it was last verified against the engine.</span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .docs-index { border-top: 2px solid var(--ink); }
+  .docs-group { padding-top: 22px; }
+  .docs-group + .docs-group { border-top: 1px solid var(--rule); margin-top: 22px; }
+  .docs-group ul { list-style: none; margin-top: 6px; }
+  .docs-group li { border-bottom: 1px solid var(--rule); }
+  .doc-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 44px; padding: 14px 0; transition: padding 160ms var(--ease-out);
+  }
+  .doc-row:hover { padding-left: 8px; }
+  .fig-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 14px; }
+  .fig-letter { font-size: 22px; font-weight: 800; }
+</style>

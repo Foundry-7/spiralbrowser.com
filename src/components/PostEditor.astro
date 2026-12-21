@@ -1,0 +1,147 @@
+---
+import type { Post } from "../lib/cms/types";
+
+interface Props {
+  post: Post | null;
+}
+
+const { post } = Astro.props as Props;
+const status = post?.status ?? "draft";
+---
+
+<form data-post-form data-post-id={post ? String(post.id) : undefined} class="space-y-6">
+  <div>
+    <label class="cms-label" for="f-title">Title</label>
+    <input class="cms-input" id="f-title" name="title" type="text" required maxlength="200" value={post?.title ?? ""} autocomplete="off" />
+  </div>
+
+  <div class="cms-row cms-row-2">
+    <div>
+      <label class="cms-label" for="f-slug">Slug</label>
+      <input class="cms-input font-mono" id="f-slug" name="slug" type="text" maxlength="80" value={post?.slug ?? ""} placeholder="derived-from-title-if-empty" autocomplete="off" />
+    </div>
+    <div>
+      <label class="cms-label" for="f-status">Status</label>
+      <select class="cms-select" id="f-status" name="status">
+        <option value="draft" selected={status === "draft"}>Draft</option>
+        <option value="published" selected={status === "published"}>Published</option>
+        <option value="archived" selected={status === "archived"}>Archived</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="cms-label" for="f-excerpt">Excerpt (shown on index, RSS and search)</label>
+    <textarea class="cms-input" id="f-excerpt" name="excerpt" rows="3" maxlength="400">{post?.excerpt ?? ""}</textarea>
+  </div>
+
+  <div>
+    <label class="cms-label" for="f-body">Body (Markdown; raw HTML is stripped)</label>
+    <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-md="bold" aria-label="Bold (Control B)" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" data-md="italic" aria-label="Italic (Control I)" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button type="button" data-md="strike" aria-label="Strikethrough (Control Shift X)" title="Strikethrough (Ctrl+Shift+X)"><s>S</s></button>
+      <button type="button" data-md="code" aria-label="Inline code (Control Grave)" title="Inline code (Ctrl+`)">&lt;/&gt;</button>
+      <button type="button" data-md="link" aria-label="Link (Control K)" title="Link (Ctrl+K)">Link</button>
+      <button type="button" data-md="h2" aria-label="Heading 2" title="Heading 2">H2</button>
+      <button type="button" data-md="h3" aria-label="Heading 3" title="Heading 3">H3</button>
+      <button type="button" data-md="quote" aria-label="Blockquote" title="Blockquote">&ldquo;</button>
+      <button type="button" data-md="ul" aria-label="Bullet list" title="Bullet list">•&ndash;</button>
+      <button type="button" data-md="ol" aria-label="Numbered list" title="Numbered list">1.</button>
+      <button type="button" data-md="codeblock" aria-label="Code block" title="Code block">```</button>
+      <button type="button" data-md="hr" aria-label="Horizontal rule" title="Horizontal rule">—</button>
+      <button type="button" data-md="image" aria-label="Upload image" title="Upload image (file picker below)">Image</button>
+    </div>
+    <textarea class="cms-textarea" id="f-body" name="body_md" rows="20" spellcheck="false">{post?.body_md ?? ""}</textarea>
+    <p class="md-hint">
+      Shortcuts: <kbd>Ctrl+B</kbd> bold · <kbd>Ctrl+I</kbd> italic · <kbd>Ctrl+K</kbd> link ·
+      <kbd>Ctrl+`</kbd> code · <kbd>Ctrl+Shift+X</kbd> strikethrough · <kbd>Ctrl+S</kbd> save
+    </p>
+  </div>
+
+  <div class="cms-row cms-row-2">
+    <div>
+      <label class="cms-label" for="f-tags">Tags (comma separated)</label>
+      <input class="cms-input" id="f-tags" name="tags" type="text" value={(post?.tags ?? []).map((t) => t.name).join(", ")} autocomplete="off" />
+    </div>
+    <div>
+      <label class="cms-label" for="f-cover">Cover media key (optional)</label>
+      <input class="cms-input font-mono" id="f-cover" name="cover_key" type="text" value={post?.cover_key ?? ""} placeholder="uploads/…" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="cms-row cms-row-2">
+    <div>
+      <label class="cms-label" for="f-author">Author name</label>
+      <input class="cms-input" id="f-author" name="author_name" type="text" maxlength="120" value={post?.author_name ?? ""} autocomplete="off" />
+    </div>
+    <div>
+      <label class="cms-label" for="f-author-email">Author email (not published)</label>
+      <input class="cms-input" id="f-author-email" name="author_email" type="email" maxlength="200" value={post?.author_email ?? ""} autocomplete="off" />
+    </div>
+  </div>
+
+  <fieldset class="border-2 border-dashed border-ink p-4">
+    <legend class="cms-label" style="margin-bottom:0">Upload media</legend>
+    <div class="cms-row cms-row-2 mt-2">
+      <div>
+        <label class="sr-only" for="f-file">Image or video file</label>
+        <input class="cms-input" id="f-file" name="file" type="file" accept="image/*,video/*" data-media-file />
+      </div>
+      <div>
+        <label class="cms-label" for="f-alt">Alt text for this upload</label>
+        <input class="cms-input" id="f-alt" name="alt" type="text" maxlength="300" data-media-alt placeholder="Describe the image for screen readers" />
+      </div>
+    </div>
+    <p class="mt-3 text-[13px] text-graphite">
+      Uploads land in R2 and are inserted into the body as Markdown image syntax.
+      Set the cover key above to feature one at the top of the post.
+    </p>
+  </fieldset>
+
+  <p class="cms-status" data-editor-status role="status" hidden></p>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn-ink" data-save-btn>Save post</button>
+    <button type="button" class="btn-line" data-preview-btn>Preview</button>
+    {
+      post && (
+        <button type="button" class="copy" data-delete-post data-post-id={post.id}>
+          Delete post
+        </button>
+      )
+    }
+    {
+      post?.status === "published" && (
+        <a class="ink-link" href={`/blog/${post.slug}`} target="_blank" rel="noreferrer">
+          View live<span class="sr-only"> (opens in new tab)</span>
+        </a>
+      )
+    }
+  </div>
+
+  <div data-preview-wrap hidden>
+    <h2 class="cms-label mt-4">Preview — sanitized, exactly as published</h2>
+    <div class="prose-spiral border-2 border-ink bg-white p-6 mt-2" data-preview-out></div>
+  </div>
+</form>
+
+<style>
+  .md-toolbar {
+    display: flex; flex-wrap: wrap; background: var(--sheet);
+    border: 2px solid var(--ink); border-bottom: 0;
+  }
+  .md-toolbar button {
+    min-height: 44px; min-width: 44px; padding: 0 12px;
+    font-size: 14px; font-weight: 620; color: var(--ink);
+    border-right: 2px solid var(--ink); background: transparent; cursor: pointer;
+  }
+  .md-toolbar button:last-child { border-right: 0; }
+  .md-toolbar button:hover { background: #efefe9; }
+  .md-toolbar button:active { background: var(--ink); color: var(--sheet); }
+  .md-hint { margin-top: 8px; font-size: 13px; color: var(--graphite); }
+  .md-hint kbd {
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 12px;
+    border: 1px solid var(--rule); border-bottom-width: 2px; padding: 0 5px; background: #fff;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostEditor from "../../../components/PostEditor.astro";
+import { requireEditor } from "../../../lib/cms/auth";
+
+const gate = await requireEditor(Astro.request);
+if (!gate.ok) return gate.response;
+---
+
+<BaseLayout title="New post: Spiral admin" description="Write a blog post." current="admin" noindex={true}>
+  <section class="fig-section" aria-labelledby="new-heading">
+    <span class="fig-tag t-letter">Admin · New</span>
+    <div class="mx-auto max-w-site">
+      <p class="text-[14px] text-graphite">
+        <a class="ink-link text-ink" href="/admin">← All posts</a>
+        <span aria-hidden="true"> · </span>
+        Signed in as <span class="font-mono">{gate.email}</span>
+      </p>
+      <h1 id="new-heading" class="t-display text-[clamp(2rem,3.6vw,3.2rem)] mt-4">New post.</h1>
+      <div class="mt-10 max-w-[920px]">
+        <PostEditor post={null} />
+      </div>
+    </div>
+  </section>
+  <script>
+    import "../../../scripts/admin";
+  </script>
+</BaseLayout>

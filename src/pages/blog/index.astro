@@ -1,0 +1,106 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDb } from "../../lib/cms/env";
+import { listPublished, listAllTags } from "../../lib/cms/queries";
+import { formatDate, readingTimeMinutes } from "../../lib/cms/markdown";
+
+const db = await getDb();
+const posts = db ? await listPublished(db) : [];
+const tags = db ? await listAllTags(db) : [];
+---
+
+<BaseLayout
+  title="Blog: Spiral Browser"
+  description="Measured readings, misses included: engine progress, the agent harness, and what the next milestone has to prove."
+  current="blog"
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Spiral Browser blog",
+    url: "https://spiralbrowser.com/blog",
+    description: "Measured readings from an independent browser engine, misses included.",
+  }}
+>
+  <section class="fig-section" aria-labelledby="blog-heading">
+    <span class="fig-tag t-letter">Blog</span>
+    <div class="mx-auto max-w-site">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <h1 id="blog-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] lg:col-span-7">
+          Readings, in long form.
+        </h1>
+        <div class="max-w-[48ch] space-y-4 text-graphite lg:col-span-5 lg:pt-2">
+          <p>
+            Engine progress and the agent measurements behind the homepage,
+            published with their harnesses and dates. Misses keep the same
+            prominence as passes.
+          </p>
+          <p>
+            <a class="ink-link text-ink" href="/blog/rss.xml">Subscribe by RSS</a>
+            <span aria-hidden="true"> · </span>
+            <a class="ink-link text-ink" href="/search">Search the site</a>
+          </p>
+        </div>
+      </div>
+
+      {
+        tags.length > 0 && (
+          <p class="mt-10" aria-label="Post tags">
+            <span class="t-letter text-[11px] text-graphite mr-3">Tags</span>
+            {tags.map((t) => (
+              <a class="tag-chip" href={`/blog/tag/${t.slug}`}>{t.name}</a>
+            ))}
+          </p>
+        )
+      }
+
+      {
+        !db ? (
+          <p class="cms-status mt-12">The blog database is not bound in this environment yet. Local setup: see the README “Blog backend” section.</p>
+        ) : posts.length === 0 ? (
+          <p class="mt-14 border-t-2 border-ink pt-8 text-graphite max-w-[56ch]">
+            Nothing published yet. The first readings land here as they are measured.
+          </p>
+        ) : (
+          <ol class="post-list mt-12">
+            {posts.map((post) => (
+              <li class="post-row">
+                <p class="t-letter text-[11px] text-graphite">
+                  {formatDate(post.published_at ?? post.created_at)}
+                </p>
+                <h2 class="mt-2 text-[clamp(1.4rem,2.4vw,2rem)] font-[760] [font-stretch:90%] tracking-[-0.02em] leading-[1.05]">
+                  <a class="post-title" href={`/blog/${post.slug}`}>{post.title}</a>
+                </h2>
+                <p class="mt-2 text-graphite max-w-[62ch]">{post.excerpt}</p>
+                <p class="mt-3 text-[13px] text-graphite flex flex-wrap gap-x-4 gap-y-1">
+                  {post.author_name && <span>{post.author_name}</span>}
+                  <span>{readingTimeMinutes(post.body_md)} min read</span>
+                  {post.tags.map((t) => (
+                    <a class="ink-link text-ink" href={`/blog/tag/${t.slug}`}>{t.name}</a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-list { border-top: 2px solid var(--ink); }
+  .post-row { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .post-title {
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+    transition: text-decoration-thickness 120ms var(--ease-out);
+  }
+  .post-title:hover { text-decoration-thickness: 3px; }
+  .tag-chip {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 3px 10px;
+    border: 1px dashed var(--ink); font-size: 12px; font-weight: 640;
+    font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.08em; margin: 2px 6px 2px 0;
+  }
+  .tag-chip:hover { background: var(--ink); color: var(--sheet); }
+</style>

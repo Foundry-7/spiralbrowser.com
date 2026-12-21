@@ -1,0 +1,33 @@
+---
+title: "Getting started: build it yourself"
+description: "No binaries ship yet. Clone the engine, compile it in safe Rust, and render a frame with --hello — one stage at a time, per operating system."
+group: "Start here"
+order: 1
+verified: 2026-12-20
+---
+
+import DownloadBlock from "../../components/DownloadBlock.astro";
+
+Spiral is **pre-alpha**: there is no window and no download yet, so the way to
+try it is to build it from source. A clean Rust install plus the platform
+toolchain takes you from clone to a rendered frame in a few minutes.
+Nothing is sent anywhere during the build, and the engine has no telemetry.
+
+Run one stage at a time; if a stage fails, search the
+[build issues](https://github.com/Foundry-7/spiral-browser/issues?q=is%3Aissue+build)
+or open one with the stage and its output.
+
+<DownloadBlock />
+
+## What you should see
+
+The last stage runs `./target/release/spiral-browser --hello`, which renders
+"Hello, Spiral!" to a frame you can inspect. Expect a console binary, not a
+browser window: rendering a real window with named sites is the next
+milestone, and it counts as done only when the pass rate is published.
+
+## Where to go next
+
+- [How Spiral works](/docs/how-it-works) — the engine and the agent's three gates.
+- [Contributing](/docs/contributing) — issues, pull requests, and what a good receipt looks like.
+- [The engine repository](https://github.com/Foundry-7/spiral-browser) — source, `PLAN.md`, and `STATE.md`.

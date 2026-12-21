@@ -20,3 +20,15 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # The D1 migrations (incl. FTS5 triggers) must apply cleanly from empty.
+      - name: Apply D1 migrations to a throwaway database
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          con = sqlite3.connect(':memory:')
+          for f in ['migrations/0001_blog.sql', 'migrations/0002_seed_posts.sql', 'migrations/0003_fts_triggers.sql']:
+              con.executescript(open(f).read())
+          count = con.execute("SELECT count(*) FROM posts").fetchone()[0]
+          assert count == 3, f"expected 3 seed posts, got {count}"
+          con.commit()
+          PY

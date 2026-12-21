@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDocs, docGroups, docHref, docEditUrl, type DocEntry } from "../../lib/docs";
+import { render } from "astro:content";
+import { formatDate } from "../../lib/cms/markdown";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+  const entries = await getDocs();
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, entries, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: DocEntry;
+  entries: DocEntry[];
+  prev: DocEntry | null;
+  next: DocEntry | null;
+}
+
+const { entry, entries, prev, next } = Astro.props as Props;
+const { Content } = await render(entry);
+const groups = docGroups(entries);
+const repo = "https://github.com/Foundry-7/spiral-browser";
+---
+
+<BaseLayout
+  title={`${entry.data.title}: Spiral docs`}
+  description={entry.data.description}
+  current="docs"
+  ogType="article"
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: entry.data.title,
+    description: entry.data.description,
+    dateModified: entry.data.verified.toISOString(),
+    url: `https://spiralbrowser.com/docs/${entry.id}`,
+  }}
+>
+  <section class="fig-section docs-page" aria-labelledby="doc-heading">
+    <span class="fig-tag t-letter">Docs · {entry.data.group}</span>
+    <div class="mx-auto max-w-site docs-grid">
+      <aside class="docs-side" aria-label="All docs">
+        <button type="button" class="docs-side-toggle js-only" data-docs-toggle aria-expanded="false" aria-controls="docs-nav">
+          <span data-toggle-label>Show index</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <nav id="docs-nav" class="docs-nav" aria-label="Docs">
+          {
+            groups.map((g) => (
+              <div class="docs-nav-group">
+                <h2 class="t-letter text-[11px] text-graphite">{g.group}</h2>
+                <ul>
+                  {g.docs.map((doc) => (
+                    <li>
+                      <a
+                        href={docHref(doc)}
+                        aria-current={doc.id === entry.id ? "page" : undefined}
+                        class:list={["docs-nav-link", doc.id === entry.id && "is-current"]}
+                      >
+                        {doc.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </nav>
+      </aside>
+
+      <article class="docs-article min-w-0">
+        <h1 id="doc-heading" class="t-display text-[clamp(2rem,3.6vw,3.2rem)] max-w-[22ch]">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 text-[13px] text-graphite t-letter">
+          Last verified {formatDate(entry.data.verified.toISOString())}
+          <span aria-hidden="true"> · </span>
+          <a class="ink-link text-ink normal-case tracking-normal font-[600]" href={docEditUrl(entry)} target="_blank" rel="noreferrer">
+            Edit this page<span class="sr-only"> on GitHub (opens in new tab)</span>
+          </a>
+        </p>
+        <div class="prose-spiral mt-8">
+          <Content />
+        </div>
+
+        <nav class="doc-pager" aria-label="Docs pagination">
+          <span>
+            {prev && (
+              <a class="pager-link" href={docHref(prev)}>
+                <span class="t-letter text-[11px] text-graphite block">Previous</span>
+                <span class="font-[700]">{prev.data.title}</span>
+              </a>
+            )}
+          </span>
+          <span>
+            {next && (
+              <a class="pager-link pager-next" href={docHref(next)}>
+                <span class="t-letter text-[11px] text-graphite block">Next</span>
+                <span class="font-[700]">{next.data.title}</span>
+              </a>
+            )}
+          </span>
+        </nav>
+
+        <p class="mt-10 border-t border-rule pt-6 text-[15px] text-graphite max-w-[62ch]">
+          Engine source, state and decisions live in the
+          <a class="ink-link text-ink" href={repo} target="_blank" rel="noreferrer">spiral-browser repository<span class="sr-only"> (opens in new tab)</span></a>.
+          Every claim there links to its receipt.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Docs index collapses on small screens when JS runs; without JS it
+  // always shows (the toggle is js-only).
+  document.querySelectorAll<HTMLButtonElement>("[data-docs-toggle]").forEach((btn) => {
+    const nav = document.getElementById(btn.getAttribute("aria-controls") ?? "");
+    if (!nav) return;
+    const label = btn.querySelector("[data-toggle-label]");
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+      if (label) label.textContent = open ? "Hide index" : "Show index";
+    });
+  });
+</script>
+
+<style>
+  .docs-grid { display: grid; gap: 40px; }
+  @media (min-width: 1024px) {
+    .docs-grid { grid-template-columns: 260px minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); }
+    .docs-side { position: sticky; top: 100px; align-self: start; }
+    .docs-side-toggle { display: none; }
+  }
+  .docs-side-toggle {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 2px solid var(--ink); background: var(--sheet); font-weight: 620; font-size: 15px;
+    width: 100%; justify-content: space-between;
+  }
+  .docs-nav { border-top: 2px solid var(--ink); margin-top: 16px; display: block; }
+  /* With JS on small screens the index starts tucked behind the toggle;
+     without JS it simply shows. */
+  @media (max-width: 1023px) {
+    :global(html.js) .docs-nav:not(.is-open) { display: none; }
+  }
+  @media (min-width: 1024px) { .docs-nav { margin-top: 0; } }
+  .docs-nav-group { padding: 16px 0 8px; border-bottom: 1px solid var(--rule); }
+  .docs-nav-group ul { list-style: none; margin-top: 8px; }
+  .docs-nav-link {
+    display: flex; align-items: center; min-height: 44px; padding: 6px 10px;
+    font-size: 15px; font-weight: 600; border-left: 2px solid transparent;
+  }
+  .docs-nav-link:hover { background: #efefe9; }
+  .docs-nav-link.is-current { background: var(--ink); color: var(--sheet); border-left-color: var(--ink); padding-left: 12px; }
+  .doc-pager {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    border-top: 2px solid var(--ink); margin-top: 56px; padding-top: 20px;
+  }
+  .pager-link { display: inline-block; min-height: 44px; padding: 8px 0; }
+  .pager-link:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.22em; }
+  .pager-next { text-align: right; }
+  .doc-pager > span:last-child { text-align: right; }
+</style>
