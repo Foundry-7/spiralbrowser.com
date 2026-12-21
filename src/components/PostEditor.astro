@@ -37,7 +37,26 @@ const status = post?.status ?? "draft";
 
   <div>
     <label class="cms-label" for="f-body">Body (Markdown; raw HTML is stripped)</label>
+    <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-md="bold" aria-label="Bold (Control B)" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" data-md="italic" aria-label="Italic (Control I)" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button type="button" data-md="strike" aria-label="Strikethrough (Control Shift X)" title="Strikethrough (Ctrl+Shift+X)"><s>S</s></button>
+      <button type="button" data-md="code" aria-label="Inline code (Control Grave)" title="Inline code (Ctrl+`)">&lt;/&gt;</button>
+      <button type="button" data-md="link" aria-label="Link (Control K)" title="Link (Ctrl+K)">Link</button>
+      <button type="button" data-md="h2" aria-label="Heading 2" title="Heading 2">H2</button>
+      <button type="button" data-md="h3" aria-label="Heading 3" title="Heading 3">H3</button>
+      <button type="button" data-md="quote" aria-label="Blockquote" title="Blockquote">&ldquo;</button>
+      <button type="button" data-md="ul" aria-label="Bullet list" title="Bullet list">•&ndash;</button>
+      <button type="button" data-md="ol" aria-label="Numbered list" title="Numbered list">1.</button>
+      <button type="button" data-md="codeblock" aria-label="Code block" title="Code block">```</button>
+      <button type="button" data-md="hr" aria-label="Horizontal rule" title="Horizontal rule">—</button>
+      <button type="button" data-md="image" aria-label="Upload image" title="Upload image (file picker below)">Image</button>
+    </div>
     <textarea class="cms-textarea" id="f-body" name="body_md" rows="20" spellcheck="false">{post?.body_md ?? ""}</textarea>
+    <p class="md-hint">
+      Shortcuts: <kbd>Ctrl+B</kbd> bold · <kbd>Ctrl+I</kbd> italic · <kbd>Ctrl+K</kbd> link ·
+      <kbd>Ctrl+`</kbd> code · <kbd>Ctrl+Shift+X</kbd> strikethrough · <kbd>Ctrl+S</kbd> save
+    </p>
   </div>
 
   <div class="cms-row cms-row-2">
@@ -106,3 +125,23 @@ const status = post?.status ?? "draft";
     <div class="prose-spiral border-2 border-ink bg-white p-6 mt-2" data-preview-out></div>
   </div>
 </form>
+
+<style>
+  .md-toolbar {
+    display: flex; flex-wrap: wrap; background: var(--sheet);
+    border: 2px solid var(--ink); border-bottom: 0;
+  }
+  .md-toolbar button {
+    min-height: 44px; min-width: 44px; padding: 0 12px;
+    font-size: 14px; font-weight: 620; color: var(--ink);
+    border-right: 2px solid var(--ink); background: transparent; cursor: pointer;
+  }
+  .md-toolbar button:last-child { border-right: 0; }
+  .md-toolbar button:hover { background: #efefe9; }
+  .md-toolbar button:active { background: var(--ink); color: var(--sheet); }
+  .md-hint { margin-top: 8px; font-size: 13px; color: var(--graphite); }
+  .md-hint kbd {
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 12px;
+    border: 1px solid var(--rule); border-bottom-width: 2px; padding: 0 5px; background: #fff;
+  }
+</style>

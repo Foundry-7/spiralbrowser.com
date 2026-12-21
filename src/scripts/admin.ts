@@ -35,6 +35,81 @@ function friendlyError(err: unknown): string {
   return err instanceof Error ? err.message : "Request failed";
 }
 
+// --- Markdown editing helpers (toolbar + shortcuts) -------------------------
+// All edits go through setRangeText so the browser's native undo (Ctrl+Z)
+// keeps working, and restore a useful selection afterwards.
+
+function replaceRange(
+  ta: HTMLTextAreaElement,
+  start: number,
+  end: number,
+  text: string,
+  selStart: number,
+  selEnd: number,
+): void {
+  ta.setRangeText(text, start, end, "end");
+  ta.focus();
+  ta.setSelectionRange(selStart, selEnd);
+}
+
+function wrapInline(ta: HTMLTextAreaElement, before: string, after: string, placeholder: string): void {
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? start;
+  const selected = ta.value.slice(start, end);
+  if (selected) {
+    replaceRange(ta, start, end, before + selected + after, start + before.length, end + before.length);
+  } else {
+    replaceRange(ta, start, end, before + placeholder + after, start + before.length, start + before.length + placeholder.length);
+  }
+}
+
+function insertLink(ta: HTMLTextAreaElement): void {
+  const url = window.prompt("Link URL", "https://");
+  if (!url) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? start;
+  const text = ta.value.slice(start, end) || "link text";
+  replaceRange(ta, start, end, `[${text}](${url})`, start + 1, start + 1 + text.length);
+}
+
+function applyLines(ta: HTMLTextAreaElement, transform: (lines: string[]) => string[]): void {
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? start;
+  const lineStart = ta.value.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+  const nl = ta.value.indexOf("\n", end);
+  const lineEnd = nl === -1 ? ta.value.length : nl;
+  const out = transform(ta.value.slice(lineStart, lineEnd).split("\n")).join("\n");
+  replaceRange(ta, lineStart, lineEnd, out, lineStart, lineStart + out.length);
+}
+
+function mdAction(ta: HTMLTextAreaElement, action: string): void {
+  switch (action) {
+    case "bold": wrapInline(ta, "**", "**", "bold text"); break;
+    case "italic": wrapInline(ta, "*", "*", "italic text"); break;
+    case "strike": wrapInline(ta, "~~", "~~", "strikethrough"); break;
+    case "code": wrapInline(ta, "`", "`", "code"); break;
+    case "link": insertLink(ta); break;
+    case "h2": applyLines(ta, (lines) => lines.map((l) => `## ${l.replace(/^#{2,3} /, "")}`)); break;
+    case "h3": applyLines(ta, (lines) => lines.map((l) => `### ${l.replace(/^#{2,3} /, "")}`)); break;
+    case "quote": applyLines(ta, (lines) => lines.map((l) => `> ${l}`)); break;
+    case "ul": applyLines(ta, (lines) => lines.map((l) => `- ${l.replace(/^[-*] /, "")}`)); break;
+    case "ol": applyLines(ta, (lines) => lines.map((l, i) => `${i + 1}. ${l.replace(/^\d+\. /, "")}`)); break;
+    case "codeblock": {
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? start;
+      const selected = ta.value.slice(start, end) || "code";
+      replaceRange(ta, start, end, "```\n" + selected + "\n```", start + 4, start + 4 + selected.length);
+      break;
+    }
+    case "hr": {
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? start;
+      replaceRange(ta, start, end, "\n\n---\n\n", start + 5, start + 5);
+      break;
+    }
+  }
+}
+
 document.querySelectorAll<HTMLFormElement>("[data-post-form]").forEach((form) => {
   const postId = form.dataset.postId;
 
@@ -123,6 +198,44 @@ document.querySelectorAll<HTMLFormElement>("[data-post-form]").forEach((form) =>
       showStatus(form, err instanceof Error ? err.message : "Upload failed", true);
     }
   });
+
+  // Toolbar buttons + keyboard shortcuts for the body editor.
+  const bodyTa = form.querySelector<HTMLTextAreaElement>("#f-body");
+  if (bodyTa) {
+    form.querySelectorAll<HTMLButtonElement>("[data-md]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.md === "image") {
+          fileInput?.click();
+          return;
+        }
+        mdAction(bodyTa, btn.dataset.md ?? "");
+      });
+    });
+
+    bodyTa.addEventListener("keydown", (event) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const key = event.key.toLowerCase();
+      if (key === "s") {
+        event.preventDefault();
+        form.requestSubmit();
+      } else if (event.shiftKey && key === "x") {
+        event.preventDefault();
+        mdAction(bodyTa, "strike");
+      } else if (!event.shiftKey && key === "b") {
+        event.preventDefault();
+        mdAction(bodyTa, "bold");
+      } else if (!event.shiftKey && key === "i") {
+        event.preventDefault();
+        mdAction(bodyTa, "italic");
+      } else if (!event.shiftKey && key === "k") {
+        event.preventDefault();
+        mdAction(bodyTa, "link");
+      } else if (!event.shiftKey && key === "`") {
+        event.preventDefault();
+        mdAction(bodyTa, "code");
+      }
+    });
+  }
 
   form.querySelector<HTMLButtonElement>("[data-delete-post]")?.addEventListener("click", async () => {
     const id = form.querySelector<HTMLButtonElement>("[data-delete-post]")?.dataset.postId;
