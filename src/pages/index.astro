@@ -1,9 +1,7 @@
 ---
-import "../styles/global.css";
-import TopBar from "../components/TopBar.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import FigureOne from "../components/FigureOne.astro";
 import DownloadBlock from "../components/DownloadBlock.astro";
-import SiteFooter from "../components/SiteFooter.astro";
 import StarButton from "../components/StarButton.astro";
 
 const repo = "https://github.com/Foundry-7/spiral-browser";
@@ -103,27 +101,11 @@ const stateLabel = { baseline: "Baseline", holds: "Holds", missed: "Missed" } as
 const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 100;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Spiral: a browser engine whose agent can’t quietly leave with your data</title>
-    <meta name="description" content="Spiral is a from-scratch browser engine in safe Rust whose agent works only inside limits you set; every risky step shows you its exact values first. Pre-alpha, measured in public, MPL-2.0." />
-    <meta name="theme-color" content="#FBFBF8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Spiral: a browser engine whose agent can’t quietly leave with your data" />
-    <meta property="og:description" content="A from-scratch engine in safe Rust, not Blink, WebKit or Gecko. Its agent works only inside limits you set, and risky steps show their exact values first. Pre-alpha." />
-    <meta property="og:image" content="/og.svg" />
-    <meta name="twitter:card" content="summary" />
-  </head>
-  <body id="top">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:text-sheet">Skip to content</a>
-    <TopBar />
-
-    <main id="main" class="sheet">
+<BaseLayout
+  title="Spiral: a browser engine whose agent can’t quietly leave with your data"
+  description="Spiral is a from-scratch browser engine in safe Rust whose agent works only inside limits you set; every risky step shows you its exact values first. Pre-alpha, measured in public, MPL-2.0."
+  current="home"
+>
       <!-- FIG. 1 · the thesis and the mechanism -->
       <section id="overview" class="fig-section hero" aria-labelledby="hero-heading" tabindex="-1">
         <span class="fig-tag t-letter">Sheet 1 of 4</span>
@@ -333,14 +315,7 @@ const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 
         </div>
       </section>
 
-      <SiteFooter />
-    </main>
-
-    <script>
-      import "../scripts/site";
-    </script>
-  </body>
-</html>
+</BaseLayout>
 
 <style>
   .hero { padding-top: clamp(56px, 4.4vw, 72px); padding-bottom: clamp(64px, 6vw, 88px); border-top: 0; }

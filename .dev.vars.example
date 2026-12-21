@@ -1,0 +1,4 @@
+# Local development only. Copy to .dev.vars (gitignored).
+# In production, /admin is gated by a Cloudflare Access application;
+# this address is only the byline used locally by the CMS.
+ADMIN_DEV_EMAIL=you@example.com

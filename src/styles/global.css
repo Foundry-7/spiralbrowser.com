@@ -1,3 +1,5 @@
+@import "@fontsource-variable/jetbrains-mono";
+
 /* Archivo variable (wght 100–900, wdth 62–125%), self-hosted from Fontsource.
    One family, three voices: semi-condensed heavy display, expanded caps for
    figure lettering, normal width for reading. */
@@ -19,7 +21,6 @@
   src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-@import "@fontsource-variable/jetbrains-mono";
 
 @tailwind base;
 @tailwind components;
@@ -210,3 +211,68 @@ html, pre { scrollbar-width: thin; scrollbar-color: var(--graphite) transparent;
 
 /* Controls that only work with JavaScript don't show without it. */
 html:not(.js) .js-only { display: none !important; }
+
+/* ---- Long-form prose (blog posts + docs) -----------------------------------
+   The Patent Drawing rules applied to reading text: ink lines separate,
+   white plates hold code, no tinted callout panels, vermilion stays
+   reserved for measured misses. */
+.prose-spiral { max-width: 68ch; font-size: 18px; line-height: 1.65; }
+.prose-spiral > * + * { margin-top: 1.15em; }
+.prose-spiral h2 {
+  font-weight: 760; font-stretch: 90%; letter-spacing: -0.02em; line-height: 1.05;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin-top: 2.2em;
+}
+.prose-spiral h3 { font-weight: 720; font-stretch: 92%; font-size: 1.25rem; line-height: 1.2; margin-top: 1.8em; }
+.prose-spiral h4 { font-weight: 700; font-size: 1.05rem; margin-top: 1.5em; }
+.prose-spiral p { color: var(--ink); }
+.prose-spiral a {
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em; transition: text-decoration-thickness 120ms var(--ease-out);
+}
+.prose-spiral a:hover { text-decoration-thickness: 3px; }
+.prose-spiral strong { font-weight: 700; }
+.prose-spiral ul, .prose-spiral ol { padding-left: 1.4em; }
+.prose-spiral ul { list-style: square; }
+.prose-spiral ol { list-style: decimal; }
+.prose-spiral li + li { margin-top: 0.35em; }
+.prose-spiral li::marker { font-weight: 640; }
+.prose-spiral blockquote {
+  border-left: 2px dashed var(--ink); padding-left: 1em; color: var(--graphite);
+}
+.prose-spiral hr { border: 0; border-top: 2px solid var(--ink); margin: 2.4em 0; }
+.prose-spiral code {
+  font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  font-size: 0.85em; background: #fff; border: 1px solid var(--rule); padding: 0.1em 0.35em;
+}
+.prose-spiral pre {
+  background: #fff; border: 2px solid var(--ink); padding: 16px 20px;
+  overflow-x: auto; line-height: 1.65;
+}
+.prose-spiral pre code { border: 0; padding: 0; background: transparent; font-size: 13.5px; }
+.prose-spiral table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+.prose-spiral th, .prose-spiral td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+.prose-spiral th { border-bottom: 2px solid var(--ink); font-weight: 700; }
+.prose-spiral figure { margin: 2em 0; }
+.prose-spiral figure img { border: 2px solid var(--ink); background: #fff; }
+.prose-spiral img { max-width: 100%; height: auto; }
+.prose-spiral figcaption { font-size: 13px; color: var(--graphite); margin-top: 8px; }
+
+/* Docs callout: dashed for notes the way the adviser plate is provisional. */
+.callout { border: 2px dashed var(--ink); padding: 16px 20px; background: var(--sheet); }
+.callout-solid { border: 2px solid var(--ink); }
+
+/* ---- CMS admin forms --------------------------------------------------------
+   Square, 2px-ink controls on white plates, 44px targets — the sheet rules
+   applied to a working surface. */
+.cms-label { display: block; font-size: 12px; font-weight: 640; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.cms-input, .cms-textarea, .cms-select {
+  width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 0;
+  padding: 10px 12px; font-size: 16px; line-height: 1.5; color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+}
+.cms-textarea { font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 14px; line-height: 1.6; }
+.cms-input:focus, .cms-textarea:focus, .cms-select:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cms-row { display: grid; gap: 18px; }
+@media (min-width: 900px) { .cms-row-2 { grid-template-columns: 1fr 1fr; } }
+.cms-status { border: 2px solid var(--ink); padding: 12px 16px; font-size: 15px; background: #fff; }
+.cms-status[hidden] { display: none; }

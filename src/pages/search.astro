@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Search: Spiral Browser"
+  description="Search the Spiral docs, changelog and blog. Indexed locally where possible; nothing is tracked."
+  current="search"
+  noindex={true}
+>
+  <section class="fig-section" aria-labelledby="search-heading">
+    <span class="fig-tag t-letter">Search</span>
+    <div class="mx-auto max-w-site">
+      <h1 id="search-heading" class="t-display text-[clamp(2.4rem,4.6vw,3.9rem)] max-w-[18ch]">
+        Find a sheet.
+      </h1>
+      <form class="mt-10 max-w-[720px]" method="get" action="/search" data-search-form role="search">
+        <label class="cms-label" for="search-q">Search docs, changelog and blog</label>
+        <div class="flex flex-wrap gap-4">
+          <input
+            class="cms-input flex-1 min-w-[240px]"
+            id="search-q"
+            name="q"
+            type="search"
+            autocomplete="off"
+            placeholder="agent gates, build, 1.0003…"
+          />
+          <button type="submit" class="btn-ink">Search</button>
+        </div>
+      </form>
+      <p class="mt-4 text-[14px] text-graphite" data-search-status role="status">
+        Results need JavaScript. Nothing you type leaves this site unencrypted beyond the search itself — there is no analytics.
+      </p>
+
+      <div class="search-results mt-12">
+        <h2 class="t-letter text-[13px]">Blog posts</h2>
+        <div data-search-blog class="mt-4"></div>
+      </div>
+      <div class="search-results mt-12">
+        <h2 class="t-letter text-[13px]">Pages and docs</h2>
+        <div data-search-site class="mt-4"></div>
+      </div>
+    </div>
+  </section>
+  <noscript>
+    <style is:inline>.search-results{display:none}</style>
+  </noscript>
+</BaseLayout>
+
+<script>
+  import "../scripts/search";
+</script>
+
+<style>
+  .search-results { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .search-list { border-top: 2px solid var(--ink); list-style: none; }
+  .search-row { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+</style>

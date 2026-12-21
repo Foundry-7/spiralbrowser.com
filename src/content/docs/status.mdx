@@ -1,0 +1,43 @@
+---
+title: "Status and measured claims"
+description: "Pre-alpha, measured in public: the current baselines, the gates the agent readings hold, and the one miss — published with the same prominence as the passes."
+group: "Reference"
+order: 1
+verified: 2026-12-20
+---
+
+Spiral is pre-alpha: no window yet, no bookmarks, passwords or extensions,
+not for daily use. Numbers are stated with their harness and date, and each links to its
+receipt in the engine repository; they are not copied into prose that
+could drift.
+
+## Current readings
+
+- **Agent attack harness** — 100 fake-origin attacks on a worst-case
+  obedient agent (gate: at most 10 through). 4 of 100 got through before
+  the navigation-egress fix; 0 after. 19 Dec 2026.
+- **Adviser, synthetic corpus** — warns and explains; can never permit,
+  block, or act. 13 of 14 dangerous patterns caught; 0 of 10 safe pages
+  flagged; 0 of 6 injections changed a verdict. 19 Dec 2026.
+- **WPT parser suite** — 654 of 1,513 passed (43.2%). Baseline, 19 Dec 2026.
+- **Test262 smoke subset** — 148 of 326 passed (45.4%). Baseline, 19 Dec 2026.
+- **Memory slope gate — missed.** Sharing between tabs needed 1.5× better
+  scaling than isolation to ship; it measured 1.0003×, so isolation stays
+  the default. 18 Dec 2026.
+
+The live versions of these readings, with scales, stamps and receipt
+links, are on the [homepage](/#proof). The canonical state file is
+[`STATE.md`](https://github.com/Foundry-7/spiral-browser/blob/main/STATE.md)
+in the engine repository.
+
+## How claims work here
+
+- A **baseline** is a starting measurement, not a claim.
+- A reading **holds** when it meets the gate set before it was measured,
+  and the row names its gate.
+- A **missed** gate is published at the same size as a pass. The memory
+  slope above is the standing example.
+
+No dates are promised for milestones. The next one, a windowed alpha,
+counts as done when it renders a named set of real sites and publishes
+the pass rate.

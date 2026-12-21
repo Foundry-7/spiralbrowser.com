@@ -1,0 +1,49 @@
+---
+title: "Security and the agent model"
+description: "What a grant bounds, what approval shows, what the exit log records (fingerprints, never contents), and what the adviser can never do."
+group: "Concepts"
+order: 2
+verified: 2026-12-20
+---
+
+This describes the mechanisms implemented in pre-alpha. It is not a
+certification.
+
+## What the agent may touch
+
+Authority is bounded *before* the agent acts. A grant is per site and names
+what may happen there — reading a tab, filling a form, reaching an origin.
+A step outside the grant cannot run; the agent has no ambient browser
+authority to fall back on.
+
+## What approval shows
+
+A risky step inside a grant stops and presents the exact action and values —
+destination, field values — for a per-instance decision: allow once, or deny
+and hold. Nothing is sent while the step is held, and an approval covers
+that step only.
+
+## What leaves, and what is recorded
+
+Every exit — anything that leaves the browser — is logged by fingerprint.
+Fingerprints, never contents: the log lets you verify *that* something left
+and where it went, without becoming a second copy of your data.
+
+The agent attack harness measures this enforcement against 100 fake-origin
+scenarios driven at a worst-case obedient agent. The gate is at most 10 of
+100 getting through; the current reading and its receipts are on the
+[homepage](/), and the full runs live in the engine repository.
+
+## The adviser's limits
+
+The built-in adviser warns and explains from structural facts you can
+check. It is deliberately unwired from enforcement: it can never permit,
+block, or act, and an injection that changes its wording must not change a
+verdict. On its synthetic corpus it caught 13 of 14 dangerous patterns,
+flagged 0 of 10 safe pages, and 0 of 6 injections changed a verdict.
+
+## Reporting a problem
+
+Security issues in the engine belong in the engine repository, per its
+`SECURITY.md`. This website is static-first and collects nothing: no
+telemetry, no cookies, no analytics.

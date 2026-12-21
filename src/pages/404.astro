@@ -1,26 +1,27 @@
 ---
-import "../styles/global.css";
-import SpiralMark from "../components/SpiralMark.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Not found: Spiral Browser</title>
-    <meta name="theme-color" content="#FBFBF8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <main class="m-[clamp(8px,1.4vw,20px)] flex min-h-[calc(100vh-2*clamp(8px,1.4vw,20px))] flex-col border-2 border-ink">
-      <p class="t-letter border-b-2 border-ink px-[var(--gutter)] py-3 text-[13px]">Fig. 404</p>
-      <div class="flex flex-1 flex-col items-start justify-center px-[var(--gutter)] py-16">
-        <SpiralMark class="h-12 w-12" />
-        <h1 class="t-display mt-8 max-w-[14ch] text-[clamp(2.6rem,6vw,4.6rem)]">This sheet isn't in the set.</h1>
-        <p class="mt-5 max-w-[46ch] text-graphite">The address doesn't exist. The homepage does, and it explains why a fourth browser engine exists.</p>
-        <a href="/" class="btn-ink mt-10 min-w-[280px]">Back to the homepage <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
-      </div>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Not found: Spiral Browser"
+  description="This sheet isn't in the set. The homepage explains why a fourth browser engine exists."
+  noindex={true}
+>
+  <section class="fig-section" aria-labelledby="nf-heading">
+    <span class="fig-tag t-letter">Fig. 404</span>
+    <div class="mx-auto max-w-site">
+      <h1 id="nf-heading" class="t-display text-[clamp(2.6rem,6vw,4.6rem)] max-w-[14ch]">
+        This sheet isn’t in the set.
+      </h1>
+      <p class="mt-5 max-w-[46ch] text-graphite">
+        The address doesn’t exist. The homepage does, and it explains why a fourth
+        browser engine exists — or try the <a class="ink-link text-ink" href="/blog">blog</a>
+        or <a class="ink-link text-ink" href="/docs">docs</a>.
+      </p>
+      <a href="/" class="btn-ink mt-10 min-w-[280px]">
+        Back to the homepage
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
