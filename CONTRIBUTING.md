@@ -15,6 +15,7 @@ npm run build      # production build into dist/
 
 ## Pull requests
 
+- This site is maintainer-built while Spiral is in its foundation phase. Docs corrections and focused fixes are welcome by pull request. Engine code follows the engine repository's contributor gate, reviewed at maintainer pace; its CONTRIBUTING.md has the details.
 - Keep changes focused; one concern per pull request.
 - `npm run check` and `npm run build` must pass (CI enforces both).
 - Site claims bind to measured engine results via receipt links — see
