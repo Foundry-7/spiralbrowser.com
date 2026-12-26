@@ -15,13 +15,13 @@ const groups = [
       },
       {
         q: "Can I download it and use it today?",
-        html: `There is nothing to download yet. Spiral is pre-alpha and headless: no window, no bookmarks, no passwords, no extensions, and not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with <code>--hello</code>. ${L("/docs/getting-started", "Getting started")} has the stages, one per operating system.`,
-        text: "There is nothing to download yet. Spiral is pre-alpha and headless: no window, no bookmarks, no passwords, no extensions, and not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with --hello. Getting started has the stages, one per operating system.",
+        html: `There is nothing to download yet. Spiral is pre-alpha: a windowed shell exists in development builds, but there are no bookmarks, passwords or extensions, pages do not load their styles or images yet, and it is not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with <code>--hello</code>. ${L("/docs/getting-started", "Getting started")} has the stages, one per operating system.`,
+        text: "There is nothing to download yet. Spiral is pre-alpha: a windowed shell exists in development builds, but there are no bookmarks, passwords or extensions, pages do not load their styles or images yet, and it is not a daily browser. You can build it from source today on macOS, Linux or Windows and run it with --hello. Getting started has the stages, one per operating system.",
       },
       {
         q: "When will the first release land?",
-        html: `No date is promised. The next milestone is a windowed alpha, and it counts as done when it renders a named set of real sites and publishes the pass rate. Until that measurement exists, there is no date to give. Progress lands in the ${L("/blog", "blog")} and on the ${L("/#proof", "readings")} as it is measured.`,
-        text: "No date is promised. The next milestone is a windowed alpha, and it counts as done when it renders a named set of real sites and publishes the pass rate. Until that measurement exists, there is no date to give. Progress lands in the blog and on the readings as it is measured.",
+        html: `No date is promised. The windowed alpha is part-built: its named-corpus criterion is met on snapshots (8 of 8, 22 Dec 2026), while real sites showing with their own styles, images and fonts, and a window a person can scroll and click through, are still pending. Progress lands in the ${L("/blog", "blog")} and on the ${L("/#proof", "readings")} as it is measured.`,
+        text: "No date is promised. The windowed alpha is part-built: its named-corpus criterion is met on snapshots (8 of 8, 22 Dec 2026), while real sites showing with their own styles, images and fonts, and a window a person can scroll and click through, are still pending. Progress lands in the blog and on the readings as it is measured.",
       },
       {
         q: "Which platforms?",
@@ -70,8 +70,8 @@ const groups = [
       },
       {
         q: "What data does Spiral record? What about this site?",
-        html: `In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through, down from 4 of 100 (19 Dec 2026). ${L("/#proof", "The readings")} link to both runs.`,
-        text: "In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through, down from 4 of 100 (19 Dec 2026). The readings link to both runs.",
+        html: `In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through under a perfect approver (down from 4 of 100); under a fatigued approver, 9–13 of 100 got through, about 11.9% in expectation, which breaches the gate (19 Dec 2026). ${L("/#proof", "The readings")} link to the runs.`,
+        text: "In the engine, exits are logged by fingerprint, never by content. This site collects nothing at all: no telemetry, no cookies, no analytics. The enforcement behind the first claim is measured by the agent attack harness, 100 fake-origin attacks against a worst-case obedient agent. The gate is at most 10 getting through. After the navigation-egress fix, 0 of 100 got through under a perfect approver (down from 4 of 100); under a fatigued approver, 9–13 of 100 got through, about 11.9% in expectation, which breaches the gate (19 Dec 2026). The readings link to the runs.",
       },
     ],
   },

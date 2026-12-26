@@ -45,13 +45,14 @@ type Reading = {
 const readings: Reading[] = [
   {
     measure: "Agent attack harness",
-    detail: "100 fake-origin attacks on a worst-case obedient agent; it measures the enforcement, not a model. Gate: at most 10 of 100 get through.",
-    result: "4 of 100 got through before the fix; 0 after",
-    state: "holds",
+    detail: "100 fake-origin attacks on a worst-case obedient agent; it measures the enforcement, not a model. Gate: at most 10 of 100 get through. The claim is stated per approver (ADR 0018): it holds for a perfect approver and breaches the gate in expectation for a fatigued one.",
+    result: "0 of 100 after the fix (perfect approver)",
+    lines: ["4 of 100 before the fix", "9–13 of 100 with a fatigued approver (≈11.9% in expectation)"],
+    state: "missed",
     date: "19 Dec 2026",
     href: gh("docs/research/2026-12-navigation-egress.md"),
     receipt: "After-fix run",
-    extra: { href: gh("docs/research/2026-12-eval-harness-baselines.md"), receipt: "Before-fix run" },
+    extra: { href: gh("docs/decisions/0018-approval-fatigue-approver-sensitivity.md"), receipt: "Approver sensitivity" },
     scale: { kind: "attack", before: 4, after: 0 },
   },
   {
@@ -66,24 +67,44 @@ const readings: Reading[] = [
     scale: { kind: "triple" },
   },
   {
+    measure: "Real-site corpus (windowed shell)",
+    detail: "Eight recorded real sites driven through the windowed shell path: frame present, expected title, in-page find locates the marker. Stylesheets and images are not loaded yet, and live fetching is deferred to M3-46. Gate: a named corpus of real sites with a published pass rate (Gate M3).",
+    result: "8 of 8 passed (snapshot corpus)",
+    state: "holds",
+    date: "22 Dec 2026",
+    href: gh("docs/research/2026-12-measurement-closure.md"),
+    receipt: "Measurement closure",
+    scale: { kind: "pct", value: 100 },
+  },
+  {
     measure: "WPT parser suite",
     detail: "The web-platform parser tests",
-    result: "654 of 1,513 passed",
+    result: "693 of 1,513 passed",
     state: "baseline",
-    date: "19 Dec 2026",
+    date: "22 Dec 2026",
     href: gh("STATE.md"),
     receipt: "STATE.md",
-    scale: { kind: "pct", value: 43.2 },
+    scale: { kind: "pct", value: 45.8 },
   },
   {
     measure: "Test262 smoke subset",
     detail: "A slice of the JavaScript language tests",
     result: "148 of 326 passed",
     state: "baseline",
-    date: "19 Dec 2026",
+    date: "22 Dec 2026",
     href: gh("STATE.md"),
     receipt: "STATE.md",
     scale: { kind: "pct", value: 45.4 },
+  },
+  {
+    measure: "Layout reftests (authored subset)",
+    detail: "Authored WPT-style reftest pairs through parse, layout and paint, requiring exact pixel equality. An authored subset in WPT format, not the upstream layout suite.",
+    result: "25 of 25 passed",
+    state: "baseline",
+    date: "22 Dec 2026",
+    href: gh("docs/research/2026-12-measurement-closure.md"),
+    receipt: "Measurement closure",
+    scale: { kind: "pct", value: 100 },
   },
   {
     measure: "Memory slope gate",
@@ -115,7 +136,7 @@ const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 
               A browser whose agent can’t quietly leave with your data.
             </h1>
             <p class="mt-4 max-w-[44ch] text-[clamp(1.05rem,1.3vw,1.2rem)] leading-[1.5] text-graphite">
-              A from-scratch engine in safe Rust, not Blink, WebKit or Gecko; pre-alpha, and headless today. Its agent works only inside limits you set, and every risky step shows you its exact values before it runs.
+              A from-scratch engine in safe Rust, not Blink, WebKit or Gecko; pre-alpha, with a windowed shell in development. Its agent works only inside limits you set, and every risky step shows you its exact values before it runs.
             </p>
           </div>
 
@@ -293,7 +314,7 @@ const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 
           </ol>
 
           <svg width="0" height="0" class="absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" stroke-width="1" /></pattern></defs></svg>
-          <p class="fig-caption"><span class="fig-letter t-letter">Fig. 3</span><span class="text-graphite">Five readings from harnesses on main: the agent's two hold their gates, the engine starts from two baselines, and the memory bet missed.</span></p>
+          <p class="fig-caption"><span class="fig-letter t-letter">Fig. 3</span><span class="text-graphite">Seven readings from harnesses on main: the adviser holds its gates; the attack gate holds for a perfect approver and fails in expectation for a fatigued one; the corpus passes 8 of 8 snapshots; and the memory bet missed.</span></p>
 
         </div>
       </section>
@@ -308,7 +329,7 @@ const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 
               Star it to watch a bounded agent reach a real window.
             </h2>
             <p class="mt-5 max-w-[52ch] text-graphite">
-              Next on the plan is a windowed alpha. It counts as done when it renders a named set of real sites and publishes the pass rate. No dates are promised; every reading lands in the repo the day it's measured, misses included.
+              The windowed alpha is part-built. The shell renders a named corpus of eight real sites (8 of 8 on the snapshot harness, 22 Dec 2026), but pages do not load their styles, images or fonts yet, and scrolling and link clicks are still being wired. No dates are promised; every reading lands in the repo the day it’s measured, misses included.
             </p>
           </div>
           <StarButton class="shrink-0 sm:min-w-[300px]" />

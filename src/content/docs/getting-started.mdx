@@ -8,8 +8,8 @@ verified: 2026-12-20
 
 import DownloadBlock from "../../components/DownloadBlock.astro";
 
-Spiral is **pre-alpha**: there is no window and no download yet, so the way to
-try it is to build it from source. A clean Rust install plus the platform
+Spiral is **pre-alpha**: there is no download yet, so the way to try it is
+to build it from source. A clean Rust install plus the platform
 toolchain takes you from clone to a rendered frame in a few minutes.
 Nothing is sent anywhere during the build, and the engine has no telemetry.
 
@@ -22,9 +22,11 @@ or open one with the stage and its output.
 ## What you should see
 
 The last stage runs `./target/release/spiral-browser --hello`, which renders
-"Hello, Spiral!" to a frame you can inspect. Expect a console binary, not a
-browser window: rendering a real window with named sites is the next
-milestone, and it counts as done only when the pass rate is published.
+"Hello, Spiral!" to a frame you can inspect. That command draws a PNG, not a
+window. A windowed shell is in development and renders the named real-site
+corpus (8 of 8 on snapshots, 22 Dec 2026), but pages do not load their styles
+or images yet — see [Status](/docs/status) for what is measured and what is
+still pending.
 
 ## Where to go next
 
