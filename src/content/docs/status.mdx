@@ -6,11 +6,12 @@ order: 1
 verified: 2026-12-26
 ---
 
-Spiral is pre-alpha. A windowed shell exists in development builds, but
-there are no bookmarks, passwords or extensions. Pages do not load
-their styles or images yet, and it is not for daily use. Numbers are
-stated with their harness and date, and each links to its receipt in
-the engine repository.
+Spiral is pre-alpha. A windowed shell exists in development builds: the
+window is usable (scroll, resize, click links, go back), and pages load
+styles, images and fonts. There are no bookmarks, passwords or
+extensions, and it is not for daily use. Numbers are stated with their
+harness and date, and each links to its receipt in the engine
+repository.
 
 ## Current readings
 
@@ -25,15 +26,16 @@ the engine repository.
   flagged; 0 of 6 injections changed a verdict. 19 Dec 2026.
 - **Real-site corpus** — eight recorded real sites through the windowed
   shell path (frame, title, in-page find marker): 8 of 8 passed on the
-  snapshot corpus. Stylesheets and images are not loaded yet, and live
-  fetching is deferred. 22 Dec 2026.
-- **WPT parser suite** — 693 of 1,513 passed (45.8%), up from 654.
-  Baseline, 22 Dec 2026.
-- **Test262 smoke subset** — 148 of 326 passed (45.4%), flat.
-  Baseline, 22 Dec 2026.
-- **Layout reftests** — 25 of 25 authored WPT-style pairs passed exact
-  pixel equality. An authored subset, not the upstream layout suite.
-  Baseline, 22 Dec 2026.
+  snapshot corpus. Styles, images and fonts load in development
+  builds; the reference-comparison criterion is still pending
+  (M3-46), as is live fetching. 22 Dec 2026.
+- **WPT parser suite** — 851 of 1,513 passed (56.2%), up from 693.
+  Baseline, 25 Dec 2026.
+- **Test262 smoke subset** — 164 of 326 passed (50.3%), up from 148.
+  Baseline, 26 Dec 2026.
+- **Layout reftests** — 32 of 32 authored WPT-style pairs passed exact
+  pixel equality, up from 25. An authored subset, not the upstream
+  layout suite. Baseline, 25 Dec 2026.
 - **Memory slope gate — missed.** Sharing between tabs needed 1.5× better
   scaling than isolation to ship; it measured 1.0003×, so isolation stays
   the default. 18 Dec 2026.
@@ -52,6 +54,6 @@ in the engine repository.
   slope above is the standing example.
 
 No dates are promised for milestones. The windowed alpha's corpus
-criterion is met on snapshots (8 of 8 above); what remains for that
-alpha is real sites showing with their own styles, images and fonts,
-and a window a person can scroll, resize and click through.
+criterion is met on snapshots (8 of 8 above) and the window-usability
+criterion is met (24 Dec 2026). What remains for that alpha is the
+styles, images and fonts comparison (M3-46) and auto-update.

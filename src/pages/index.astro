@@ -68,7 +68,7 @@ const readings: Reading[] = [
   },
   {
     measure: "Real-site corpus (windowed shell)",
-    detail: "Eight recorded real sites driven through the windowed shell path: frame present, expected title, in-page find locates the marker. Stylesheets and images are not loaded yet, and live fetching is deferred to M3-46. Gate: a named corpus of real sites with a published pass rate (Gate M3).",
+    detail: "Eight recorded real sites driven through the windowed shell path: frame present, expected title, in-page find locates the marker. Styles, images and fonts load in development builds; the criterion comparing drawn pages with reviewed references is still pending (M3-46), as is live fetching. Gate: a named corpus of real sites with a published pass rate (Gate M3).",
     result: "8 of 8 passed (snapshot corpus)",
     state: "holds",
     date: "22 Dec 2026",
@@ -79,29 +79,29 @@ const readings: Reading[] = [
   {
     measure: "WPT parser suite",
     detail: "The web-platform parser tests",
-    result: "693 of 1,513 passed",
+    result: "851 of 1,513 passed",
     state: "baseline",
-    date: "22 Dec 2026",
+    date: "25 Dec 2026",
     href: gh("STATE.md"),
     receipt: "STATE.md",
-    scale: { kind: "pct", value: 45.8 },
+    scale: { kind: "pct", value: 56.2 },
   },
   {
     measure: "Test262 smoke subset",
     detail: "A slice of the JavaScript language tests",
-    result: "148 of 326 passed",
+    result: "164 of 326 passed",
     state: "baseline",
-    date: "22 Dec 2026",
+    date: "26 Dec 2026",
     href: gh("STATE.md"),
     receipt: "STATE.md",
-    scale: { kind: "pct", value: 45.4 },
+    scale: { kind: "pct", value: 50.3 },
   },
   {
     measure: "Layout reftests (authored subset)",
     detail: "Authored WPT-style reftest pairs through parse, layout and paint, requiring exact pixel equality. An authored subset in WPT format, not the upstream layout suite.",
-    result: "25 of 25 passed",
+    result: "32 of 32 passed",
     state: "baseline",
-    date: "22 Dec 2026",
+    date: "25 Dec 2026",
     href: gh("docs/research/2026-12-measurement-closure.md"),
     receipt: "Measurement closure",
     scale: { kind: "pct", value: 100 },
@@ -329,7 +329,7 @@ const gx = (v: number, min: number, max: number) => ((v - min) / (max - min)) * 
               Star it to watch a bounded agent reach a real window.
             </h2>
             <p class="mt-5 max-w-[52ch] text-graphite">
-              The windowed alpha is part-built. The shell renders a named corpus of eight real sites (8 of 8 on the snapshot harness, 22 Dec 2026), but pages do not load their styles, images or fonts yet, and scrolling and link clicks are still being wired. No dates are promised; every reading lands in the repo the day it’s measured, misses included.
+              The windowed alpha is part-built. The shell renders a named corpus of eight real sites (8 of 8 on the snapshot harness, 22 Dec 2026), and the window is usable: scroll, resize, click links, go back (criterion met, 24 Dec 2026). What remains is real sites showing with their own styles, images and fonts as a measured pass, and auto-update. No dates are promised; every reading lands in the repo the day it’s measured, misses included.
             </p>
           </div>
           <StarButton class="shrink-0 sm:min-w-[300px]" />
